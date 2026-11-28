@@ -1,5 +1,5 @@
 """
-TEMPORARY command: /howbigarewefucked  (not in /help, not in the Telegram command menu)
+TEMPORARY command: /howplayfularethewhales  (not in /help, not in the Telegram command menu)
 
 Live RIZE left on a fixed list of Kraken wallets on Base: balanceOf() read on the chain at every call (no cache, no database).
 Reply "details" to the bot's answer for the balance of every wallet.
@@ -20,6 +20,7 @@ KRAKEN_WALLETS = [
     ("Kraken Hot Wallet (0xcC2)",  "0xcC282E2004428939ee5149A9e7872F0B4d5d5ec7"),
     ("Kraken Hot Wallet (0x02A)",  "0x02Ac4617Fe004cf8Cd9c988Ff9C905b2Ec676C2d"),
     ("Kraken Deposit (0x504)",     "0x504Ce9e51E508C85a161058C12e970a903d482fc"),
+    ("Kraken Wallet (0xE19)",      "0xE19eD11103265687a351662aAb588a890eC598B4"),
 ]
 FIXED_PRICES = [0.001, 0.002, 0.003, 0.004, 0.005]
 
@@ -78,7 +79,7 @@ def _short(a: str) -> str:
     return a[:6] + "…" + a[-4:]
 
 
-async def cmd_howbigarewefucked(post=None, get=None) -> str:
+async def cmd_howplayfularethewhales(post=None, get=None) -> str:
     bal = await _read_balances(post)
     read = [v for v in bal.values() if v is not None]
     if not read:
@@ -98,7 +99,7 @@ async def cmd_howbigarewefucked(post=None, get=None) -> str:
     return "\n".join(lines)
 
 
-async def cmd_howbigarewefucked_details(post=None) -> str:
+async def cmd_howplayfularethewhales_details(post=None) -> str:
     bal = await _read_balances(post)
     lines = ["Kraken wallets, RIZE balance on Base (live)", ""]
     total = 0.0
