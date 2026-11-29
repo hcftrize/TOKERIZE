@@ -51,15 +51,19 @@ module.exports = async function handler(req, res) {
     const params = [];
     const add = (v) => { params.push(v); return "$" + params.length; };
     const ctes = evCtes(add, { from, to, price, only: null });
+    // "with clusters": a cluster is shown as ONE line only when at least two of its wallets were active in the period (bought, sold, or
+    // moved RIZE to / from an exchange). With a single active wallet, that wallet keeps its own line.
     const grouped = mode === "clusters"
-      ? `SELECT COALESCE(cw.cluster_id, '0x' || encode(ev.w, 'hex')) AS k, (cw.cluster_id IS NOT NULL) AS is_cluster, ${SUMS}
-           FROM ev LEFT JOIN cluster_wallets cw ON cw.wallet = ev.w GROUP BY 1, 2`
-      : `SELECT '0x' || encode(w, 'hex') AS k, false AS is_cluster, ${SUMS} FROM ev GROUP BY w`;
+      ? `SELECT CASE WHEN x.is_cluster THEN x.cluster_id ELSE '0x' || encode(x.w, 'hex') END AS k, x.is_cluster, COUNT(*) AS active, ${SUMS}
+           FROM (SELECT p.*, cw.cluster_id, (cw.cluster_id IS NOT NULL AND COUNT(*) OVER (PARTITION BY cw.cluster_id) >= 2) AS is_cluster
+                   FROM (SELECT w, ${SUMS} FROM ev GROUP BY w) p LEFT JOIN cluster_wallets cw ON cw.wallet = p.w) x
+          GROUP BY 1, 2`
+      : `SELECT '0x' || encode(w, 'hex') AS k, false AS is_cluster, 1 AS active, ${SUMS} FROM ev GROUP BY w`;
     const sql = `
       WITH ${ctes},
       a AS (${grouped}),
       s AS (SELECT a.*, ${score} AS score FROM a, px)
-      SELECT a.k AS address, a.is_cluster, c.cluster_id AS id, c.name, c.members, c.basis, '0x' || encode(c.main, 'hex') AS main,
+      SELECT a.k AS address, a.is_cluster, c.cluster_id AS id, c.name, c.members, a.active::int AS active_wallets, c.basis, '0x' || encode(c.main, 'hex') AS main,
              lb.label, lb.category, lb.logo,
              ${FLOW_COLS("a")},
              round(a.score ${unit === "usd" ? "" : "/ 1e18"}, ${unit === "usd" ? 2 : 4})::text AS score,
