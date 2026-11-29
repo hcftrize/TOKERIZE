@@ -101,17 +101,17 @@ table.t th{position:sticky;top:0;z-index:2;background:var(--panel);font-family:'
 table.t td{padding:0 8px;height:46px;border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap;vertical-align:middle;}
 table.t tbody tr{cursor:pointer;}
 table.t tbody tr:nth-child(odd){background:rgba(255,255,255,.018);}
-table.t tbody tr:hover{background:rgba(126,224,255,.06);}
+@media (hover:hover){table.t tbody tr:hover{background:rgba(126,224,255,.06);}}
 table.t tbody tr.sel{background:rgba(126,224,255,.11);box-shadow:inset 2px 0 0 var(--cyan);}
 table.t th.num,table.t td.num{text-align:left;}   /* every column, numbers included, starts at the left edge of its header: same padding on th and td */
 .cdot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;}
 td.c{width:22px;padding-right:0;}
 a.tlink{color:var(--cyan);text-decoration:none;}
-a.tlink:hover{text-decoration:underline;}
+@media (hover:hover){a.tlink:hover{text-decoration:underline;}}
 .th-time{background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:0;}
 .th-time:hover{color:var(--text);}
 button.ad{background:none;border:none;font:inherit;color:var(--text);cursor:pointer;padding:0;text-align:left;}
-button.ad:hover .adn,button.ad:hover .ads{text-decoration:underline;}
+@media (hover:hover){button.ad:hover .adn,button.ad:hover .ads{text-decoration:underline;}}
 .adn{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;letter-spacing:.3px;display:inline-block;max-width:104px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;}
 .ads{color:var(--muted);}
 .adn + .ads{margin-left:6px;color:var(--dim);}
@@ -151,7 +151,7 @@ a.ext:hover{color:var(--cyan);}
 .p-holders td.cnt{color:var(--muted);}
 .emem{margin-top:6px;}
 .emem .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:13.5px;cursor:pointer;}
-.emem .r:hover{background:rgba(126,224,255,.05);}
+@media (hover:hover){.emem .r:hover{background:rgba(126,224,255,.05);}}
 .emem .n{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .emem .v{text-align:right;color:var(--text);}
 .p-trades .p-head{padding-right:8px;}
@@ -212,6 +212,11 @@ table.t tbody tr.pl{cursor:pointer;}
 .detail{flex:1;min-height:0;overflow:auto;padding:16px 18px;position:relative;}
 .d-close{position:absolute;top:14px;right:16px;width:28px;height:28px;padding:0;background:var(--panel2);border:1px solid var(--border-strong);color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
 .d-close:hover{border-color:var(--cyan);color:var(--cyan);}
+.d-nav{position:absolute;top:14px;width:28px;height:28px;padding:0;background:var(--panel2);border:1px solid var(--border-strong);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.d-nav.back{left:16px;}.d-nav.fwd{right:52px;}
+.d-nav:disabled{opacity:.35;cursor:default;}
+@media (hover:hover){.d-nav:not(:disabled):hover{border-color:var(--cyan);color:var(--cyan);}}
+.x-padl{padding-left:40px;}
 .x-pad{padding-right:40px;}
 .d-kicker{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim);}
 .d-main{font-family:'DM Mono',monospace;font-size:15px;word-break:break-all;margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
@@ -295,19 +300,20 @@ td.tot{color:var(--cyan);font-weight:500;}
 td.c2{width:54px;padding-right:2px;}
 .ac{display:inline-flex;align-items:center;gap:6px;max-width:100%;vertical-align:middle;}
 .ac .cp{visibility:hidden;}
-.ac:hover .cp,.ac .cp:focus-visible{visibility:visible;}
+.ac .cp:focus-visible{visibility:visible;}
+@media (hover:hover){.ac:hover .cp{visibility:visible;}}
 .cp{background:none;border:none;padding:2px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.7;flex:none;color:var(--muted);}
 .cp:hover{opacity:1;}
 .cp img,.cp svg{width:14px;height:14px;display:block;}
 .cp.done{color:var(--green);opacity:1;}
 .ent{display:inline-flex;align-items:center;gap:7px;max-width:180px;}
 .ent .vt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-button.ad:hover .vt{text-decoration:underline;}
+@media (hover:hover){button.ad:hover .vt{text-decoration:underline;}}
 .dd{position:relative;display:inline-block;}
 .pop{position:absolute;z-index:60;top:calc(100% + 4px);left:0;min-width:190px;background:#101530;border:1px solid var(--border-strong);padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.5);}
 .pop[hidden]{display:none;}
 .pop a,.pop label{display:flex;align-items:center;gap:9px;padding:6px 9px;color:var(--text);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;font-size:14px;cursor:pointer;white-space:nowrap;}
-.pop a:hover,.pop label:hover{background:rgba(126,224,255,.09);}
+@media (hover:hover){.pop a:hover,.pop label:hover{background:rgba(126,224,255,.09);}}
 .pop input[type=checkbox]{accent-color:#7ee0ff;flex:none;width:15px;height:15px;min-width:0;margin:0;padding:0;border:none;border-radius:0;background:none;}
 .pop .pop-sep{border-top:1px solid var(--border);margin:4px 0;}
 .pop .pop-act{background:none;border:none;color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;font-size:13.5px;padding:5px 9px;cursor:pointer;text-align:left;width:100%;}
@@ -323,6 +329,8 @@ button.ad:hover .vt{text-decoration:underline;}
 .th-f.on{color:var(--cyan);}
 .th-f svg{flex:none;}
 .qf{position:fixed;z-index:80;width:290px;max-width:calc(100vw - 16px);background:#101530;border:1px solid var(--border-strong);padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.55);font-family:'DM Mono',monospace;font-size:13.5px;color:var(--text);}
+button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
+@media (pointer:coarse){.qf input[type=text]{font-size:16px;height:38px;}}
 .qf h6{margin:0 0 8px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);}
 .qf input[type=text]{width:100%;box-sizing:border-box;font-family:'DM Mono',monospace;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--border-strong);height:34px;padding:0 10px;outline:none;}
 .qf input[type=text]:focus{border-color:var(--cyan);}
@@ -333,7 +341,8 @@ button.ad:hover .vt{text-decoration:underline;}
 .qf .qf-list{margin-top:8px;max-height:260px;overflow:auto;}
 .qf .qf-sec{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:12.5px;color:var(--dim);padding:6px 4px 3px;}
 .qf .qf-it{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;background:none;border:none;color:var(--text);font:inherit;padding:6px 4px;cursor:pointer;text-align:left;}
-.qf .qf-it:hover,.qf .qf-it.cur{background:rgba(126,224,255,.09);}
+.qf .qf-it.cur{background:rgba(126,224,255,.09);}
+@media (hover:hover){.qf .qf-it:hover{background:rgba(126,224,255,.09);}}
 .qf .qf-it .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .qf .qf-it .c{color:var(--dim);font-size:12.5px;flex:none;}
 .qf .qf-empty{color:var(--dim);padding:8px 4px;}
@@ -1234,7 +1243,7 @@ button.ad:hover .vt{text-decoration:underline;}
     ev.preventDefault();
     var a = $('f-address').value.trim();
     if (a && !isAddr(a)) { $('rows').textContent = ''; setState('That does not look like a wallet address (0x followed by 40 hex characters).', true); return; }
-    S.address = a.toLowerCase(); applyAddressUi(); reload(); if (S.address) selectWallet(S.address, true);
+    if (a) navStart(); S.address = a.toLowerCase(); applyAddressUi(); reload(); if (S.address) selectWallet(S.address, true);
   });
   $('f-chain').addEventListener('change', function () { S.chain = this.value; reload(); });
   $('f-clear').addEventListener('click', function () { S.address = ''; applyAddressUi(); reload(); markWalletButton(); });
@@ -1421,8 +1430,36 @@ button.ad:hover .vt{text-decoration:underline;}
     dd.appendChild(b); dd.appendChild(pop); return dd;
   }
 
-  function selectWallet(addr, keepFilters) {
+  /* ---- navigation memory of the Details module ----
+     NAV.initial : the Transfers filters as they were before the first wallet was opened (the cross brings them back)
+     NAV.stack   : the wallets opened one after the other; NAV.idx : the one on screen (back and forward move in it) */
+  var NAV = { initial: null, stack: [], idx: -1 };
+  function snapFilters() { return { f: JSON.parse(JSON.stringify(S.f)), address: S.address, src: S.src, dst: S.dst, chain: S.chain, types: S.types.slice() }; }
+  function applySnap(n) {
+    Object.keys(S.f).forEach(function (k) { S.f[k] = n.f[k] || ''; $(FIELDS[k]).value = S.f[k]; });
+    S.address = n.address; S.src = n.src; S.dst = n.dst; S.chain = n.chain; S.types = n.types.slice();
+    $('f-chain').value = S.chain; syncTypesUi(); applyAddressUi(); markWalletButton(); reload();
+  }
+  function navStart() { if (!NAV.initial) NAV.initial = snapFilters(); }
+  function navReset() { NAV.initial = null; NAV.stack = []; NAV.idx = -1; }
+  function navGo(step) {
+    var i = NAV.idx + step; if (i < 0 || i >= NAV.stack.length) return;
+    NAV.idx = i; selectWallet(NAV.stack[i], false, true);   // the wallet filter of that wallet only, as for any click on a wallet
+  }
+  function navButtons(box, kick) {                     // back (left) and forward (right, next to the cross)
+    var b = el('button', 'd-nav back', '←'), f = el('button', 'd-nav fwd', '→');
+    b.type = f.type = 'button'; b.title = 'Previous wallet'; f.title = 'Next wallet'; b.setAttribute('aria-label', 'Previous wallet'); f.setAttribute('aria-label', 'Next wallet');
+    b.disabled = NAV.idx <= 0; f.disabled = NAV.idx >= NAV.stack.length - 1;
+    b.addEventListener('click', function () { navGo(-1); }); f.addEventListener('click', function () { navGo(1); });
+    box.appendChild(b); box.appendChild(f); if (kick) kick.classList.add('x-padl');
+  }
+
+  function selectWallet(addr, keepFilters, fromNav) {
     addr = addr.toLowerCase();
+    if (!fromNav) {                                    // a new wallet opened by a click: remember the filters, add it after the current one
+      navStart();
+      if (NAV.stack[NAV.idx] !== addr) { NAV.stack = NAV.stack.slice(0, NAV.idx + 1); NAV.stack.push(addr); if (NAV.stack.length > 100) NAV.stack.shift(); NAV.idx = NAV.stack.length - 1; }
+    }
     S.selected = { kind: 'wallet', address: addr }; clearSelectedRows(); syncDetailBar();
     if (!keepFilters) {                                // a click on a wallet leaves it as the one and only Transfers filter
       Object.keys(S.f).forEach(function (k) { S.f[k] = ''; $(FIELDS[k]).value = ''; });
@@ -1435,7 +1472,7 @@ button.ad:hover .vt{text-decoration:underline;}
       if (!S.selected || S.selected.address !== addr) return;
       box.textContent = '';
       var wk = kicker('Wallet'); wk.classList.add('x-pad'); box.appendChild(wk);
-      box.appendChild(closeX('wallet'));
+      box.appendChild(closeX('wallet')); navButtons(box, wk);
       var main = el('div', 'd-main x-pad'); main.appendChild(document.createTextNode(d.address)); if (d.label) main.appendChild(el('span', 'd-lbl', d.label.label)); box.appendChild(main);
       var act = el('div', 'd-actions'); act.appendChild(copyBtn(d.address));
       var f = el('button', 'btn', 'Filter transfers by this wallet'); f.type = 'button'; f.id = 'btn-filter';
@@ -1460,7 +1497,7 @@ button.ad:hover .vt{text-decoration:underline;}
       }
       box.appendChild(grid);
       if (d.governance) { box.appendChild(el('div', 'd-sub', 'Governance bonds')); box.appendChild(govInfo(d.governance)); }
-    }).catch(function (e) { if (S.selected && S.selected.address === addr) { box.textContent = ''; box.appendChild(closeX('wallet')); box.appendChild(el('div', 'state err', explain(e))); } });
+    }).catch(function (e) { if (S.selected && S.selected.address === addr) { box.textContent = ''; box.appendChild(closeX('wallet')); navButtons(box); box.appendChild(el('div', 'state err', explain(e))); } });
   }
 
   function selectTx(chain, hash) {
@@ -1502,8 +1539,9 @@ button.ad:hover .vt{text-decoration:underline;}
     var x = el('button', 'd-close', '×'); x.type = 'button'; x.title = 'Close the ' + what + ' details'; x.setAttribute('aria-label', 'Close ' + what + ' details');
     x.addEventListener('click', closeDetails); return x;
   }
-  function closeDetails() {                            // closes the open wallet only: the Transfers filter is left as it is
-    clearSelectedRows(); detailHint(); syncUrl();
+  function closeDetails() {                            // the cross: closes the details and brings back the filters the user had before opening any wallet
+    clearSelectedRows(); detailHint();
+    if (NAV.initial) { var n = NAV.initial; navReset(); applySnap(n); } else syncUrl();
   }
   function detailHint() {
     var box = $('detail'); box.textContent = ''; S.selected = null; syncDetailBar();
@@ -1514,7 +1552,7 @@ button.ad:hover .vt{text-decoration:underline;}
   function openFromBar(raw) {
     var v = raw.trim().toLowerCase(), box = $('detail');
     if (isAddr(v)) {                                   // same as the Transfers bar: filter, then open the wallet
-      S.address = v; applyAddressUi(); reload(); selectWallet(v, true); return;
+      navStart(); S.address = v; applyAddressUi(); reload(); selectWallet(v, true); return;
     }
     if (isHash(v)) { findTx(v); return; }
     S.selected = null; box.textContent = '';
@@ -2016,24 +2054,37 @@ button.ad:hover .vt{text-decoration:underline;}
   var qfBox = null, qfAnchor = null, qfBtns = {};
   function partyText(v) { return v.indexOf('entity:') === 0 ? v.slice(7) : short(v); }
   function qfClose() { if (qfBox) { qfBox.remove(); qfBox = null; } if (qfAnchor) { qfAnchor.setAttribute('aria-expanded', 'false'); qfAnchor = null; } }
+  var qfT0 = 0;
+  function qfPlace() {                                 // put the pop-up under (or above) its column button; also used when the keyboard moves the page
+    if (!qfBox || !qfAnchor) return;
+    var r = qfAnchor.getBoundingClientRect(), w = qfBox.offsetWidth, h = qfBox.offsetHeight, vv = window.visualViewport;
+    var vw = vv ? vv.width : window.innerWidth, vh = vv ? vv.height : window.innerHeight, ox = vv ? vv.offsetLeft : 0, oy = vv ? vv.offsetTop : 0;
+    var left = Math.min(Math.max(ox + 8, r.left), ox + vw - w - 8), top = r.bottom + 6;
+    if (top + h > oy + vh - 8) top = Math.max(oy + 8, r.top - h - 6);
+    qfBox.style.left = left + 'px'; qfBox.style.top = top + 'px'; qfBox._ax = r.left; qfBox._ay = r.top;
+  }
+  function qfTyping() { return !!(qfBox && document.activeElement && qfBox.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)); }
   function qfOpen(anchor, title, build) {
     var same = qfAnchor === anchor; qfClose(); if (same) return;
     qfBox = el('div', 'qf'); qfBox.setAttribute('role', 'dialog'); qfBox.appendChild(el('h6', null, title));
-    document.body.appendChild(qfBox); qfAnchor = anchor; anchor.setAttribute('aria-expanded', 'true');
+    document.body.appendChild(qfBox); qfAnchor = anchor; anchor.setAttribute('aria-expanded', 'true'); qfT0 = Date.now();
     var first = build(qfBox);
-    var r = anchor.getBoundingClientRect(), w = qfBox.offsetWidth, h = qfBox.offsetHeight;
-    var left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8), top = r.bottom + 6;
-    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
-    qfBox.style.left = left + 'px'; qfBox.style.top = top + 'px'; qfBox._ax = r.left; qfBox._ay = r.top;
-    if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }, 0);
+    qfPlace();
+    if (first) {                                       // focus inside the tap itself: iOS only opens the keyboard (and keeps it) when focus() runs in the user's gesture
+      try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+    }
   }
-  document.addEventListener('mousedown', function (ev) { if (qfBox && !qfBox.contains(ev.target) && !(qfAnchor && qfAnchor.contains(ev.target))) qfClose(); });
+  // pointerdown works on iPhone and iPad (touch does not send mouse events to non-clickable elements); mousedown stays for old browsers
+  function qfOutside(ev) { if (qfBox && !qfBox.contains(ev.target) && !(qfAnchor && qfAnchor.contains(ev.target))) qfClose(); }
+  if (window.PointerEvent) document.addEventListener('pointerdown', qfOutside, true); else { document.addEventListener('mousedown', qfOutside, true); document.addEventListener('touchstart', qfOutside, true); }
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') qfClose(); });
-  window.addEventListener('scroll', function (ev) {      // close when the column moved away from under the pop-up
-    if (!qfBox || !qfAnchor || qfBox.contains(ev.target)) return;
+  window.addEventListener('scroll', function (ev) {      // close when the column moved away from under the pop-up (but not because the keyboard pushed the page)
+    if (!qfBox || !qfAnchor || (ev.target instanceof Node && qfBox.contains(ev.target))) return;
+    if (qfTyping() || Date.now() - qfT0 < 900) { qfPlace(); return; }
     var r = qfAnchor.getBoundingClientRect(); if (Math.abs(r.left - qfBox._ax) > 3 || Math.abs(r.top - qfBox._ay) > 3) qfClose();
   }, true);
-  window.addEventListener('resize', qfClose);
+  window.addEventListener('resize', function () { if (qfTyping() || (qfBox && Date.now() - qfT0 < 900)) qfPlace(); else qfClose(); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { if (qfBox) qfPlace(); });
 
   function qfButtons(box, apply, clear, hasValue) {
     var act = el('div', 'qf-act');
