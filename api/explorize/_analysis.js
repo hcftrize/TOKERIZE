@@ -1,8 +1,8 @@
-// GET /api/explorize/analysis    the leaderboard of the Analysis Dashboard ("Market Pressure Identifyer")
-//   agg=buy_cexout   TOP BUY + CEX OUT        buy + cex_out
-//      sell_cexin    TOP SELL + CEX IN        sell + cex_in
-//      buy_pressure  TOP BUY PRESSURE         (buy - sell) + (cex_out - cex_in)
-//      sell_pressure TOP SELL PRESSURE        the opposite
+// GET /api/explorize/analysis    the leaderboard of the Analysis Dashboard ("Market Pressure Detector")
+//   agg=buy_cexout   TOP BUY + CEX OUT        (buy - sell) + (cex_out - cex_in)   net buyers who also take RIZE off the exchanges
+//      sell_cexin    TOP SELL + CEX IN        the opposite                        net sellers who also bring RIZE to the exchanges
+//      buy_pressure  TOP BUY PRESSURE         buy - sell                          the biggest net buyers
+//      sell_pressure TOP SELL PRESSURE        sell - buy                          the biggest net sellers
 //      cex_in        TOP CEX IN               cex_in
 //      cex_out       TOP CEX OUT              cex_out
 //   unit=rize|usd   what the ranking adds up (default rize); every line carries both
@@ -13,16 +13,14 @@
 // Only lines with a positive score are listed. Answers { items, total, page, pages, meta }.
 const { fail } = require("./_db");
 const { heavyQuery, parseWhen, evCtes, FLOW_COLS, SUMS } = require("./_flows");
-const { query } = require("./_db");
-const { loadStates, result, pack } = require("./_pnl");
 
 const AGGS = {
-  buy_cexout:    { r: "a.buy_r + a.cout_r",                   u: "a.buy_u + a.cout_r * px.p / 1e18" },
-  sell_cexin:    { r: "a.sell_r + a.cin_r",                   u: "a.sell_u + a.cin_r * px.p / 1e18" },
-  buy_pressure:  { r: "(a.buy_r - a.sell_r) + (a.cout_r - a.cin_r)", u: "(a.buy_u - a.sell_u) + (a.cout_r - a.cin_r) * px.p / 1e18" },
-  sell_pressure: { r: "(a.sell_r - a.buy_r) + (a.cin_r - a.cout_r)", u: "(a.sell_u - a.buy_u) + (a.cin_r - a.cout_r) * px.p / 1e18" },
-  cex_in:        { r: "a.cin_r",                              u: "a.cin_r * px.p / 1e18" },
-  cex_out:       { r: "a.cout_r",                             u: "a.cout_r * px.p / 1e18" },
+  buy_cexout:    { r: "(a.buy_r - a.sell_r) + (a.cout_r - a.cin_r)", u: "(a.buy_u - a.sell_u) + (a.cout_r - a.cin_r) * px.p / 1e18" },
+  sell_cexin:    { r: "(a.sell_r - a.buy_r) + (a.cin_r - a.cout_r)", u: "(a.sell_u - a.buy_u) + (a.cin_r - a.cout_r) * px.p / 1e18" },
+  buy_pressure:  { r: "a.buy_r - a.sell_r",                          u: "a.buy_u - a.sell_u" },
+  sell_pressure: { r: "a.sell_r - a.buy_r",                          u: "a.sell_u - a.buy_u" },
+  cex_in:        { r: "a.cin_r",                                     u: "a.cin_r * px.p / 1e18" },
+  cex_out:       { r: "a.cout_r",                                    u: "a.cout_r * px.p / 1e18" },
 };
 
 module.exports = async function handler(req, res) {
@@ -70,18 +68,6 @@ module.exports = async function handler(req, res) {
     const r = await heavyQuery(sql, params);
     const total = r.rows.length ? Number(r.rows[0].total) : (offset > 0 ? null : 0);
     const items = r.rows.map((x, i) => { const { total: _t, ...rest } = x; return { rank: offset + i + 1, ...rest }; });
-    // Trading profit of every line of the page: whole history, whatever the period above (see _pnl.js)
-    if (items.length) {
-      const groups = new Map();
-      if (by === "cluster") {
-        const m = await query("SELECT cluster_id, wallet FROM cluster_wallets WHERE cluster_id = ANY($1::text[])", [items.map((x) => x.id)]);
-        for (const x of items) groups.set(x.id, []);
-        for (const w of m.rows) groups.get(w.cluster_id).push(Buffer.from(w.wallet));
-      } else for (const x of items) groups.set(x.address, [Buffer.from(x.address.slice(2), "hex")]);
-      const P = Number(items[0].price);
-      const st = await loadStates(groups);
-      for (const x of items) Object.assign(x, { pnl: pack(result(st.get(by === "cluster" ? x.id : x.address), P)) });
-    }
     res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=60");
     return res.status(200).json({
       ok: true, items, total, page, pages: total == null ? null : Math.max(1, Math.ceil(total / limit)),
