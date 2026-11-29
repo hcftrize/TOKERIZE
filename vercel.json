@@ -57,7 +57,7 @@
       "dest": "/explorize.html"
     },
     {
-      "src": "/api/explorize/(status|transfers|wallet|tx|holders|market)",
+      "src": "/api/explorize/(status|transfers|wallet|tx|holders|market|analysis|clusters|group|pnl)",
       "dest": "/api/explorize/$1.js"
     }
   ],
