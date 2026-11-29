@@ -2557,7 +2557,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
         var tr = el('tr'); tr.appendChild(el('td', 'rk', String(it.rank)));
         if (it.is_cluster) {
           var c = el('td'), b = el('button', 'ad'); b.type = 'button'; b.title = it.main + ' (main wallet)';
-          var w = el('span', 'an-cl'); w.appendChild(el('span', 'vt', it.name)); w.appendChild(el('span', 'sub', it.members + ' wallets')); b.appendChild(w);
+          var w = el('span', 'an-cl'); w.appendChild(el('span', 'vt', it.name)); w.appendChild(el('span', 'sub', (it.active_wallets || it.members) + ' of ' + it.members + ' wallets')); b.title = it.main + ' (main wallet) · ' + (it.active_wallets || it.members) + ' of its ' + it.members + ' wallets were active in this period'; b.appendChild(w);
           b.addEventListener('click', function (ev) { ev.stopPropagation(); selectCluster(it.id); }); c.appendChild(b); tr.appendChild(c);
         } else tr.appendChild(addrCell(it.address, it.label ? { label: it.label, category: it.category, logo: it.logo } : null));
         keys.forEach(function (k) {
