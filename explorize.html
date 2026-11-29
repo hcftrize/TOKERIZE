@@ -378,7 +378,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
 .an-custom input,.an-sel{font-family:'DM Mono',monospace;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--border-strong);height:32px;padding:0 8px;color-scheme:dark;outline:none;border-radius:0;}
 .an-sel{min-width:240px;cursor:pointer;height:34px;}
 .an-custom input:focus,.an-sel:focus{border-color:var(--cyan);}
-.an-go{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;letter-spacing:3px;text-transform:uppercase;height:42px;padding:0 28px;background:var(--navy);border:1px solid var(--cyan);color:var(--text);cursor:pointer;}
+.an-go{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;height:34px;padding:0 16px;background:var(--navy);border:1px solid var(--cyan);color:var(--text);cursor:pointer;}
 @media (hover:hover){.an-go:hover{background:var(--navy2);}}
 .an-go.dirty{box-shadow:0 0 0 2px rgba(126,224,255,.35);}
 .an-go:disabled{opacity:.55;cursor:default;}
@@ -602,7 +602,10 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       <table class="t">
         <thead><tr>
           <th>Rank</th><th>Cluster</th><th class="num" title="Wallets in the cluster">Wallets</th><th title="The wallet the cluster is named after">Main wallet</th>
-          <th class="num tot" title="RIZE held by all its wallets, all chains">Held</th><th>Token</th><th class="num">USD</th>
+          <th class="num tot" title="Held + Bonded">Total</th>
+          <th class="num" title="Liquid RIZE, all chains and all wallets of the cluster together">Held</th>
+          <th class="num" title="RIZE locked in governance bonds on Base, including RIZE waiting to be released">Bonded</th>
+          <th>Token</th><th class="num">USD</th>
         </tr></thead>
         <tbody id="crows"></tbody>
       </table>
@@ -1570,7 +1573,6 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       f.addEventListener('click', function () { if (S.address === addr) S.address = ''; else S.address = addr; applyAddressUi(); reload(); markWalletButton(); });
       act.appendChild(f); act.appendChild(explorersMenu(addr));
       box.appendChild(act); markWalletButton();
-      if (!d.is_zero_address) box.appendChild(pnlBox({ address: addr }));
       if (d.status !== 'no_activity' && !d.is_zero_address) box.appendChild(buildBalance(addr));
       var grid = el('div', 'd-grid');
       if (d.is_zero_address) grid.appendChild(dcell('Null address', 'n/a', 'Used for mints and burns; it holds no balance.'));
@@ -1588,6 +1590,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
         grid.appendChild(dcell('Bonded (governance)', fmtCompact(g.locked) + ' RIZE', (S.price != null ? fmtUsdCompact(parseFloat(g.locked) * S.price) + ' · ' : '') + g.bond_count + ' bond' + (g.bond_count === 1 ? '' : 's') + (g.has_vesting ? ' · vesting' : ''), hasExit(g) ? 'err' : null));
       }
       box.appendChild(grid);
+      if (!d.is_zero_address) box.appendChild(pnlBox({ address: addr }));
       if (d.governance) { box.appendChild(el('div', 'd-sub', 'Governance bonds')); box.appendChild(govInfo(d.governance)); }
     }).catch(function (e) { if (S.selected && S.selected.address === addr) { box.textContent = ''; box.appendChild(closeX('wallet')); navButtons(box); box.appendChild(el('div', 'state err', explain(e))); } });
   }
@@ -1862,6 +1865,20 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
   ['holders', 'entities', 'clusters'].forEach(function (k) { $('hd-tab-' + k).addEventListener('click', function () { if (H.view !== k) hdShowView(k); }); });
 
   /* ---- Clusters tab: groups of wallets fed by one wallet (built by the indexer), biggest holders first ---- */
+  function clusterInfo(it) {                          // the small "i" next to a total: where it comes from
+    var b = el('span', 'bi', 'i'); b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', 'What this total is made of');
+    var node = function () {
+      var box = el('div', 'ginfo'), exact = function (x) { return commas(Math.round(parseFloat(x))) + ' RIZE'; };
+      box.appendChild(el('h5', null, it.name));
+      box.appendChild(el('div', null, 'Total held across ' + it.held_wallets + ' wallet' + (it.held_wallets === 1 ? '' : 's') + ': ' + exact(it.held)));
+      if (parseFloat(it.bonded) > 0) box.appendChild(el('div', null, 'Total bonded across ' + it.bonded_wallets + ' wallet' + (it.bonded_wallets === 1 ? '' : 's') + ': ' + exact(it.bonded)));
+      return box;
+    };
+    var show = function () { showNodeTip(b, node()); };
+    b.addEventListener('mouseenter', show); b.addEventListener('focus', show); b.addEventListener('mouseleave', hideTip); b.addEventListener('blur', hideTip);
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); if (tipOwner === b) hideTip(); else show(); });
+    return b;
+  }
   function clusterRow(it) {
     var tr = el('tr'); tr.dataset.cluster = it.id;
     tr.appendChild(el('td', 'rk', String(it.rank)));
@@ -1869,9 +1886,11 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     nm.appendChild(el('span', 'vt', it.name)); tr.appendChild(nm);
     tr.appendChild(el('td', 'num cnt', String(it.members)));
     tr.appendChild(addrCell(it.main, null));
-    var tot = el('td', 'num tot', fmtCompact(it.held)); tot.title = it.held + ' RIZE'; tr.appendChild(tot);
+    var tot = el('td', 'num tot', fmtCompact(it.total)); tot.title = it.total + ' RIZE'; tot.appendChild(clusterInfo(it)); tr.appendChild(tot);
+    var held = el('td', 'num', fmtCompact(it.held)); held.title = it.held + ' RIZE held on all chains'; tr.appendChild(held);
+    var bd = el('td', 'num'); if (parseFloat(it.bonded) > 0) { bd.textContent = fmtCompact(it.bonded); bd.title = it.bonded + ' RIZE inside governance bonds'; } else bd.appendChild(el('span', 'dash', '–')); tr.appendChild(bd);
     var tk = el('td'); var w = el('span', 'tk'); var im = el('img'); im.src = LOGO; im.alt = ''; w.appendChild(im); w.appendChild(document.createTextNode('RIZE')); tk.appendChild(w); tr.appendChild(tk);
-    var u = el('td', 'num usd'); u.setAttribute('data-amt', it.held); u.textContent = S.price == null ? '—' : fmtUsdCompact(parseFloat(it.held) * S.price); tr.appendChild(u);
+    var u = el('td', 'num usd'); u.setAttribute('data-amt', it.total); u.textContent = S.price == null ? '—' : fmtUsdCompact(parseFloat(it.total) * S.price); tr.appendChild(u);
     tr.addEventListener('click', function () { selectCluster(it.id); });
     if (S.selected && S.selected.kind === 'cluster' && S.selected.id === it.id) tr.className = 'sel';
     return tr;
@@ -1906,12 +1925,13 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       var main = el('div', 'd-main x-pad'); main.appendChild(el('span', 'vt', c.name)); main.appendChild(el('span', 'd-lbl', c.members + ' wallets')); box.appendChild(main);
       var act = el('div', 'd-actions'); act.appendChild(copyBtn(c.main)); var om = el('button', 'btn', 'Open the main wallet'); om.type = 'button';
       om.addEventListener('click', function () { selectWallet(c.main); }); act.appendChild(om); box.appendChild(act);
-      box.appendChild(pnlBox({ cluster: c.id }));
       box.appendChild(buildBalance(null, { path: '/group', params: { kind: 'cluster', id: c.id } }));
       var usd = function (n) { return S.price != null ? fmtUsdCompact(n * S.price) : ''; };
       var sg = function (n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + fmtCompact(String(Math.abs(n))); };
       var grid = el('div', 'd-grid');
-      grid.appendChild(dcell('Total held', fmtCompact(String(t.held_rize)) + ' RIZE', usd(t.held_rize), null, 'total'));
+      grid.appendChild(dcell('Total', fmtCompact(String(t.total_rize)) + ' RIZE', usd(t.total_rize), null, 'total'));
+      grid.appendChild(dcell('Held', fmtCompact(String(t.held_rize)) + ' RIZE', usd(t.held_rize)));
+      if (t.bonded_rize > 0) grid.appendChild(dcell('Bonded (governance)', fmtCompact(String(t.bonded_rize)) + ' RIZE', usd(t.bonded_rize)));
       grid.appendChild(dcell('Buys', fmtCompact(String(t.buy_rize)) + ' RIZE', fmtUsdCompact(t.buy_usd)));
       grid.appendChild(dcell('Sells', fmtCompact(String(t.sell_rize)) + ' RIZE', fmtUsdCompact(t.sell_usd)));
       grid.appendChild(dcell('Net buy / sell', sg(t.net_rize) + ' RIZE', (t.net_usd < 0 ? '−' : t.net_usd > 0 ? '+' : '') + fmtUsdCompact(Math.abs(t.net_usd)), t.net_rize < 0 ? 'err' : null));
@@ -1919,12 +1939,13 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       grid.appendChild(dcell('CEX OUT', fmtCompact(String(t.cex_out_rize)) + ' RIZE', fmtUsdCompact(t.cex_out_usd)));
       grid.appendChild(dcell('CEX net flows', sg(t.cex_net_rize) + ' RIZE', (t.cex_net_usd < 0 ? '−' : t.cex_net_usd > 0 ? '+' : '') + fmtUsdCompact(Math.abs(t.cex_net_usd)), t.cex_net_rize < 0 ? 'err' : null));
       box.appendChild(grid);
+      box.appendChild(pnlBox({ cluster: c.id }));
       box.appendChild(el('div', 'd-sub', 'Wallets of the cluster (all-time activity; exchange flows valued at the current price)'));
       var list = el('div', 'emem');
       d.wallets.forEach(function (m) {
         var r = el('div', 'r'); r.title = m.address + (m.label ? ' — ' + m.label : '');
         var n = el('span', 'n'); n.appendChild(el('span', null, (m.address === c.main ? '★ ' : '') + (m.label || short(m.address)))); r.appendChild(n);
-        r.appendChild(el('span', 'v', fmtCompact(m.held_rize) + ' held · buy ' + fmtCompact(m.buy_rize) + ' · sell ' + fmtCompact(m.sell_rize) + ' · cex ' + fmtCompact(m.cex_in_rize) + '/' + fmtCompact(m.cex_out_rize)));
+        r.appendChild(el('span', 'v', fmtCompact(m.held_rize) + ' held' + (parseFloat(m.bonded_rize) > 0 ? ' + ' + fmtCompact(m.bonded_rize) + ' bonded' : '') + ' · buy ' + fmtCompact(m.buy_rize) + ' · sell ' + fmtCompact(m.sell_rize) + ' · cex ' + fmtCompact(m.cex_in_rize) + '/' + fmtCompact(m.cex_out_rize)));
         r.addEventListener('click', function () { selectWallet(m.address); });
         list.appendChild(r);
       });
@@ -2472,7 +2493,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     var un = seg('Rank by', [['rize', 'RIZE', 'Rank in RIZE'], ['usd', 'USD', 'Rank in USD']], function () { return A.unit; }, function (v) { if (A.unit === v) return; A.unit = v; if (A.computed) compute(); else dirty(); });
     bar.appendChild(un.node);
     // wallet / cluster
-    var by = seg('Group', [['wallet', 'Per wallet', 'One line per wallet'], ['cluster', 'Per cluster', 'One line per cluster of wallets (see the Clusters tab)']], function () { return A.by; }, function (v) { A.by = v; dirty(); });
+    var by = seg('Group', [['wallet', 'Per wallet', 'One line per wallet'], ['clusters', 'With clusters', 'The wallets of a cluster are added up into one line (see the Clusters tab); every other wallet keeps its own line']], function () { return A.by; }, function (v) { A.by = v; dirty(); });
     bar.appendChild(by.node);
     var gw = el('div', 'an-grp'); gw.appendChild(el('div', 'k', ' ')); gw.appendChild(go); bar.appendChild(gw);
 
@@ -2526,7 +2547,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     function render(d) {
       var def = AN_AGGS.filter(function (a) { return a[0] === d.meta.agg; })[0], keys = def[3];
       head.textContent = ''; body.textContent = '';
-      var hr = el('tr'); hr.appendChild(el('th', null, 'Rank')); hr.appendChild(el('th', null, d.meta.by === 'cluster' ? 'Cluster' : 'Address'));
+      var hr = el('tr'); hr.appendChild(el('th', null, 'Rank')); hr.appendChild(el('th', null, 'Address'));
       keys.forEach(function (k) {
         var c = COLS[k], t1 = el('th', 'num', c[0] + ' (RIZE)'); t1.title = c[4]; hr.appendChild(t1);
         if (c[2]) { var t2 = el('th', 'num', c[0] + ' (USD)'); t2.title = c[4]; hr.appendChild(t2); }
@@ -2534,7 +2555,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       head.appendChild(hr);
       d.items.forEach(function (it) {
         var tr = el('tr'); tr.appendChild(el('td', 'rk', String(it.rank)));
-        if (d.meta.by === 'cluster') {
+        if (it.is_cluster) {
           var c = el('td'), b = el('button', 'ad'); b.type = 'button'; b.title = it.main + ' (main wallet)';
           var w = el('span', 'an-cl'); w.appendChild(el('span', 'vt', it.name)); w.appendChild(el('span', 'sub', it.members + ' wallets')); b.appendChild(w);
           b.addEventListener('click', function (ev) { ev.stopPropagation(); selectCluster(it.id); }); c.appendChild(b); tr.appendChild(c);
@@ -2554,10 +2575,9 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       api('/analysis', params).then(function (d) {
         if (id !== A.reqId) return;
         A.total = d.total; A.pages = d.pages || 1;
-        if (d.built === false) { setSt('The clusters have not been built yet. They are rebuilt every few hours by the update.'); return; }
         if (!d.items.length) { setSt('Nothing matches this period and aggregator.'); fnote.textContent = '0 lines'; return; }
         setSt(''); render(d);
-        fnote.textContent = commas(d.total) + (d.meta.by === 'cluster' ? ' cluster' : ' wallet') + (d.total === 1 ? '' : 's') + ' · ranked in ' + (d.meta.unit === 'usd' ? 'USD' : 'RIZE');
+        fnote.textContent = commas(d.total) + ' line' + (d.total === 1 ? '' : 's') + ' · ranked in ' + (d.meta.unit === 'usd' ? 'USD' : 'RIZE') + (A.q.by === 'clusters' && d.meta.clusters_built === false ? ' · clusters not built yet: showing wallets' : '');
         wrap.scrollTop = 0;
       }).catch(function (e) { if (id === A.reqId) { body.textContent = ''; head.textContent = ''; setSt(explain(e) + (e && e.code === 'query_too_slow' ? ' A shorter period is faster.' : ''), true); } })
         .finally(function () { if (id === A.reqId) { A.loading = false; go.disabled = false; setPager(); } });
