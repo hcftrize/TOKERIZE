@@ -363,7 +363,8 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
 .app-an{padding:0 10px 10px;}
 .p-analysis{min-height:560px;}
 .p-analysis .p-head{padding-right:14px;}
-.an-module{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--cyan);background:var(--panel2);border:1px solid var(--border-strong);height:48px;padding:0 16px;min-width:340px;max-width:100%;cursor:pointer;color-scheme:dark;outline:none;border-radius:0;}
+.an-head{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:12px 14px;}
+.an-module{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--cyan);background:var(--panel2);border:1px solid var(--border-strong);height:36px;padding:0 10px;min-width:260px;max-width:100%;cursor:pointer;color-scheme:dark;outline:none;border-radius:0;}
 .an-module:focus{border-color:var(--cyan);}
 .an-bar{display:flex;flex-wrap:wrap;gap:14px 26px;padding:12px 14px;border-bottom:1px solid var(--border);align-items:flex-end;flex:none;}
 .an-grp{display:flex;flex-direction:column;gap:5px;min-width:0;}
@@ -381,7 +382,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
 @media (hover:hover){.an-go:hover{background:var(--navy2);}}
 .an-go.dirty{box-shadow:0 0 0 2px rgba(126,224,255,.35);}
 .an-go:disabled{opacity:.55;cursor:default;}
-.p-analysis table.t{min-width:900px;}
+.p-analysis table.t{min-width:0;}
 .p-analysis table.t td.pos{color:var(--green);}.p-analysis table.t td.neg{color:var(--red);}
 .p-analysis table.t th.sc,.p-analysis table.t td.sc{background:rgba(126,224,255,.06);color:var(--text);}
 .p-analysis .an-cl{display:inline-flex;align-items:center;gap:8px;}
@@ -393,7 +394,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
 .p-analysis .p-body{max-height:640px;}
 @media(max-width:1100px){
   .app-an{padding:0 8px 8px;}
-  .an-module{min-width:0;width:100%;font-size:18px;}
+  .an-module{min-width:0;width:100%;}
 }
 @media(max-width:1100px){
   .app{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:none;}
@@ -683,7 +684,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
 <main class="app-an">
   <!-- ============ ANALYSIS DASHBOARD ============ -->
   <section class="panel p-analysis" aria-label="Analysis dashboard">
-    <div class="p-head">
+    <div class="p-head an-head">
       <div class="p-title">Analysis dashboard</div>
       <select class="an-module" id="an-module" aria-label="Analysis module"></select>
     </div>
@@ -2419,7 +2420,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
 
   /* ================= Analysis Dashboard =================
      ANALYSES is the list of modules of the dropdown: to add one, add an entry { label, mount(root) } (mount fills `root`). */
-  var ANALYSES = { pressure: { label: 'Market Pressure Identifyer', mount: mountPressure } };
+  var ANALYSES = { pressure: { label: 'Market Pressure Detector', mount: mountPressure } };
   var AN = { module: 'pressure' };
   function initAnalysis() {
     var sel = $('an-module'); sel.textContent = '';
@@ -2428,19 +2429,17 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     ANALYSES[AN.module].mount($('an-root'));
   }
 
-  /* ---- MARKET PRESSURE IDENTIFYER: who buys, who sells, who moves RIZE to / from the exchanges, wallet by wallet or cluster by cluster ---- */
+  /* ---- MARKET PRESSURE DETECTOR: who buys, who sells, who moves RIZE to / from the exchanges, wallet by wallet or cluster by cluster ---- */
   var AN_PERIODS = [['30m', '30min', 30], ['1h', '1h', 60], ['4h', '4h', 240], ['1d', '1d', 1440], ['3d', '3d', 4320], ['1w', '1W', 10080], ['30d', '30d', 43200],
                     ['3m', '3M', 129600], ['1y', '1Y', 525600], ['all', 'ALL', 0], ['custom', 'Custom', -1]];
-  var AN_AGGS = [
-    ['buy_cexout', 'TOP BUY + CEX OUT', 'Buys plus RIZE withdrawn from exchanges', ['buy', 'cex_out'], 'BUY + CEX OUT'],
-    ['sell_cexin', 'TOP SELL + CEX IN', 'Sells plus RIZE sent to exchanges', ['sell', 'cex_in'], 'SELL + CEX IN'],
-    ['buy_pressure', 'TOP BUY PRESSURE', '(Buys − sells) + (CEX out − CEX in): the biggest net accumulation', ['buy', 'sell', 'net', 'cex_in', 'cex_out', 'cex_net'], 'BUY PRESSURE'],
-    ['sell_pressure', 'TOP SELL PRESSURE', '(Sells − buys) + (CEX in − CEX out): the biggest net distribution', ['buy', 'sell', 'net', 'cex_in', 'cex_out', 'cex_net'], 'SELL PRESSURE'],
-    ['cex_in', 'TOP CEX IN', 'Most RIZE sent to exchanges', ['cex_in'], null],
-    ['cex_out', 'TOP CEX OUT', 'Most RIZE withdrawn from exchanges', ['cex_out'], null]
+  var AN_AGGS = [                                     // key, label, tooltip, columns shown (nothing else)
+    ['buy_cexout', 'TOP BUY + CEX OUT', 'Net buy plus net RIZE withdrawn from exchanges: the wallets that buy and take their RIZE off the exchanges', ['net', 'cexnet']],
+    ['sell_cexin', 'TOP SELL + CEX IN', 'Net sell plus net RIZE sent to exchanges: the wallets that sell and bring their RIZE to the exchanges', ['net', 'cexnet']],
+    ['buy_pressure', 'TOP BUY PRESSURE', 'The biggest net buyers (buys minus sells)', ['net']],
+    ['sell_pressure', 'TOP SELL PRESSURE', 'The biggest net sellers (sells minus buys)', ['net']],
+    ['cex_in', 'TOP CEX IN', 'Most RIZE sent to exchanges', ['cex_in']],
+    ['cex_out', 'TOP CEX OUT', 'Most RIZE withdrawn from exchanges', ['cex_out']]
   ];
-  var PNL_COLS = [['ru', 'REALIZED GAINS (USD)', 'realized_usd', true], ['rr', 'REALIZED RIZE GAINS', 'realized_rize', false],
-                  ['uu', 'UNREALIZED GAINS (USD)', 'unrealized_usd', true], ['ur', 'UNREALIZED RIZE GAINS', 'unrealized_rize', false]];
   function mountPressure(root) {
     var A = { agg: 'buy_cexout', unit: 'rize', by: 'wallet', period: '1d', from: '', to: '', page: 1, pages: 1, total: null, q: null, loading: false, reqId: 0, computed: false };
     root.textContent = '';
@@ -2518,17 +2517,20 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     function sgn(x) { return x > 0 ? 'pos' : x < 0 ? 'neg' : ''; }
     function fmtS(x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + fmtCompact(String(Math.abs(x))); }
     function fmtSU(x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + fmtUsdCompact(Math.abs(x)); }
-    var COLS = {                                            // key -> [header, RIZE field, USD field, signed]
-      buy: ['BUY', 'buy_rize', 'buy_usd', false], sell: ['SELL', 'sell_rize', 'sell_usd', false], net: ['NET BUY/SELL', 'net_rize', 'net_usd', true],
-      cex_in: ['CEX IN', 'cex_in_rize', 'cex_in_usd', false], cex_out: ['CEX OUT', 'cex_out_rize', 'cex_out_usd', false], cex_net: ['CEX NET FLOWS', 'cex_net_rize', 'cex_net_usd', true]
+    var COLS = {                                            // key -> [header, RIZE field, USD field (or null), signed, tooltip]
+      net: ['NET BUY/SELL', 'net_rize', 'net_usd', true, 'Buys minus sells, all trades of the period. + = net buyer, − = net seller.'],
+      cexnet: ['NET CEX IN/OUT', 'cex_net_rize', null, true, 'RIZE withdrawn from exchanges minus RIZE sent to them. + = net withdrawn, − = net sent to exchanges.'],
+      cex_in: ['CEX IN', 'cex_in_rize', null, false, 'RIZE sent to an exchange.'],
+      cex_out: ['CEX OUT', 'cex_out_rize', null, false, 'RIZE withdrawn from an exchange.']
     };
     function render(d) {
       var def = AN_AGGS.filter(function (a) { return a[0] === d.meta.agg; })[0], keys = def[3];
       head.textContent = ''; body.textContent = '';
       var hr = el('tr'); hr.appendChild(el('th', null, 'Rank')); hr.appendChild(el('th', null, d.meta.by === 'cluster' ? 'Cluster' : 'Address'));
-      keys.forEach(function (k) { hr.appendChild(el('th', 'num', COLS[k][0] + ' (RIZE)')); hr.appendChild(el('th', 'num', COLS[k][0] + ' (USD)')); });
-      if (def[4]) hr.appendChild(el('th', 'num sc', def[4] + ' (' + (d.meta.unit === 'usd' ? 'USD' : 'RIZE') + ')'));
-      PNL_COLS.forEach(function (c) { var th = el('th', 'num', c[1]); th.title = PNL_TIPS[c[0]] + ' Whole history: the period above does not apply.'; hr.appendChild(th); });
+      keys.forEach(function (k) {
+        var c = COLS[k], t1 = el('th', 'num', c[0] + ' (RIZE)'); t1.title = c[4]; hr.appendChild(t1);
+        if (c[2]) { var t2 = el('th', 'num', c[0] + ' (USD)'); t2.title = c[4]; hr.appendChild(t2); }
+      });
       head.appendChild(hr);
       d.items.forEach(function (it) {
         var tr = el('tr'); tr.appendChild(el('td', 'rk', String(it.rank)));
@@ -2538,15 +2540,9 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
           b.addEventListener('click', function (ev) { ev.stopPropagation(); selectCluster(it.id); }); c.appendChild(b); tr.appendChild(c);
         } else tr.appendChild(addrCell(it.address, it.label ? { label: it.label, category: it.category, logo: it.logo } : null));
         keys.forEach(function (k) {
-          var cd = COLS[k], r = num(it[cd[1]]), u = num(it[cd[2]]);
+          var cd = COLS[k], r = num(it[cd[1]]);
           var t1 = el('td', 'num ' + (cd[3] ? sgn(r) : ''), cd[3] ? fmtS(r) : fmtCompact(it[cd[1]])); t1.title = it[cd[1]] + ' RIZE'; tr.appendChild(t1);
-          var t2 = el('td', 'num ' + (cd[3] ? sgn(u) : ''), cd[3] ? fmtSU(u) : fmtUsdCompact(u)); t2.title = '$' + it[cd[2]]; tr.appendChild(t2);
-        });
-        if (def[4]) { var sc = num(it.score); tr.appendChild(el('td', 'num sc', d.meta.unit === 'usd' ? fmtUsdCompact(sc) : fmtCompact(it.score))); }
-        PNL_COLS.forEach(function (c) {
-          var pn = it.pnl, v = pn && pn.known ? pn[c[2]] : null, usd = c[3];
-          var td = el('td', 'num ' + (v == null ? 'dim' : parseFloat(v) > 0 ? 'pos' : parseFloat(v) < 0 ? 'neg' : ''), v == null ? 'Unknown' : pnlSign(v, usd));
-          if (v != null) td.title = v + (usd ? ' USD' : ' RIZE'); tr.appendChild(td);
+          if (cd[2]) { var u = num(it[cd[2]]), t2 = el('td', 'num ' + sgn(u), fmtSU(u)); t2.title = '$' + it[cd[2]]; tr.appendChild(t2); }
         });
         tr.classList.add('nohover'); body.appendChild(tr);
       });
@@ -2561,8 +2557,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
         if (d.built === false) { setSt('The clusters have not been built yet. They are rebuilt every few hours by the update.'); return; }
         if (!d.items.length) { setSt('Nothing matches this period and aggregator.'); fnote.textContent = '0 lines'; return; }
         setSt(''); render(d);
-        var pr = d.meta.price ? ' · exchange flows valued at $' + parseFloat(d.meta.price).toPrecision(3) + ' per RIZE' : '';
-        fnote.textContent = commas(d.total) + (d.meta.by === 'cluster' ? ' cluster' : ' wallet') + (d.total === 1 ? '' : 's') + ' · ranked in ' + (d.meta.unit === 'usd' ? 'USD' : 'RIZE') + pr;
+        fnote.textContent = commas(d.total) + (d.meta.by === 'cluster' ? ' cluster' : ' wallet') + (d.total === 1 ? '' : 's') + ' · ranked in ' + (d.meta.unit === 'usd' ? 'USD' : 'RIZE');
         wrap.scrollTop = 0;
       }).catch(function (e) { if (id === A.reqId) { body.textContent = ''; head.textContent = ''; setSt(explain(e) + (e && e.code === 'query_too_slow' ? ' A shorter period is faster.' : ''), true); } })
         .finally(function () { if (id === A.reqId) { A.loading = false; go.disabled = false; setPager(); } });
