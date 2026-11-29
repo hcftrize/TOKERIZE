@@ -217,6 +217,8 @@ table.t tbody tr.pl{cursor:pointer;}
 .d-nav:disabled{opacity:.35;cursor:default;}
 @media (hover:hover){.d-nav:not(:disabled):hover{border-color:var(--cyan);color:var(--cyan);}}
 .x-padl{padding-left:40px;}
+.d-cell.unk .v{color:var(--dim);}
+.d-nav ~ .d-main{margin-top:8px;}
 .x-pad{padding-right:40px;}
 .d-kicker{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim);}
 .d-main{font-family:'DM Mono',monospace;font-size:15px;word-break:break-all;margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
@@ -357,6 +359,42 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
 .bal-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 .bal-note{font-family:'DM Mono',monospace;font-size:12.5px;color:var(--dim);padding:2px 12px 7px;}
 
+/* ---------- Analysis Dashboard: one wide panel under the four modules ---------- */
+.app-an{padding:0 10px 10px;}
+.p-analysis{min-height:560px;}
+.p-analysis .p-head{padding-right:14px;}
+.an-module{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--cyan);background:var(--panel2);border:1px solid var(--border-strong);height:48px;padding:0 16px;min-width:340px;max-width:100%;cursor:pointer;color-scheme:dark;outline:none;border-radius:0;}
+.an-module:focus{border-color:var(--cyan);}
+.an-bar{display:flex;flex-wrap:wrap;gap:14px 26px;padding:12px 14px;border-bottom:1px solid var(--border);align-items:flex-end;flex:none;}
+.an-grp{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.an-grp > .k{font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
+.an-seg{display:flex;flex-wrap:wrap;gap:4px;}
+.an-seg button{font-family:'Rajdhani',sans-serif;font-size:14.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;background:var(--panel2);border:1px solid var(--border-strong);color:var(--muted);height:32px;padding:0 11px;cursor:pointer;}
+.an-seg button[aria-pressed="true"]{background:rgba(126,224,255,.14);border-color:var(--cyan);color:var(--cyan);}
+@media (hover:hover){.an-seg button:hover{border-color:var(--cyan);color:var(--text);}}
+.an-custom{display:flex;gap:6px;align-items:center;margin-top:4px;}
+.an-custom[hidden]{display:none;}
+.an-custom input,.an-sel{font-family:'DM Mono',monospace;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--border-strong);height:32px;padding:0 8px;color-scheme:dark;outline:none;border-radius:0;}
+.an-sel{min-width:240px;cursor:pointer;height:34px;}
+.an-custom input:focus,.an-sel:focus{border-color:var(--cyan);}
+.an-go{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;letter-spacing:3px;text-transform:uppercase;height:42px;padding:0 28px;background:var(--navy);border:1px solid var(--cyan);color:var(--text);cursor:pointer;}
+@media (hover:hover){.an-go:hover{background:var(--navy2);}}
+.an-go.dirty{box-shadow:0 0 0 2px rgba(126,224,255,.35);}
+.an-go:disabled{opacity:.55;cursor:default;}
+.p-analysis table.t{min-width:900px;}
+.p-analysis table.t td.pos{color:var(--green);}.p-analysis table.t td.neg{color:var(--red);}
+.p-analysis table.t th.sc,.p-analysis table.t td.sc{background:rgba(126,224,255,.06);color:var(--text);}
+.p-analysis .an-cl{display:inline-flex;align-items:center;gap:8px;}
+.p-analysis .an-cl .sub{color:var(--dim);font-size:12.5px;}
+.p-analysis .an-pager{display:flex;gap:2px;align-items:center;}
+.p-analysis .an-pager .icon-btn{width:26px;height:28px;font-size:16px;}
+.p-analysis .an-pager .pg-input{width:46px;height:28px;font-size:14px;}
+.p-analysis .an-pager .pg-of{font-size:14px;margin:0 4px 0 2px;}
+.p-analysis .p-body{max-height:640px;}
+@media(max-width:1100px){
+  .app-an{padding:0 8px 8px;}
+  .an-module{min-width:0;width:100%;font-size:18px;}
+}
 @media(max-width:1100px){
   .app{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:none;}
   .p-top,.p-trades,.p-info,.p-holders,.p-transfers{grid-column:1;grid-row:auto;}
@@ -535,6 +573,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       <div class="p-tabs" role="tablist">
         <button class="p-tab" role="tab" id="hd-tab-holders" aria-selected="true" title="RIZE Top Holders">Top Holders</button>
         <button class="p-tab" role="tab" id="hd-tab-entities" aria-selected="false" title="What each known entity holds, all its addresses added up">Entities</button>
+        <button class="p-tab" role="tab" id="hd-tab-clusters" aria-selected="false" title="Groups of wallets fed by one wallet through plain RIZE transfers">Clusters</button>
       </div>
       <div class="pager" id="hpager">
         <button class="icon-btn" id="hg-first" aria-label="First page" title="First page">&laquo;</button>
@@ -557,6 +596,16 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
         <tbody id="erows"></tbody>
       </table>
       <div class="state" id="estate">Loading entities&hellip;</div>
+    </div>
+    <div class="p-body" id="cbody-wrap" hidden>
+      <table class="t">
+        <thead><tr>
+          <th>Rank</th><th>Cluster</th><th class="num" title="Wallets in the cluster">Wallets</th><th title="The wallet the cluster is named after">Main wallet</th>
+          <th class="num tot" title="RIZE held by all its wallets, all chains">Held</th><th>Token</th><th class="num">USD</th>
+        </tr></thead>
+        <tbody id="crows"></tbody>
+      </table>
+      <div class="state" id="cstate">Loading clusters&hellip;</div>
     </div>
     <div class="p-body" id="hbody-wrap">
       <table class="t">
@@ -631,6 +680,17 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
   </section>
 </main>
 
+<main class="app-an">
+  <!-- ============ ANALYSIS DASHBOARD ============ -->
+  <section class="panel p-analysis" aria-label="Analysis dashboard">
+    <div class="p-head">
+      <div class="p-title">Analysis dashboard</div>
+      <select class="an-module" id="an-module" aria-label="Analysis module"></select>
+    </div>
+    <div id="an-root"></div>
+  </section>
+</main>
+
 <footer class="site-footer">
   <div class="footer-logo"><img src="/assets/header-footer/tokerize-header-footer.png" alt="Tokerize"/></div>
   <nav class="footer-nav">
@@ -669,7 +729,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     price: null, status: null, selected: null, chartRange: 'max', chartData: {}
   };
 
-  var H = { page: 1, pages: 1, total: null, loading: false, reqId: 0, meta: null, view: 'holders', eLoading: false, eReqId: 0, eMeta: null };
+  var H = { page: 1, pages: 1, total: null, loading: false, reqId: 0, meta: null, view: 'holders', eLoading: false, eReqId: 0, eMeta: null, cLoading: false, cReqId: 0 };
   var HPAGE = 50;
 
   /* ================= formatting ================= */
@@ -1303,7 +1363,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     var c = el('div', 'd-cell' + (extra ? ' ' + extra : '')); c.appendChild(el('div', 'k', k)); c.appendChild(el('div', 'v' + (cls ? ' ' + cls : ''), v)); if (s) c.appendChild(el('div', 's', s)); return c;
   }
   function extLink(text, href) { var a = el('a', 'btn', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
-  function clearSelectedRows() { document.querySelectorAll('#rows tr.sel, #hrows tr.sel, #erows tr.sel, #mk-rows tr.sel, #mk-lrows tr.sel').forEach(function (r) { r.classList.remove('sel'); }); }
+  function clearSelectedRows() { document.querySelectorAll('#rows tr.sel, #hrows tr.sel, #erows tr.sel, #crows tr.sel, #mk-rows tr.sel, #mk-lrows tr.sel').forEach(function (r) { r.classList.remove('sel'); }); }
   function markWalletButton() { var b = $('btn-filter'); if (b) { b.classList.toggle('on', !!S.address && S.selected && S.selected.address === S.address); b.textContent = (b.classList.contains('on') ? 'Showing only this wallet' : 'Filter transfers by this wallet'); } }
 
   /* ---- wallet balance chart (orange area, Arkham style): one point per day, rebuilt from the transfers ---- */
@@ -1385,7 +1445,37 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       c.fillStyle = '#1a1000'; c.fillText(ds, dx + dw / 2, dy + 11);
     }
   }
-  function buildBalance(addr) {
+  /* ---- trading profit: is this wallet / cluster profitable when it trades RIZE? Whole history, never a period (api/explorize/_pnl.js) ---- */
+  var PNL_TIPS = {
+    ru: 'Realized gains in dollars: what the wallet made by selling RIZE it had bought (sell price minus its average buy price), over all its trades.',
+    rr: 'Realized RIZE gains: RIZE kept by buying back cheaper RIZE it had sold (or lost by buying back dearer), over all its trades.',
+    uu: 'Unrealized gains in dollars at the current price: RIZE bought and not sold yet, current price minus average buy price.',
+    ur: 'Unrealized RIZE gains at the current price: RIZE sold and not bought back yet, how many RIZE it would win (or lose) buying them back now.'
+  };
+  function pnlSign(v, usd) {                          // "+1.2K" / "−340" / "0", never rounded to a wrong sign
+    var n = parseFloat(v); if (!isFinite(n)) return 'Unknown';
+    var a = Math.abs(n), txt = usd ? fmtUsdCompact(a) : fmtCompact(String(a));
+    if (a < (usd ? 0.005 : 0.0005)) return usd ? '$0' : '0';
+    return (n > 0 ? '+' : '−') + txt;
+  }
+  function pnlClass(v) { var n = parseFloat(v); return !isFinite(n) || n === 0 ? '' : n > 0 ? 'up' : 'down'; }
+  function pnlBox(src) {                              // a block that fills itself: the four figures, green / red, or Unknown
+    var wrap = el('div'); wrap.appendChild(el('div', 'd-sub', 'Trading profit · all trades, all time'));
+    var grid = el('div', 'd-grid'); grid.appendChild(el('div', 'state', 'Computing…')); wrap.appendChild(grid);
+    var params = {}; Object.keys(src).forEach(function (k) { params[k] = src[k]; }); if (S.price != null) params.price = String(S.price);
+    api('/pnl', params).then(function (d) {
+      grid.textContent = '';
+      var cell = function (k, v, usd, tip) { var c = dcell(k, pnlSign(v, usd) + (d.known && !usd && parseFloat(v) ? ' RIZE' : ''), '', d.known ? pnlClass(v) : null); c.title = tip; if (!d.known) c.classList.add('unk'); return c; };
+      grid.appendChild(cell('Realized gains', d.realized_usd, true, PNL_TIPS.ru));
+      grid.appendChild(cell('Realized RIZE gains', d.realized_rize, false, PNL_TIPS.rr));
+      grid.appendChild(cell('Unrealized gains', d.unrealized_usd, true, PNL_TIPS.uu));
+      grid.appendChild(cell('Unrealized RIZE gains', d.unrealized_rize, false, PNL_TIPS.ur));
+      if (!d.known) wrap.appendChild(el('div', 'hint', d.trades ? 'Not enough trades to tell: this wallet only sold, with no purchase to compare to.' : 'No trade found: nothing to judge.')).style.cssText = 'margin:6px 0 0;text-align:left;max-width:none;font-size:13px';
+      else wrap.appendChild(el('div', 'hint', d.trades + ' trade' + (d.trades === 1 ? '' : 's') + ' · average-price method · unrealized at the current price')).style.cssText = 'margin:6px 0 0;text-align:left;max-width:none;font-size:13px';
+    }).catch(function () { grid.textContent = ''; grid.appendChild(el('div', 'state err', 'Trading profit unavailable right now.')); });
+    return wrap;
+  }
+  function buildBalance(addr, src) {                   // src = { path, params }: the same chart for a group of wallets (cluster, entity)
     var wrap = el('div', 'bal'), head = el('div', 'bal-head'); head.appendChild(el('span', 'k', 'RIZE balance'));
     var rg = el('div', 'ranges');
     [['7', '1w'], ['30', '1m'], ['90', '3m'], ['365', '1y'], ['max', 'All']].forEach(function (r) {
@@ -1409,12 +1499,12 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       BAL.hover = Math.abs(pts[lo][0] - t) < Math.abs(pts[hi][0] - t) ? lo : hi; drawBal();
     });
     bx.addEventListener('mouseleave', function () { BAL.hover = -1; drawBal(); });
-    api('/wallet', { address: addr, view: 'history' }).then(function (d) {
+    (src ? api(src.path, src.params) : api('/wallet', { address: addr, view: 'history' })).then(function (d) {
       if (BAL.box !== bx) return;                       // another wallet was opened meanwhile
       var pts = d.points.map(function (p) { return [Date.parse(p.t + 'T00:00:00Z'), parseFloat(p.balance)]; });
-      if (pts.length < 2) { st.textContent = 'This wallet only appeared today: not enough history for a chart yet.'; return; }
+      if (pts.length < 2) { st.textContent = 'Not enough history for a chart yet (it needs at least two days of activity).'; return; }
       BAL.all = pts; st.style.display = 'none';
-      if (d.approximate) { note.hidden = false; note.textContent = 'Approximate: part of this wallet’s RIZE moved through contracts that the transfers cannot fully explain.'; }
+      if (d.approximate) { note.hidden = false; note.textContent = 'Approximate: part of this RIZE moved through contracts that the transfers cannot fully explain.'; }
       drawBal();
     }).catch(function (e) { if (BAL.box === bx) st.textContent = explain(e); });
     return wrap;
@@ -1479,6 +1569,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       f.addEventListener('click', function () { if (S.address === addr) S.address = ''; else S.address = addr; applyAddressUi(); reload(); markWalletButton(); });
       act.appendChild(f); act.appendChild(explorersMenu(addr));
       box.appendChild(act); markWalletButton();
+      if (!d.is_zero_address) box.appendChild(pnlBox({ address: addr }));
       if (d.status !== 'no_activity' && !d.is_zero_address) box.appendChild(buildBalance(addr));
       var grid = el('div', 'd-grid');
       if (d.is_zero_address) grid.appendChild(dcell('Null address', 'n/a', 'Used for mints and burns; it holds no balance.'));
@@ -1756,16 +1847,89 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     $('h-foot').textContent = 'Updated ' + ago(m.updated_at) + ' · ' + commas(H.eCount || 0) + ' entities';
     $('h-foot').title = 'Snapshot of Base block ' + (m.base_block == null ? '—' : m.base_block.toLocaleString('en-US')) + (m.snapshot_time ? ' (' + exact(m.snapshot_time) + ' UTC)' : '');
   }
+  function hdTabs(v) {                                 // which of the three tabs is on screen (also used at start-up)
+    H.view = v;
+    ['holders', 'entities', 'clusters'].forEach(function (k) { $('hd-tab-' + k).setAttribute('aria-selected', k === v ? 'true' : 'false'); });
+    $('hbody-wrap').hidden = v !== 'holders'; $('ebody-wrap').hidden = v !== 'entities'; $('cbody-wrap').hidden = v !== 'clusters';
+    $('hpager').style.visibility = v === 'holders' ? 'visible' : 'hidden';
+  }
   function hdShowView(v) {
-    H.view = v; var en = v === 'entities';
-    $('hd-tab-holders').setAttribute('aria-selected', en ? 'false' : 'true'); $('hd-tab-entities').setAttribute('aria-selected', en ? 'true' : 'false');
-    $('hbody-wrap').hidden = en; $('ebody-wrap').hidden = !en; $('hpager').style.visibility = en ? 'hidden' : 'visible';
-    hideTip();
-    if (en) { loadEntities(); setHFoot(); } else { loadHolders(); }
+    hdTabs(v); hideTip();
+    if (v === 'entities') { loadEntities(); setHFoot(); } else if (v === 'clusters') loadClusters(); else loadHolders();
     syncUrl();
   }
-  $('hd-tab-holders').addEventListener('click', function () { if (H.view !== 'holders') hdShowView('holders'); });
-  $('hd-tab-entities').addEventListener('click', function () { if (H.view !== 'entities') hdShowView('entities'); });
+  ['holders', 'entities', 'clusters'].forEach(function (k) { $('hd-tab-' + k).addEventListener('click', function () { if (H.view !== k) hdShowView(k); }); });
+
+  /* ---- Clusters tab: groups of wallets fed by one wallet (built by the indexer), biggest holders first ---- */
+  function clusterRow(it) {
+    var tr = el('tr'); tr.dataset.cluster = it.id;
+    tr.appendChild(el('td', 'rk', String(it.rank)));
+    var nm = el('td'); nm.title = it.name + ' (main wallet chosen by: ' + (it.basis === 'cex' ? 'most RIZE moved to / from exchanges' : it.basis === 'trade' ? 'most RIZE traded' : 'biggest holder') + ')';
+    nm.appendChild(el('span', 'vt', it.name)); tr.appendChild(nm);
+    tr.appendChild(el('td', 'num cnt', String(it.members)));
+    tr.appendChild(addrCell(it.main, null));
+    var tot = el('td', 'num tot', fmtCompact(it.held)); tot.title = it.held + ' RIZE'; tr.appendChild(tot);
+    var tk = el('td'); var w = el('span', 'tk'); var im = el('img'); im.src = LOGO; im.alt = ''; w.appendChild(im); w.appendChild(document.createTextNode('RIZE')); tk.appendChild(w); tr.appendChild(tk);
+    var u = el('td', 'num usd'); u.setAttribute('data-amt', it.held); u.textContent = S.price == null ? '—' : fmtUsdCompact(parseFloat(it.held) * S.price); tr.appendChild(u);
+    tr.addEventListener('click', function () { selectCluster(it.id); });
+    if (S.selected && S.selected.kind === 'cluster' && S.selected.id === it.id) tr.className = 'sel';
+    return tr;
+  }
+  function setCState(msg, isErr) { var x = $('cstate'); x.textContent = msg || ''; x.className = 'state' + (isErr ? ' err' : ''); x.hidden = !msg; }
+  function loadClusters(opts) {
+    opts = opts || {};
+    var id = ++H.cReqId; H.cLoading = true;
+    if (!opts.silent) { $('crows').textContent = ''; setCState('Loading clusters…'); }
+    api('/clusters', { limit: 100 }).then(function (d) {
+      if (id !== H.cReqId) return;
+      if (!d.built) { $('crows').textContent = ''; setCState('The clusters have not been built yet. They are rebuilt every few hours by the update.'); if (H.view === 'clusters') $('h-foot').textContent = ''; return; }
+      var body = $('crows'); body.textContent = '';
+      var frag = document.createDocumentFragment(); d.items.forEach(function (it) { frag.appendChild(clusterRow(it)); }); body.appendChild(frag);
+      setCState(d.items.length ? '' : 'No cluster found yet.');
+      if (!opts.silent) $('cbody-wrap').scrollTop = 0;
+      if (H.view === 'clusters') $('h-foot').textContent = 'Updated ' + ago(d.meta.updated_at) + ' · ' + commas(d.total) + ' cluster' + (d.total === 1 ? '' : 's') + (d.total > d.items.length ? ' (top ' + d.items.length + ')' : '');
+    }).catch(function (e) { if (id === H.cReqId && !opts.silent) { $('crows').textContent = ''; setCState(explain(e), true); } })
+      .finally(function () { if (id === H.cReqId) H.cLoading = false; });
+  }
+  function selectCluster(cid) {
+    cid = String(cid).toLowerCase();
+    S.selected = { kind: 'cluster', id: cid }; clearSelectedRows(); syncDetailBar(); syncUrl();
+    document.querySelectorAll('#crows tr').forEach(function (r) { if (r.dataset.cluster === cid) r.classList.add('sel'); });
+    var box = $('detail'); box.textContent = ''; box.appendChild(el('div', 'state', 'Loading cluster…')); showPanel('detail');
+    var params = { view: 'cluster', id: cid }; if (S.price != null) params.price = String(S.price);
+    api('/clusters', params).then(function (d) {
+      if (!S.selected || S.selected.kind !== 'cluster' || S.selected.id !== cid) return;
+      box.textContent = '';
+      var c = d.cluster, t = d.totals, k = kicker('Cluster'); k.classList.add('x-pad'); box.appendChild(k);
+      box.appendChild(closeX('cluster'));
+      var main = el('div', 'd-main x-pad'); main.appendChild(el('span', 'vt', c.name)); main.appendChild(el('span', 'd-lbl', c.members + ' wallets')); box.appendChild(main);
+      var act = el('div', 'd-actions'); act.appendChild(copyBtn(c.main)); var om = el('button', 'btn', 'Open the main wallet'); om.type = 'button';
+      om.addEventListener('click', function () { selectWallet(c.main); }); act.appendChild(om); box.appendChild(act);
+      box.appendChild(pnlBox({ cluster: c.id }));
+      box.appendChild(buildBalance(null, { path: '/group', params: { kind: 'cluster', id: c.id } }));
+      var usd = function (n) { return S.price != null ? fmtUsdCompact(n * S.price) : ''; };
+      var sg = function (n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + fmtCompact(String(Math.abs(n))); };
+      var grid = el('div', 'd-grid');
+      grid.appendChild(dcell('Total held', fmtCompact(String(t.held_rize)) + ' RIZE', usd(t.held_rize), null, 'total'));
+      grid.appendChild(dcell('Buys', fmtCompact(String(t.buy_rize)) + ' RIZE', fmtUsdCompact(t.buy_usd)));
+      grid.appendChild(dcell('Sells', fmtCompact(String(t.sell_rize)) + ' RIZE', fmtUsdCompact(t.sell_usd)));
+      grid.appendChild(dcell('Net buy / sell', sg(t.net_rize) + ' RIZE', (t.net_usd < 0 ? '−' : t.net_usd > 0 ? '+' : '') + fmtUsdCompact(Math.abs(t.net_usd)), t.net_rize < 0 ? 'err' : null));
+      grid.appendChild(dcell('CEX IN', fmtCompact(String(t.cex_in_rize)) + ' RIZE', fmtUsdCompact(t.cex_in_usd)));
+      grid.appendChild(dcell('CEX OUT', fmtCompact(String(t.cex_out_rize)) + ' RIZE', fmtUsdCompact(t.cex_out_usd)));
+      grid.appendChild(dcell('CEX net flows', sg(t.cex_net_rize) + ' RIZE', (t.cex_net_usd < 0 ? '−' : t.cex_net_usd > 0 ? '+' : '') + fmtUsdCompact(Math.abs(t.cex_net_usd)), t.cex_net_rize < 0 ? 'err' : null));
+      box.appendChild(grid);
+      box.appendChild(el('div', 'd-sub', 'Wallets of the cluster (all-time activity; exchange flows valued at the current price)'));
+      var list = el('div', 'emem');
+      d.wallets.forEach(function (m) {
+        var r = el('div', 'r'); r.title = m.address + (m.label ? ' — ' + m.label : '');
+        var n = el('span', 'n'); n.appendChild(el('span', null, (m.address === c.main ? '★ ' : '') + (m.label || short(m.address)))); r.appendChild(n);
+        r.appendChild(el('span', 'v', fmtCompact(m.held_rize) + ' held · buy ' + fmtCompact(m.buy_rize) + ' · sell ' + fmtCompact(m.sell_rize) + ' · cex ' + fmtCompact(m.cex_in_rize) + '/' + fmtCompact(m.cex_out_rize)));
+        r.addEventListener('click', function () { selectWallet(m.address); });
+        list.appendChild(r);
+      });
+      box.appendChild(list);
+    }).catch(function (er) { if (S.selected && S.selected.kind === 'cluster' && S.selected.id === cid) { box.textContent = ''; box.appendChild(closeX('cluster')); box.appendChild(el('div', 'state err', explain(er))); } });
+  }
 
   function selectEntity(name) {
     S.selected = { kind: 'entity', name: name }; clearSelectedRows(); syncDetailBar(); syncUrl();
@@ -1777,6 +1941,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
       var e = d.entity, k = kicker('Entity'); k.classList.add('x-pad'); box.appendChild(k);
       box.appendChild(closeX('entity'));
       var main = el('div', 'd-main x-pad'); main.appendChild(entName(e.name, e.logo)); if (e.category) main.appendChild(el('span', 'd-lbl', e.category)); box.appendChild(main);
+      box.appendChild(buildBalance(null, { path: '/group', params: { kind: 'entity', name: e.name } }));
       var grid = el('div', 'd-grid');
       grid.appendChild(dcell('Rank', '#' + e.rank, 'among the known entities'));
       grid.appendChild(dcell('Total', fmtCompact(e.total) + ' RIZE', S.price != null ? fmtUsdCompact(parseFloat(e.total) * S.price) : '', null, 'total'));
@@ -2242,12 +2407,166 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
     Object.keys(S.f).forEach(function (k) { if (S.f[k] !== '') p.set(k, S.f[k]); });
     if (S.page > 1) p.set('page', String(S.page));
     if (H.page > 1) p.set('hpage', String(H.page));
-    if (H.view === 'entities') p.set('hview', 'entities');
+    if (H.view !== 'holders') p.set('hview', H.view);
+    if (S.selected && S.selected.kind === 'cluster') p.set('cluster', S.selected.id);
     if (S.selected && S.selected.kind === 'entity') p.set('entity', S.selected.name);
     if (S.selected && S.selected.kind === 'wallet') p.set('wallet', S.selected.address);
     if (S.selected && S.selected.kind === 'tx') { p.set('tx', S.selected.hash); p.set('txchain', S.selected.chain); }
     var qs = p.toString();
     try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')); } catch (e) { /* ignore */ }
+  }
+
+
+  /* ================= Analysis Dashboard =================
+     ANALYSES is the list of modules of the dropdown: to add one, add an entry { label, mount(root) } (mount fills `root`). */
+  var ANALYSES = { pressure: { label: 'Market Pressure Identifyer', mount: mountPressure } };
+  var AN = { module: 'pressure' };
+  function initAnalysis() {
+    var sel = $('an-module'); sel.textContent = '';
+    Object.keys(ANALYSES).forEach(function (k) { var o = el('option', null, ANALYSES[k].label); o.value = k; sel.appendChild(o); });
+    sel.addEventListener('change', function () { AN.module = sel.value; var r = $('an-root'); r.textContent = ''; ANALYSES[AN.module].mount(r); });
+    ANALYSES[AN.module].mount($('an-root'));
+  }
+
+  /* ---- MARKET PRESSURE IDENTIFYER: who buys, who sells, who moves RIZE to / from the exchanges, wallet by wallet or cluster by cluster ---- */
+  var AN_PERIODS = [['30m', '30min', 30], ['1h', '1h', 60], ['4h', '4h', 240], ['1d', '1d', 1440], ['3d', '3d', 4320], ['1w', '1W', 10080], ['30d', '30d', 43200],
+                    ['3m', '3M', 129600], ['1y', '1Y', 525600], ['all', 'ALL', 0], ['custom', 'Custom', -1]];
+  var AN_AGGS = [
+    ['buy_cexout', 'TOP BUY + CEX OUT', 'Buys plus RIZE withdrawn from exchanges', ['buy', 'cex_out'], 'BUY + CEX OUT'],
+    ['sell_cexin', 'TOP SELL + CEX IN', 'Sells plus RIZE sent to exchanges', ['sell', 'cex_in'], 'SELL + CEX IN'],
+    ['buy_pressure', 'TOP BUY PRESSURE', '(Buys − sells) + (CEX out − CEX in): the biggest net accumulation', ['buy', 'sell', 'net', 'cex_in', 'cex_out', 'cex_net'], 'BUY PRESSURE'],
+    ['sell_pressure', 'TOP SELL PRESSURE', '(Sells − buys) + (CEX in − CEX out): the biggest net distribution', ['buy', 'sell', 'net', 'cex_in', 'cex_out', 'cex_net'], 'SELL PRESSURE'],
+    ['cex_in', 'TOP CEX IN', 'Most RIZE sent to exchanges', ['cex_in'], null],
+    ['cex_out', 'TOP CEX OUT', 'Most RIZE withdrawn from exchanges', ['cex_out'], null]
+  ];
+  var PNL_COLS = [['ru', 'REALIZED GAINS (USD)', 'realized_usd', true], ['rr', 'REALIZED RIZE GAINS', 'realized_rize', false],
+                  ['uu', 'UNREALIZED GAINS (USD)', 'unrealized_usd', true], ['ur', 'UNREALIZED RIZE GAINS', 'unrealized_rize', false]];
+  function mountPressure(root) {
+    var A = { agg: 'buy_cexout', unit: 'rize', by: 'wallet', period: '1d', from: '', to: '', page: 1, pages: 1, total: null, q: null, loading: false, reqId: 0, computed: false };
+    root.textContent = '';
+    var bar = el('div', 'an-bar'); root.appendChild(bar);
+    function seg(label, items, get, set) {                   // a row of buttons, one pressed
+      var g = el('div', 'an-grp'); g.appendChild(el('div', 'k', label)); var row = el('div', 'an-seg'), btns = {};
+      items.forEach(function (it) {
+        var b = el('button', null, it[1]); b.type = 'button'; if (it[2]) b.title = it[2]; btns[it[0]] = b;
+        b.addEventListener('click', function () { set(it[0]); paint(); }); row.appendChild(b);
+      });
+      function paint() { Object.keys(btns).forEach(function (k) { btns[k].setAttribute('aria-pressed', get() === k ? 'true' : 'false'); }); }
+      paint(); g.appendChild(row); return { node: g, row: row, paint: paint };
+    }
+    var go = el('button', 'an-go', 'Compute'); go.type = 'button';
+    function dirty() { go.classList.add('dirty'); }
+    // period
+    var per = seg('Period', AN_PERIODS.map(function (x) { return [x[0], x[1]]; }), function () { return A.period; }, function (v) { A.period = v; custom.hidden = v !== 'custom'; dirty(); });
+    var custom = el('div', 'an-custom'); custom.hidden = true;
+    var fi = el('input'), ti = el('input'); fi.type = ti.type = 'datetime-local'; fi.setAttribute('aria-label', 'From (UTC)'); ti.setAttribute('aria-label', 'To (UTC)');
+    fi.title = 'From (UTC)'; ti.title = 'To (UTC)';
+    [fi, ti].forEach(function (i) { i.addEventListener('input', function () { A.from = fi.value; A.to = ti.value; dirty(); }); });
+    custom.appendChild(fi); custom.appendChild(el('span', null, '→')); custom.appendChild(ti); custom.appendChild(el('span', 'dim', 'UTC'));
+    per.node.appendChild(custom); bar.appendChild(per.node);
+    // aggregator
+    var ag = el('div', 'an-grp'); ag.appendChild(el('div', 'k', 'Aggregator'));
+    var asel = el('select', 'an-sel'); asel.setAttribute('aria-label', 'Aggregator');
+    AN_AGGS.forEach(function (a) { var o = el('option', null, a[1]); o.value = a[0]; o.title = a[2]; asel.appendChild(o); });
+    asel.addEventListener('change', function () { A.agg = asel.value; dirty(); }); ag.appendChild(asel); bar.appendChild(ag);
+    // unit (simple switch: ranking in RIZE by default, or in USD)
+    var un = seg('Rank by', [['rize', 'RIZE', 'Rank in RIZE'], ['usd', 'USD', 'Rank in USD']], function () { return A.unit; }, function (v) { if (A.unit === v) return; A.unit = v; if (A.computed) compute(); else dirty(); });
+    bar.appendChild(un.node);
+    // wallet / cluster
+    var by = seg('Group', [['wallet', 'Per wallet', 'One line per wallet'], ['cluster', 'Per cluster', 'One line per cluster of wallets (see the Clusters tab)']], function () { return A.by; }, function (v) { A.by = v; dirty(); });
+    bar.appendChild(by.node);
+    var gw = el('div', 'an-grp'); gw.appendChild(el('div', 'k', ' ')); gw.appendChild(go); bar.appendChild(gw);
+
+    var wrap = el('div', 'p-body'), tbl = el('table', 't'), head = el('thead'), body = el('tbody'), st = el('div', 'state', 'Choose a period and an aggregator, then click COMPUTE.');
+    tbl.appendChild(head); tbl.appendChild(body); wrap.appendChild(tbl); wrap.appendChild(st); root.appendChild(wrap);
+    var foot = el('div', 'p-foot'), fnote = el('span', null, ' '), pager = el('div', 'an-pager');
+    foot.appendChild(fnote); foot.appendChild(pager); root.appendChild(foot);
+    var pf = el('button', 'icon-btn', '«'), pp = el('button', 'icon-btn', '‹'), pi = el('input', 'pg-input'), po = el('span', 'pg-of'), pn = el('button', 'icon-btn', '›'), pl = el('button', 'icon-btn', '»');
+    [pf, pp, pn, pl].forEach(function (b) { b.type = 'button'; }); pi.type = 'text'; pi.inputMode = 'numeric'; pi.value = '1';
+    [pf, pp, pi, po, pn, pl].forEach(function (n) { pager.appendChild(n); });
+    function setPager() {
+      pi.value = A.page; po.textContent = '/ ' + (A.total == null ? '…' : commas(A.pages));
+      var first = A.page <= 1, last = A.total != null && A.page >= A.pages;
+      pf.disabled = pp.disabled = first; pn.disabled = pl.disabled = last || !A.computed;
+    }
+    function goPage(n) { n = Math.max(1, n || 1); if (A.total != null) n = Math.min(n, A.pages); if (n === A.page || !A.q) { setPager(); return; } A.page = n; load(); }
+    pf.addEventListener('click', function () { goPage(1); }); pp.addEventListener('click', function () { goPage(A.page - 1); });
+    pn.addEventListener('click', function () { goPage(A.page + 1); }); pl.addEventListener('click', function () { goPage(A.pages); });
+    pi.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); goPage(parseInt(pi.value.replace(/[^0-9]/g, ''), 10)); pi.blur(); } });
+    pi.addEventListener('focus', function () { pi.select(); });
+    setPager();
+
+    function utc(v) { return v ? new Date(v + ':00Z').toISOString() : ''; }
+    function window_() {                                    // the period as { from, to } (ISO, UTC); frozen at COMPUTE so every page reads the same window
+      var p = AN_PERIODS.filter(function (x) { return x[0] === A.period; })[0];
+      if (A.period === 'all') return { from: '', to: '' };
+      if (A.period === 'custom') {
+        if (!A.from && !A.to) return { err: 'Pick a start and/or an end date for the custom period.' };
+        var f = utc(A.from), t = utc(A.to); if (f && t && f > t) return { err: 'The start must be before the end.' };
+        return { from: f, to: t };
+      }
+      return { from: new Date(Date.now() - p[2] * 60000).toISOString(), to: '' };
+    }
+    function compute() {
+      var w = window_(); if (w.err) { body.textContent = ''; head.textContent = ''; setSt(w.err, true); return; }
+      A.q = { agg: A.agg, unit: A.unit, by: A.by, from: w.from, to: w.to, price: S.price != null ? String(S.price) : '' };
+      A.page = 1; A.computed = true; go.classList.remove('dirty'); load();
+    }
+    go.addEventListener('click', compute);
+    function setSt(msg, err) { st.textContent = msg || ''; st.className = 'state' + (err ? ' err' : ''); st.hidden = !msg; }
+    function num(x) { return parseFloat(x || 0); }
+    function sgn(x) { return x > 0 ? 'pos' : x < 0 ? 'neg' : ''; }
+    function fmtS(x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + fmtCompact(String(Math.abs(x))); }
+    function fmtSU(x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + fmtUsdCompact(Math.abs(x)); }
+    var COLS = {                                            // key -> [header, RIZE field, USD field, signed]
+      buy: ['BUY', 'buy_rize', 'buy_usd', false], sell: ['SELL', 'sell_rize', 'sell_usd', false], net: ['NET BUY/SELL', 'net_rize', 'net_usd', true],
+      cex_in: ['CEX IN', 'cex_in_rize', 'cex_in_usd', false], cex_out: ['CEX OUT', 'cex_out_rize', 'cex_out_usd', false], cex_net: ['CEX NET FLOWS', 'cex_net_rize', 'cex_net_usd', true]
+    };
+    function render(d) {
+      var def = AN_AGGS.filter(function (a) { return a[0] === d.meta.agg; })[0], keys = def[3];
+      head.textContent = ''; body.textContent = '';
+      var hr = el('tr'); hr.appendChild(el('th', null, 'Rank')); hr.appendChild(el('th', null, d.meta.by === 'cluster' ? 'Cluster' : 'Address'));
+      keys.forEach(function (k) { hr.appendChild(el('th', 'num', COLS[k][0] + ' (RIZE)')); hr.appendChild(el('th', 'num', COLS[k][0] + ' (USD)')); });
+      if (def[4]) hr.appendChild(el('th', 'num sc', def[4] + ' (' + (d.meta.unit === 'usd' ? 'USD' : 'RIZE') + ')'));
+      PNL_COLS.forEach(function (c) { var th = el('th', 'num', c[1]); th.title = PNL_TIPS[c[0]] + ' Whole history: the period above does not apply.'; hr.appendChild(th); });
+      head.appendChild(hr);
+      d.items.forEach(function (it) {
+        var tr = el('tr'); tr.appendChild(el('td', 'rk', String(it.rank)));
+        if (d.meta.by === 'cluster') {
+          var c = el('td'), b = el('button', 'ad'); b.type = 'button'; b.title = it.main + ' (main wallet)';
+          var w = el('span', 'an-cl'); w.appendChild(el('span', 'vt', it.name)); w.appendChild(el('span', 'sub', it.members + ' wallets')); b.appendChild(w);
+          b.addEventListener('click', function (ev) { ev.stopPropagation(); selectCluster(it.id); }); c.appendChild(b); tr.appendChild(c);
+        } else tr.appendChild(addrCell(it.address, it.label ? { label: it.label, category: it.category, logo: it.logo } : null));
+        keys.forEach(function (k) {
+          var cd = COLS[k], r = num(it[cd[1]]), u = num(it[cd[2]]);
+          var t1 = el('td', 'num ' + (cd[3] ? sgn(r) : ''), cd[3] ? fmtS(r) : fmtCompact(it[cd[1]])); t1.title = it[cd[1]] + ' RIZE'; tr.appendChild(t1);
+          var t2 = el('td', 'num ' + (cd[3] ? sgn(u) : ''), cd[3] ? fmtSU(u) : fmtUsdCompact(u)); t2.title = '$' + it[cd[2]]; tr.appendChild(t2);
+        });
+        if (def[4]) { var sc = num(it.score); tr.appendChild(el('td', 'num sc', d.meta.unit === 'usd' ? fmtUsdCompact(sc) : fmtCompact(it.score))); }
+        PNL_COLS.forEach(function (c) {
+          var pn = it.pnl, v = pn && pn.known ? pn[c[2]] : null, usd = c[3];
+          var td = el('td', 'num ' + (v == null ? 'dim' : parseFloat(v) > 0 ? 'pos' : parseFloat(v) < 0 ? 'neg' : ''), v == null ? 'Unknown' : pnlSign(v, usd));
+          if (v != null) td.title = v + (usd ? ' USD' : ' RIZE'); tr.appendChild(td);
+        });
+        tr.classList.add('nohover'); body.appendChild(tr);
+      });
+    }
+    function load() {
+      var id = ++A.reqId; A.loading = true; go.disabled = true; setPager();
+      body.textContent = ''; head.textContent = ''; setSt('Computing…');
+      var q = A.q, params = { agg: q.agg, unit: q.unit, by: q.by, from: q.from, to: q.to, price: q.price, page: A.page, limit: 25 };
+      api('/analysis', params).then(function (d) {
+        if (id !== A.reqId) return;
+        A.total = d.total; A.pages = d.pages || 1;
+        if (d.built === false) { setSt('The clusters have not been built yet. They are rebuilt every few hours by the update.'); return; }
+        if (!d.items.length) { setSt('Nothing matches this period and aggregator.'); fnote.textContent = '0 lines'; return; }
+        setSt(''); render(d);
+        var pr = d.meta.price ? ' · exchange flows valued at $' + parseFloat(d.meta.price).toPrecision(3) + ' per RIZE' : '';
+        fnote.textContent = commas(d.total) + (d.meta.by === 'cluster' ? ' cluster' : ' wallet') + (d.total === 1 ? '' : 's') + ' · ranked in ' + (d.meta.unit === 'usd' ? 'USD' : 'RIZE') + pr;
+        wrap.scrollTop = 0;
+      }).catch(function (e) { if (id === A.reqId) { body.textContent = ''; head.textContent = ''; setSt(explain(e) + (e && e.code === 'query_too_slow' ? ' A shorter period is faster.' : ''), true); } })
+        .finally(function () { if (id === A.reqId) { A.loading = false; go.disabled = false; setPager(); } });
+    }
   }
 
   /* ================= start ================= */
@@ -2266,12 +2585,13 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
   if (q.get('mode') === 'raw') S.mode = 'raw';           // the unreconciled list: every transfer, one per line (debugging)
   $('f-chain').value = S.chain; buildTypesPop(); initTimeHeaders(); initQuickFilters(); initUsdInfo(); applyAddressUi(); refreshTimes(); updatePager();
   updateHPager(); mkShowView(); mkSyncFilterUi(); mkUpdatePager(); mkLoad(); loadVenues();
-  detailHint(); setupChartHover(); showPanel('detail');   // Details is the home of the explorer, the price chart is one tab away
-  if (q.get('hview') === 'entities') { H.view = 'entities'; $('hd-tab-holders').setAttribute('aria-selected', 'false'); $('hd-tab-entities').setAttribute('aria-selected', 'true'); $('hbody-wrap').hidden = true; $('ebody-wrap').hidden = false; $('hpager').style.visibility = 'hidden'; }
-  var marketReady = loadMarket(); loadChart('max'); if (H.view === 'entities') loadEntities(); else loadHolders();
+  initAnalysis(); detailHint(); setupChartHover(); showPanel('detail');   // Details is the home of the explorer, the price chart is one tab away
+  if (q.get('hview') === 'entities' || q.get('hview') === 'clusters') hdTabs(q.get('hview'));
+  var marketReady = loadMarket(); loadChart('max'); if (H.view === 'entities') loadEntities(); else if (H.view === 'clusters') loadClusters(); else loadHolders();
   loadStatus().then(function (d) { S.version = d && d.last_update ? d.last_update.published_at : null; });
   if (S.f.minu || S.f.maxu) marketReady.then(function () { load(); }, function () { load(); }); else load();
-  if (q.get('entity')) selectEntity(String(q.get('entity')).slice(0, 120));
+  if (/^0x[0-9a-fA-F]{40}$/.test(q.get('cluster') || '')) selectCluster(q.get('cluster'));
+  else if (q.get('entity')) selectEntity(String(q.get('entity')).slice(0, 120));
   else if (isAddr(q.get('wallet') || '')) selectWallet(q.get('wallet'), true);
   else if (isHash(q.get('tx') || '') && CHAINS[q.get('txchain')]) selectTx(q.get('txchain'), q.get('tx').toLowerCase());
 
@@ -2280,7 +2600,7 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
   function refreshPanels() {
     if (S.page === 1 && !S.loading && !S.f.to) load({ silent: true });
     if (M.page === 1 && !M.loading) mkLoad({ silent: true });
-    if (H.view === 'entities') { if (!H.eLoading) loadEntities({ silent: true }); } else if (!H.loading) loadHolders({ silent: true });
+    if (H.view === 'entities') { if (!H.eLoading) loadEntities({ silent: true }); } else if (H.view === 'clusters') { if (!H.cLoading) loadClusters({ silent: true }); } else if (!H.loading) loadHolders({ silent: true });
   }
   setInterval(function () {
     if (document.hidden) return;
