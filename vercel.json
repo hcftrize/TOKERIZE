@@ -59,6 +59,10 @@
     {
       "src": "/api/explorize/(status|transfers|wallet|tx|holders|market)",
       "dest": "/api/explorize/$1.js"
+    },
+    {
+      "src": "/api/explorize/(analysis|clusters|group|pnl)",
+      "dest": "/api/explorize/lab.js?r=$1"
     }
   ],
   "functions": {
