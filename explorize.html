@@ -1651,7 +1651,7 @@ table.cw td.z{color:var(--dim);}
       var pts = d.points.map(function (p) { return [Date.parse(p.t + 'T00:00:00Z'), parseFloat(p.balance)]; });
       if (pts.length < 2) { st.textContent = 'Not enough history for a chart yet.'; return; }
       BAL.all = pts; st.style.display = 'none';
-      if (d.approximate) { note.hidden = false; note.textContent = d.bond_drift ? 'Approximate: part of the bonded RIZE was bonded by or for another wallet.' : 'Approximate: part of this RIZE moved through contracts that the transfers cannot fully explain.'; }
+      if (d.approximate) { note.hidden = false; note.textContent = d.bond_drift ? (d.exact === false ? 'Approximate: the bonds of this wallet do not fully match the governance contract yet (checked again at every Top Holders update).' : 'Approximate: part of the bonded RIZE was bonded by or for another wallet.') : 'Approximate: part of this RIZE moved through contracts that the transfers cannot fully explain.'; }
       drawBal();
     }).catch(function (e) { if (BAL.box === bx) st.textContent = explain(e); });
     return wrap;
