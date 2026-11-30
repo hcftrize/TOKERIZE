@@ -87,17 +87,16 @@ const HISTORY_SQL = `SELECT to_char(date_trunc('day', block_time AT TIME ZONE 'U
   FROM transfers WHERE from_addr = ANY($1::bytea[]) OR to_addr = ANY($1::bytea[])
  GROUP BY 1 ORDER BY 1`;
 
-// rows of HISTORY_SQL + what the bonds table says is bonded now (BigInt, or null when unknown) -> { approximate, bond_drift, points }
-function balanceSeries(rows, bondedNow) {
+// day-by-day accumulation shared by both ways of building the curve: rows [{ d, net }] -> { points, floor } (floor < 0: the curve was lifted)
+function accumulate(rows) {
   const points = [];
-  let approximate = false, drift = false;
+  let floor = 0n;
   if (rows.length) {
     const DAY = 86400000;
     const start = Date.parse(rows[0].d + "T00:00:00Z");
     const today = Math.floor(Date.now() / DAY) * DAY;
     const net = new Map(rows.map((x) => [x.d, BigInt(x.net)]));
-    let acc = 0n, floor = 0n, gov = 0n;
-    for (const x of rows) gov += BigInt(x.gov);
+    let acc = 0n;
     const raw = [];
     for (let t = start; t <= Math.max(today, start); t += DAY) {
       const key = new Date(t).toISOString().slice(0, 10);
@@ -105,16 +104,63 @@ function balanceSeries(rows, bondedNow) {
       if (acc < floor) floor = acc;
       raw.push([key, acc]);
     }
-    approximate = floor < 0n;
+    for (const [key, v] of raw) points.push({ t: key, balance: formatUnits(v - floor) });
+  }
+  return { points, floor };
+}
+
+// LEGACY curve (used until the bond flows have been read): rows of HISTORY_SQL + what the bonds table says is bonded now (BigInt, or null
+// when unknown) -> { approximate, bond_drift, points }. It assumes every bond is paid and released by its own wallet.
+function balanceSeries(rows, bondedNow) {
+  let drift = false;
+  if (rows.length) {
+    let gov = 0n;
+    for (const x of rows) gov += BigInt(x.gov);
     // the transfers say `gov` RIZE went into the contract; if the contract says something else is bonded for this wallet, some of it was
     // bonded by or for another wallet (vesting, a bond sent as an NFT): the curve is then only an estimate
     if (bondedNow != null) {
       const diff = bondedNow > gov ? bondedNow - gov : gov - bondedNow, tol = 10n ** 18n + (gov > 0n ? gov / 1000n : 0n);
       drift = diff > tol;
     }
-    for (const [key, v] of raw) points.push({ t: key, balance: formatUnits(v - floor) });
   }
-  return { approximate: approximate || drift, bond_drift: drift, points };
+  const { points, floor } = accumulate(rows);
+  return { approximate: floor < 0n || drift, bond_drift: drift, points };
 }
 
-module.exports = { loadBonds, shapeBond, summarize, GOVERNANCE, HISTORY_SQL, balanceSeries };
+// ---- exact curve: RIZE held (every transfer, the governance contract included) + the bond flows of the wallets (see EXPLORIZE
+// indexer/bond_flows.py): bonds count for their OWNER, whoever paid for them, and a release counts when it leaves the contract.
+const FLOW_HISTORY_SQL = `WITH h AS (
+    SELECT date_trunc('day', block_time AT TIME ZONE 'UTC') AS d,
+           COALESCE(SUM(amount) FILTER (WHERE to_addr = ANY($1::bytea[])), 0) - COALESCE(SUM(amount) FILTER (WHERE from_addr = ANY($1::bytea[])), 0) AS net
+      FROM transfers WHERE from_addr = ANY($1::bytea[]) OR to_addr = ANY($1::bytea[]) GROUP BY 1),
+  f AS (
+    SELECT date_trunc('day', block_time AT TIME ZONE 'UTC') AS d, SUM(delta) AS net FROM bond_flows WHERE owner = ANY($1::bytea[]) GROUP BY 1)
+  SELECT to_char(COALESCE(h.d, f.d), 'YYYY-MM-DD') AS d, (COALESCE(h.net, 0) + COALESCE(f.net, 0))::text AS net
+    FROM h FULL JOIN f ON f.d = h.d ORDER BY 1`;
+
+// The "held + bonded" curve of a list of addresses (one wallet, or all the wallets of a cluster / an entity).
+// `run(sql, params)` runs a read-only query. Exact once the bond flows are fully read; the legacy estimate before that.
+// -> { approximate, bond_drift, points }: approximate = the curve had to be lifted, or a bond of these wallets does not match the contract.
+async function historySeries(addrs, run) {
+  let ready = false;
+  try {
+    const s = await run("SELECT complete FROM bond_flows_state WHERE id = 1", []);
+    ready = !!(s.rows[0] && s.rows[0].complete);
+  } catch (_) { ready = false; }                 // table not created yet: the indexer has not run the new version
+  if (ready) {
+    const [r, d] = await Promise.all([
+      run(FLOW_HISTORY_SQL, [addrs]),
+      run("SELECT 1 FROM bond_flow_diffs WHERE owner = ANY($1::bytea[]) LIMIT 1", [addrs]).catch(() => null),
+    ]);
+    const mismatch = !!(d && d.rows.length);
+    const { points, floor } = accumulate(r.rows);
+    return { approximate: floor < 0n || mismatch, bond_drift: mismatch, exact: floor >= 0n && !mismatch, points };
+  }
+  const [r, b] = await Promise.all([
+    run(HISTORY_SQL, [addrs, GOVERNANCE]),
+    run("SELECT COALESCE(SUM(bonded + queued), 0)::text AS n FROM bonds WHERE owner = ANY($1::bytea[])", [addrs]).catch(() => null),   // no bonds table yet: unknown
+  ]);
+  return balanceSeries(r.rows, b ? BigInt(b.rows[0].n) : null);
+}
+
+module.exports = { loadBonds, shapeBond, summarize, GOVERNANCE, HISTORY_SQL, FLOW_HISTORY_SQL, balanceSeries, historySeries };
