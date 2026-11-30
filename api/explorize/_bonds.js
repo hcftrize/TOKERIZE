@@ -87,7 +87,9 @@ const HISTORY_SQL = `SELECT to_char(date_trunc('day', block_time AT TIME ZONE 'U
   FROM transfers WHERE from_addr = ANY($1::bytea[]) OR to_addr = ANY($1::bytea[])
  GROUP BY 1 ORDER BY 1`;
 
-// day-by-day accumulation shared by both ways of building the curve: rows [{ d, net }] -> { points, floor } (floor < 0: the curve was lifted)
+// day-by-day accumulation shared by both ways of building the curve: rows [{ d, net, held?, bond? }] -> { points, floor }.
+// net = the day's change of held + bonded; held / bond = the same change split in its two parts (when known), so the chart can show
+// the balance only or the bonded only. floor < 0: the curve was lifted so it never shows a negative balance.
 function accumulate(rows) {
   const points = [];
   let floor = 0n;
@@ -95,16 +97,23 @@ function accumulate(rows) {
     const DAY = 86400000;
     const start = Date.parse(rows[0].d + "T00:00:00Z");
     const today = Math.floor(Date.now() / DAY) * DAY;
-    const net = new Map(rows.map((x) => [x.d, BigInt(x.net)]));
-    let acc = 0n;
+    const by = new Map(rows.map((x) => [x.d, x]));
+    const split = rows[0].held !== undefined;
+    let acc = 0n, h = 0n, bd = 0n;
     const raw = [];
     for (let t = start; t <= Math.max(today, start); t += DAY) {
       const key = new Date(t).toISOString().slice(0, 10);
-      acc += net.get(key) || 0n;
+      const x = by.get(key);
+      if (x) { acc += BigInt(x.net); if (split) { h += BigInt(x.held); bd += BigInt(x.bond); } }
       if (acc < floor) floor = acc;
-      raw.push([key, acc]);
+      raw.push([key, acc, h, bd]);
     }
-    for (const [key, v] of raw) points.push({ t: key, balance: formatUnits(v - floor) });
+    const pos = (v) => (v < 0n ? 0n : v);
+    for (const [key, v, hv, bv] of raw) {
+      const pt = { t: key, balance: formatUnits(v - floor) };
+      if (split) { pt.held = formatUnits(pos(hv)); pt.bonded = formatUnits(pos(bv)); }
+      points.push(pt);
+    }
   }
   return { points, floor };
 }
@@ -123,7 +132,8 @@ function balanceSeries(rows, bondedNow) {
       drift = diff > tol;
     }
   }
-  const { points, floor } = accumulate(rows);
+  // legacy split: the bonded part is what went into the contract (gov), the rest is held
+  const { points, floor } = accumulate(rows.map((x) => ({ d: x.d, net: x.net, held: (BigInt(x.net) - BigInt(x.gov)).toString(), bond: x.gov })));
   return { approximate: floor < 0n || drift, bond_drift: drift, points };
 }
 
@@ -135,7 +145,8 @@ const FLOW_HISTORY_SQL = `WITH h AS (
       FROM transfers WHERE from_addr = ANY($1::bytea[]) OR to_addr = ANY($1::bytea[]) GROUP BY 1),
   f AS (
     SELECT date_trunc('day', block_time AT TIME ZONE 'UTC') AS d, SUM(delta) AS net FROM bond_flows WHERE owner = ANY($1::bytea[]) GROUP BY 1)
-  SELECT to_char(COALESCE(h.d, f.d), 'YYYY-MM-DD') AS d, (COALESCE(h.net, 0) + COALESCE(f.net, 0))::text AS net
+  SELECT to_char(COALESCE(h.d, f.d), 'YYYY-MM-DD') AS d, (COALESCE(h.net, 0) + COALESCE(f.net, 0))::text AS net,
+         COALESCE(h.net, 0)::text AS held, COALESCE(f.net, 0)::text AS bond
     FROM h FULL JOIN f ON f.d = h.d ORDER BY 1`;
 
 // The "held + bonded" curve of a list of addresses (one wallet, or all the wallets of a cluster / an entity).
