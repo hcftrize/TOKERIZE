@@ -1,11 +1,12 @@
-// "Who" filters shared by Transfers and Trades: a wallet address, or a whole entity ("Kraken" = every address tagged Kraken).
+// "Who" filters shared by Transfers and Trades: a wallet address, a whole entity ("Kraken" = every address tagged Kraken) or a whole
+// cluster ("cluster:0x8bf9…" = every wallet of that cluster, the id being the address of its main wallet).
 // The leading underscore keeps Vercel from exposing this file as an endpoint (and from counting it as a function).
 const { query } = require("./_db");
 
 const ADDR = /^0x[0-9a-fA-F]{40}$/;
 const likeEscape = (s) => s.replace(/[\\%_]/g, (c) => "\\" + c);
 
-// "0xabc…" | "entity:Kraken" | "" -> null (no filter) | false (not understood) |
+// "0xabc…" | "entity:Kraken" | "cluster:0xabc…" | "" -> null (no filter) | false (not understood) |
 //   { label, addrs: Buffer[]  (addresses that hold or move the tokens),
 //     pools: string[]         (pool keys as "0x…" text, to match the venue side of a trade),
 //     poolBufs: Buffer[]      (the same as bytes, to match liquidity moves) }
@@ -15,6 +16,13 @@ async function resolveParty(v) {
   if (ADDR.test(s)) {
     const hex = s.slice(2).toLowerCase();
     return { label: s.toLowerCase(), addrs: [Buffer.from(hex, "hex")], pools: ["0x" + hex], poolBufs: [Buffer.from(hex, "hex")] };
+  }
+  const cm = /^cluster:(0x[0-9a-fA-F]{40})$/.exec(s);
+  if (cm) {
+    let rows = [];
+    try { rows = (await query("SELECT wallet FROM cluster_wallets WHERE cluster_id = $1", [cm[1].toLowerCase()])).rows; }
+    catch (err) { if (!err || err.code !== "42P01") throw err; }       // the clusters are not built yet: an empty cluster
+    return { label: "cluster:" + cm[1].toLowerCase(), addrs: rows.map((r) => Buffer.from(r.wallet)), pools: [], poolBufs: [] };
   }
   const m = /^entity:(.{1,60})$/s.exec(s);
   if (!m) return false;
@@ -40,10 +48,10 @@ async function resolveParty(v) {
 // Search box of the quick filters: entities first (with how many addresses they have), then individual labelled wallets.
 async function suggest(text) {
   const t = String(text || "").trim().slice(0, 42);
-  if (t.length < 2) return { entities: [], wallets: [] };
+  if (t.length < 2) return { entities: [], wallets: [], clusters: [] };
   const like = "%" + likeEscape(t.toLowerCase()) + "%";
   const hexPrefix = /^0x[0-9a-fA-F]{2,40}$/.test(t) ? likeEscape(t.slice(2).toLowerCase()) + "%" : null;
-  const [ents, venues, wallets] = await Promise.all([
+  const [ents, venues, wallets, cls] = await Promise.all([
     query(`SELECT entity AS name, COUNT(*)::int AS n, MIN(category) AS category, MIN(logo) AS logo FROM labels
             WHERE entity IS NOT NULL AND entity <> '' AND lower(entity) LIKE $1 ESCAPE '\\' GROUP BY entity ORDER BY n DESC, entity LIMIT 6`, [like]),
     query(`SELECT v.name, COUNT(p.*)::int AS n, MIN(v.logo) AS logo FROM venues v JOIN pools p ON p.venue = v.key
@@ -52,6 +60,11 @@ async function suggest(text) {
             WHERE category NOT IN ('pool') AND (lower(label) LIKE $1 ESCAPE '\\'
                   ${hexPrefix ? "OR encode(address,'hex') LIKE $2" : ""})
             GROUP BY address, label, category, logo, entity ORDER BY label LIMIT 8`, hexPrefix ? [like, hexPrefix] : [like]),
+    // clusters: by name ("cluster 0x8bf", "8bf") or by the start of the address of any of their wallets
+    query(`SELECT c.cluster_id AS id, c.name, c.members, encode(c.main,'hex') AS main FROM clusters c
+            WHERE lower(c.name) LIKE $1 ESCAPE '\\'
+               ${hexPrefix ? "OR EXISTS (SELECT 1 FROM cluster_wallets w WHERE w.cluster_id = c.cluster_id AND encode(w.wallet,'hex') LIKE $2)" : ""}
+            ORDER BY c.held DESC LIMIT 5`, hexPrefix ? [like, hexPrefix] : [like]).catch((err) => { if (err && err.code === "42P01") return { rows: [] }; throw err; }),
   ]);
   const byName = new Map();
   for (const r of ents.rows) byName.set(r.name.toLowerCase(), { name: r.name, addresses: r.n, category: r.category, logo: r.logo || null });
@@ -61,6 +74,7 @@ async function suggest(text) {
   }
   return {
     entities: [...byName.values()].sort((x, y) => y.addresses - x.addresses).slice(0, 6),
+    clusters: cls.rows.map((r) => ({ id: r.id, name: r.name, members: r.members, main: "0x" + r.main })),
     wallets: wallets.rows.map((r) => ({ address: "0x" + r.a, label: r.label, category: r.category, logo: r.logo || null, entity: r.entity || null })),
   };
 }

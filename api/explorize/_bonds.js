@@ -74,4 +74,47 @@ function summarize(rows, nowSec) {
   };
 }
 
-module.exports = { loadBonds, shapeBond, summarize };
+// ---- balance chart "held + bonded" (one wallet, or all the wallets of a cluster / an entity) ------------------------------------
+// Bonding RIZE is a plain transfer from the wallet to the GovernanceBonding contract, and releasing it is a transfer back. So the
+// curve of "held + bonded" is simply the net of every transfer EXCEPT those with the governance contract: bonding does not make
+// the total move. One point per day, from the first day to today, every chain together.
+const GOVERNANCE = Buffer.from("5a134098bdbeb05da9eac35439c5624547ed26ee", "hex");
+const HISTORY_SQL = `SELECT to_char(date_trunc('day', block_time AT TIME ZONE 'UTC'), 'YYYY-MM-DD') AS d,
+       (COALESCE(SUM(amount) FILTER (WHERE to_addr = ANY($1::bytea[]) AND from_addr <> $2::bytea), 0)
+        - COALESCE(SUM(amount) FILTER (WHERE from_addr = ANY($1::bytea[]) AND to_addr <> $2::bytea), 0))::text AS net,
+       (COALESCE(SUM(amount) FILTER (WHERE from_addr = ANY($1::bytea[]) AND to_addr = $2::bytea), 0)
+        - COALESCE(SUM(amount) FILTER (WHERE to_addr = ANY($1::bytea[]) AND from_addr = $2::bytea), 0))::text AS gov
+  FROM transfers WHERE from_addr = ANY($1::bytea[]) OR to_addr = ANY($1::bytea[])
+ GROUP BY 1 ORDER BY 1`;
+
+// rows of HISTORY_SQL + what the bonds table says is bonded now (BigInt, or null when unknown) -> { approximate, bond_drift, points }
+function balanceSeries(rows, bondedNow) {
+  const points = [];
+  let approximate = false, drift = false;
+  if (rows.length) {
+    const DAY = 86400000;
+    const start = Date.parse(rows[0].d + "T00:00:00Z");
+    const today = Math.floor(Date.now() / DAY) * DAY;
+    const net = new Map(rows.map((x) => [x.d, BigInt(x.net)]));
+    let acc = 0n, floor = 0n, gov = 0n;
+    for (const x of rows) gov += BigInt(x.gov);
+    const raw = [];
+    for (let t = start; t <= Math.max(today, start); t += DAY) {
+      const key = new Date(t).toISOString().slice(0, 10);
+      acc += net.get(key) || 0n;
+      if (acc < floor) floor = acc;
+      raw.push([key, acc]);
+    }
+    approximate = floor < 0n;
+    // the transfers say `gov` RIZE went into the contract; if the contract says something else is bonded for this wallet, some of it was
+    // bonded by or for another wallet (vesting, a bond sent as an NFT): the curve is then only an estimate
+    if (bondedNow != null) {
+      const diff = bondedNow > gov ? bondedNow - gov : gov - bondedNow, tol = 10n ** 18n + (gov > 0n ? gov / 1000n : 0n);
+      drift = diff > tol;
+    }
+    for (const [key, v] of raw) points.push({ t: key, balance: formatUnits(v - floor) });
+  }
+  return { approximate: approximate || drift, bond_drift: drift, points };
+}
+
+module.exports = { loadBonds, shapeBond, summarize, GOVERNANCE, HISTORY_SQL, balanceSeries };

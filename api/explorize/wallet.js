@@ -1,11 +1,11 @@
 // GET /api/explorize/wallet?address=0x...            -> balance per chain + governance + label
-// GET /api/explorize/wallet?address=0x...&view=history  -> RIZE balance, one point per day (all chains together),
+// GET /api/explorize/wallet?address=0x...&view=history  -> RIZE held + bonded, one point per day (all chains together),
 //                                                          rebuilt from the transfers (for the balance chart)
 // Balance per chain rebuilt from the indexed Transfer events (received - sent).
 // If the rebuilt balance is negative the transfers alone cannot explain it (routers, bridges...):
 // the answer then says "error" instead of showing a wrong number.
 const { CHAINS, CHAIN_ORDER, CHAIN_BY_ID, ZERO, query, fail, parseAddress, formatUnits } = require("./_db");
-const { loadBonds, summarize } = require("./_bonds");
+const { loadBonds, summarize, GOVERNANCE, HISTORY_SQL, balanceSeries } = require("./_bonds");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "method_not_allowed" });
@@ -54,7 +54,11 @@ module.exports = async function handler(req, res) {
 
     // Governance bonds + rank in the Top Holders (written once a day by the holders job).
     // Optional: if those tables do not exist yet, the wallet page simply has no governance block.
-    let governance = null, rank = null;
+    let governance = null, rank = null, cluster = null;
+    try {                                                    // the cluster this wallet belongs to (none before the first build)
+      const cl = await query(`SELECT c.cluster_id AS id, c.name, c.members FROM cluster_wallets w JOIN clusters c ON c.cluster_id = w.cluster_id WHERE w.wallet = $1`, [address]);
+      if (cl.rows[0]) cluster = { id: cl.rows[0].id, name: cl.rows[0].name, members: cl.rows[0].members };
+    } catch (_) { /* clusters not built yet */ }
     try {
       const nowSec = Math.floor(Date.now() / 1000);
       const [bondRows, rk] = await Promise.all([
@@ -71,6 +75,7 @@ module.exports = async function handler(req, res) {
       address: "0x" + hex,
       governance,
       rank,
+      cluster,
       is_zero_address: address.equals(ZERO),
       label: lab.rows[0] ? { label: lab.rows[0].label, category: lab.rows[0].category, logo: lab.rows[0].logo || null } : null,
       status: chains.length === 0 ? "no_activity" : anyError ? "error" : "ok",
@@ -83,38 +88,19 @@ module.exports = async function handler(req, res) {
   }
 };
 
-// Daily RIZE balance of the address over every indexed chain: the net of each day, accumulated, then one point per day
-// from the first day to today. If the accumulated balance dips below zero (a router or bridge moved tokens the transfers
-// cannot explain) the answer says so (approximate: true) and the curve is lifted so it never shows a negative balance.
+// Daily "held + bonded" RIZE of the address over every indexed chain (see balanceSeries in _bonds.js): the net of each day without the
+// transfers to / from the governance contract, accumulated, then one point per day from the first day to today. If the accumulated
+// balance dips below zero (a router or bridge moved tokens the transfers cannot explain) the answer says so (approximate: true) and
+// the curve is lifted so it never shows a negative balance.
 async function history(res, address, hex) {
   try {
-    const r = await query(
-      `SELECT to_char(date_trunc('day', block_time AT TIME ZONE 'UTC'), 'YYYY-MM-DD') AS d,
-              (COALESCE(SUM(amount) FILTER (WHERE to_addr = $1), 0)
-               - COALESCE(SUM(amount) FILTER (WHERE from_addr = $1), 0))::text AS net
-         FROM transfers WHERE from_addr = $1 OR to_addr = $1
-        GROUP BY 1 ORDER BY 1`, [address]);
-    const days = r.rows;
-    const points = [];
-    let approximate = false;
-    if (days.length) {
-      const DAY = 86400000;
-      const start = Date.parse(days[0].d + "T00:00:00Z");
-      const today = Math.floor(Date.now() / DAY) * DAY;
-      const net = new Map(days.map((x) => [x.d, BigInt(x.net)]));
-      let acc = 0n, floor = 0n;
-      const raw = [];
-      for (let t = start; t <= Math.max(today, start); t += DAY) {
-        const key = new Date(t).toISOString().slice(0, 10);
-        acc += net.get(key) || 0n;
-        if (acc < floor) floor = acc;
-        raw.push([key, acc]);
-      }
-      approximate = floor < 0n;
-      for (const [key, v] of raw) points.push({ t: key, balance: formatUnits(v - floor) });
-    }
+    const [r, b] = await Promise.all([
+      query(HISTORY_SQL, [[address], GOVERNANCE]),
+      query("SELECT COALESCE(SUM(bonded + queued), 0)::text AS n FROM bonds WHERE owner = $1", [address]).catch(() => null),   // no bonds table yet: unknown
+    ]);
+    const out = balanceSeries(r.rows, b ? BigInt(b.rows[0].n) : null);
     res.setHeader("Cache-Control", "public, s-maxage=20, stale-while-revalidate=20");
-    return res.status(200).json({ ok: true, address: "0x" + hex, approximate, points });
+    return res.status(200).json({ ok: true, address: "0x" + hex, ...out });
   } catch (err) {
     return fail(res, err);
   }

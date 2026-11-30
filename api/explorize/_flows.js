@@ -41,6 +41,12 @@ function parseWhen(v, end) {
   return isNaN(d.getTime()) ? false : d.toISOString();
 }
 
+// A plain transfer (alias t): not part of a trade, a liquidity move or a bridge message.
+const PLUMBING_T = `NOT EXISTS (SELECT 1 FROM trades x WHERE x.chain_id = t.chain_id AND x.tx_hash = t.tx_hash)
+        AND NOT EXISTS (SELECT 1 FROM liquidity_events y WHERE y.chain_id = t.chain_id AND y.tx_hash = t.tx_hash)
+        AND NOT EXISTS (SELECT 1 FROM ccip_messages c WHERE c.source_chain_id = t.chain_id AND c.source_tx = t.tx_hash)
+        AND NOT EXISTS (SELECT 1 FROM ccip_messages c WHERE c.dest_chain_id = t.chain_id AND c.dest_tx = t.tx_hash)`;
+
 // SQL text of the CTEs `cex`, `px`, `ev` (one row per source row: w, buy_r, buy_u, sell_r, sell_u, cin_r, cout_r; raw RIZE, USD).
 // `add(value)` appends a parameter and returns its $n. opts: { from, to, price, only: Buffer[] | null }
 function evCtes(add, opts) {
@@ -49,10 +55,7 @@ function evCtes(add, opts) {
   const only = (col) => (opts.only ? [`${col} = ANY(${add(opts.only)}::bytea[])`] : []);
   const where = (arr) => (arr.length ? " AND " + arr.join(" AND ") : "");
   const price = opts.price ? `${add(opts.price)}::numeric` : "NULL::numeric";
-  const plumbing = `NOT EXISTS (SELECT 1 FROM trades x WHERE x.chain_id = t.chain_id AND x.tx_hash = t.tx_hash)
-        AND NOT EXISTS (SELECT 1 FROM liquidity_events y WHERE y.chain_id = t.chain_id AND y.tx_hash = t.tx_hash)
-        AND NOT EXISTS (SELECT 1 FROM ccip_messages c WHERE c.source_chain_id = t.chain_id AND c.source_tx = t.tx_hash)
-        AND NOT EXISTS (SELECT 1 FROM ccip_messages c WHERE c.dest_chain_id = t.chain_id AND c.dest_tx = t.tx_hash)`;
+  const plumbing = PLUMBING_T;
   return `
     cex AS (SELECT COALESCE(array_agg(DISTINCT address), '{}'::bytea[]) AS a FROM labels WHERE category IN ('cex','exchange')),
     px AS (SELECT COALESCE(${price}, (SELECT price_usd FROM trades WHERE price_usd > 0 ORDER BY block_time DESC LIMIT 1)) AS p),
@@ -90,4 +93,4 @@ const FLOW_COLS = (a = "a") => `
 const SUMS = `COALESCE(SUM(buy_r),0) AS buy_r, COALESCE(SUM(buy_u),0) AS buy_u, COALESCE(SUM(sell_r),0) AS sell_r, COALESCE(SUM(sell_u),0) AS sell_u,
               COALESCE(SUM(cin_r),0) AS cin_r, COALESCE(SUM(cout_r),0) AS cout_r`;
 
-module.exports = { heavyQuery, parseWhen, evCtes, FLOW_COLS, SUMS };
+module.exports = { heavyQuery, parseWhen, evCtes, FLOW_COLS, SUMS, PLUMBING_T };
