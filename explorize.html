@@ -388,6 +388,11 @@ table.cw td.z{color:var(--dim);}
 .ds-btn[aria-expanded="true"]{border-color:var(--cyan);color:var(--cyan);}
 .ds-pop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:95;width:440px;max-width:calc(100vw - 24px);background:#101530;border:1px solid var(--border-strong);box-shadow:0 10px 28px rgba(0,0,0,.6);padding:14px 16px 12px;}
 .ds-pop[hidden]{display:none;}
+.pager-bottom{display:none;}
+.mod.is-full .pager-bottom{display:flex;margin-left:auto;}
+@media (max-width:1100px){.mod.is-full .pager-bottom{display:none;}}
+.ds-x{position:absolute;top:8px;right:8px;width:28px;height:28px;padding:0;background:var(--panel2);border:1px solid var(--border-strong);color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.ds-x:hover{border-color:var(--cyan);color:var(--cyan);}
 .ds-pop h6{margin:0 0 4px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text);}
 .ds-pop .ds-sub{font-family:'DM Mono',monospace;font-size:12.5px;color:var(--dim);margin-bottom:8px;line-height:1.5;}
 .ds-row{display:flex;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid var(--border);}
@@ -633,7 +638,7 @@ table.cw td.z{color:var(--dim);}
     </div>
     <div class="view" id="view-detail">
       <form class="chips" id="d-form" autocomplete="off">
-        <input type="text" id="d-address" placeholder="Search a wallet address or a transaction (0x&hellip;)" spellcheck="false" aria-label="Wallet address or transaction hash"/>
+        <span class="sw"><input type="text" id="d-address" placeholder="Search a wallet, an entity, a cluster or a transaction" spellcheck="false" aria-label="Wallet, entity, cluster or transaction"/></span>
       </form>
       <div class="detail" id="detail"></div>
     </div>
@@ -1284,6 +1289,7 @@ table.cw td.z{color:var(--dim);}
     $('pg-total').textContent = S.total == null ? '…' : commas(S.pages);
     var first = S.page <= 1, last = S.total != null && S.page >= S.pages;
     $('pg-first').disabled = first; $('pg-prev').disabled = first; $('pg-next').disabled = last; $('pg-last').disabled = last || S.total == null;
+    mirrorSync('pg');
   }
   function load(opts) {
     opts = opts || {};
@@ -1380,50 +1386,56 @@ table.cw td.z{color:var(--dim);}
     ev.preventDefault();
     var a = $('f-address').value.trim();
     if (a && S.address && !isAddr(S.address) && a === partyText(S.address)) return;       // the name of the entity / cluster already on
-    if (a && !isAddr(a)) { var f = sgBox && sgBox.querySelector('.qf-it'); if (f) f.click(); else sgFind(a, true); return; }
+    if (a && !isAddr(a)) { var f = SG_F.first(); if (f) f.click(); else SG_F.find(a, true); return; }
     if (a) navStart(); S.address = a.toLowerCase(); applyAddressUi(); reload(); if (S.address) selectWallet(S.address, true);
   });
-  /* the search box of Transfers: a 0x, or a name (an entity, a cluster, a labelled wallet) picked from the list */
-  var sgBox = null, sgSeq = 0, sgTimer = null;
-  function sgClose() { if (sgBox) { sgBox.remove(); sgBox = null; } }
+  /* the search boxes of Transfers and of Details: a 0x (or a hash), or a name picked from a list of entities, clusters and labelled wallets */
+  var SG = [];
+  function sgClose() { SG.forEach(function (g) { g.close(); }); }
+  function attachSuggest(input, pick, plain) {         // plain(text): true when the text is not a name (a 0x, a hash): no list
+    var box = null, seq = 0, timer = null, g = {};
+    g.close = function () { if (box) { box.remove(); box = null; } };
+    g.first = function () { return box && box.querySelector('.qf-it'); };
+    g.find = function (t, enter) {
+      var id = ++seq;
+      api('/transfers', { suggest: t }).then(function (d) {
+        if (id !== seq || input.value.trim() !== t) return;
+        g.close(); box = el('div', 'qf sugg'); var list = el('div', 'qf-list'); box.appendChild(list);
+        var row = function (parts, kind, v) { var b = el('button', 'qf-it'); b.type = 'button'; parts.forEach(function (p) { b.appendChild(p); }); b.addEventListener('mousedown', function (ev) { ev.preventDefault(); }); b.addEventListener('click', function () { g.close(); pick(kind, v); }); return b; };
+        (d.entities || []).forEach(function (e, i) {
+          if (!i) list.appendChild(el('div', 'qf-sec', 'Entities'));
+          var nm = el('span', 'n'); if (e.logo) nm.appendChild(logoSpan(['entities', 'venues'], e.logo, e.name)); nm.appendChild(document.createTextNode(' ' + e.name));
+          list.appendChild(row([nm, el('span', 'c', e.addresses + ' address' + (e.addresses === 1 ? '' : 'es'))], 'entity', e.name));
+        });
+        (d.clusters || []).forEach(function (c, i) {
+          CNAME[c.id] = c.name;
+          if (!i) list.appendChild(el('div', 'qf-sec', 'Clusters'));
+          list.appendChild(row([el('span', 'n', c.name), el('span', 'c', c.members + ' wallets')], 'cluster', c.id));
+        });
+        (d.wallets || []).forEach(function (w, i) {
+          if (!i) list.appendChild(el('div', 'qf-sec', 'Wallets'));
+          list.appendChild(row([el('span', 'n', w.label), el('span', 'c', short(w.address))], 'wallet', w.address));
+        });
+        if (!list.children.length) list.appendChild(el('div', 'qf-empty', 'No wallet, entity or cluster found.'));
+        input.parentNode.appendChild(box);
+        if (enter) { var f = g.first(); if (f) f.click(); }
+      }).catch(function () { /* no list: a 0x still works */ });
+    };
+    input.addEventListener('input', function () {
+      var t = input.value.trim(); clearTimeout(timer);
+      if (plain(t) || t.length < 2) { g.close(); return; }
+      timer = setTimeout(function () { g.find(t, false); }, 200);
+    });
+    input.addEventListener('focus', function () { input.select(); });
+    input.addEventListener('blur', function () { setTimeout(g.close, 150); });
+    SG.push(g); return g;
+  }
   function sgPick(kind, v) {
-    sgClose();
     if (kind === 'wallet') { navStart(); S.address = v; applyAddressUi(); reload(); selectWallet(v, true); }
     else if (kind === 'cluster') selectCluster(v);
     else selectEntity(v);
   }
-  function sgFind(t, enter) {
-    var id = ++sgSeq;
-    api('/transfers', { suggest: t }).then(function (d) {
-      if (id !== sgSeq || $('f-address').value.trim() !== t) return;
-      sgClose(); sgBox = el('div', 'qf sugg'); var list = el('div', 'qf-list'); sgBox.appendChild(list);
-      var row = function (parts, kind, v) { var b = el('button', 'qf-it'); b.type = 'button'; parts.forEach(function (p) { b.appendChild(p); }); b.addEventListener('mousedown', function (ev) { ev.preventDefault(); }); b.addEventListener('click', function () { sgPick(kind, v); }); return b; };
-      (d.entities || []).forEach(function (e, i) {
-        if (!i) list.appendChild(el('div', 'qf-sec', 'Entities'));
-        var nm = el('span', 'n'); if (e.logo) nm.appendChild(logoSpan(['entities', 'venues'], e.logo, e.name)); nm.appendChild(document.createTextNode(' ' + e.name));
-        list.appendChild(row([nm, el('span', 'c', e.addresses + ' address' + (e.addresses === 1 ? '' : 'es'))], 'entity', e.name));
-      });
-      (d.clusters || []).forEach(function (c, i) {
-        CNAME[c.id] = c.name;
-        if (!i) list.appendChild(el('div', 'qf-sec', 'Clusters'));
-        list.appendChild(row([el('span', 'n', c.name), el('span', 'c', c.members + ' wallets')], 'cluster', c.id));
-      });
-      (d.wallets || []).forEach(function (w, i) {
-        if (!i) list.appendChild(el('div', 'qf-sec', 'Wallets'));
-        list.appendChild(row([el('span', 'n', w.label), el('span', 'c', short(w.address))], 'wallet', w.address));
-      });
-      if (!list.children.length) list.appendChild(el('div', 'qf-empty', 'No wallet, entity or cluster found.'));
-      $('f-address').parentNode.appendChild(sgBox);
-      if (enter) { var f = sgBox.querySelector('.qf-it'); if (f) f.click(); }
-    }).catch(function () { /* no list: a 0x still works */ });
-  }
-  $('f-address').addEventListener('input', function () {
-    var t = this.value.trim(); clearTimeout(sgTimer);
-    if (isAddr(t) || t.length < 2) { sgClose(); return; }
-    sgTimer = setTimeout(function () { sgFind(t, false); }, 200);
-  });
-  $('f-address').addEventListener('focus', function () { this.select(); });
-  $('f-address').addEventListener('blur', function () { setTimeout(sgClose, 150); });
+  var SG_F = attachSuggest($('f-address'), sgPick, isAddr);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') sgClose(); });
   $('f-chain').addEventListener('change', function () { S.chain = this.value; reload(); });
   $('f-clear').addEventListener('click', function () { S.address = ''; applyAddressUi(); reload(); markWalletButton(); });
@@ -1688,7 +1700,7 @@ table.cw td.z{color:var(--dim);}
 
   function selectWallet(addr, keepFilters, fromNav) {
     addr = addr.toLowerCase();
-    layReveal();
+    layReveal(); goDetails();
     if (!fromNav) navPush('wallet', addr);
     S.selected = { kind: 'wallet', address: addr }; clearSelectedRows(); syncDetailBar();
     if (!keepFilters) filterBy(addr); else syncUrl();
@@ -1739,7 +1751,7 @@ table.cw td.z{color:var(--dim);}
   }
 
   function selectTx(chain, hash) {
-    layReveal();
+    layReveal(); goDetails();
     S.selected = { kind: 'tx', chain: chain, hash: hash }; syncUrl(); syncDetailBar();
     clearSelectedRows(); document.querySelectorAll('#rows tr, #mk-rows tr, #mk-lrows tr').forEach(function (r) { if (r.dataset.tx === hash) r.classList.add('sel'); });
     var box = $('detail'); box.textContent = ''; box.appendChild(el('div', 'state', 'Loading transaction…')); showPanel('detail');
@@ -1772,6 +1784,7 @@ table.cw td.z{color:var(--dim);}
   function syncDetailBar() {                           // the Details bar shows the wallet or the transaction that is open
     var sel = S.selected, v = '';
     if (sel && sel.kind === 'wallet') v = sel.address; else if (sel && sel.kind === 'tx') v = sel.hash;
+    else if (sel && sel.kind === 'cluster') v = partyText('cluster:' + sel.id); else if (sel && sel.kind === 'entity') v = sel.name;
     if (!sel || sel.kind !== 'search') $('d-address').value = v;
   }
   function closeX(what) {                              // the small cross at the top right of the Details module
@@ -1814,7 +1827,14 @@ table.cw td.z{color:var(--dim);}
       });
     });
   }
-  $('d-form').addEventListener('submit', function (ev) { ev.preventDefault(); var v = $('d-address').value.trim(); if (v) openFromBar(v); });
+  var SG_D = attachSuggest($('d-address'), function (kind, v) { if (kind === 'wallet') openFromBar(v); else if (kind === 'cluster') selectCluster(v); else selectEntity(v); }, function (t) { return isAddr(t) || isHash(t); });
+  $('d-form').addEventListener('submit', function (ev) {
+    ev.preventDefault(); var v = $('d-address').value.trim(); if (!v) return;
+    var sel = S.selected, cur = sel && (sel.kind === 'cluster' ? partyText('cluster:' + sel.id) : sel.kind === 'entity' ? sel.name : '');
+    if (cur && v === cur) return;                                                   // the name of the page already open
+    if (isAddr(v) || isHash(v)) { openFromBar(v); return; }
+    var f = SG_D.first(); if (f) f.click(); else SG_D.find(v, true);                // a name: the first match, as in the Transfers bar
+  });
   $('d-address').addEventListener('input', function () {      // pasting a full address or hash is enough: no need to press Enter
     var v = this.value.trim().toLowerCase();
     var cur = S.selected && (S.selected.kind === 'wallet' ? S.selected.address : S.selected.hash);
@@ -1913,6 +1933,7 @@ table.cw td.z{color:var(--dim);}
     $('hg-input').value = H.page; $('hg-total').textContent = H.total == null ? '…' : commas(H.pages);
     var first = H.page <= 1, last = H.total != null && H.page >= H.pages;
     $('hg-first').disabled = first; $('hg-prev').disabled = first; $('hg-next').disabled = last; $('hg-last').disabled = last || H.total == null;
+    mirrorSync('hg');
   }
   function loadHolders(opts) {
     opts = opts || {};
@@ -1999,7 +2020,7 @@ table.cw td.z{color:var(--dim);}
     H.view = v;
     ['holders', 'entities', 'clusters'].forEach(function (k) { $('hd-tab-' + k).setAttribute('aria-selected', k === v ? 'true' : 'false'); });
     $('hbody-wrap').hidden = v !== 'holders'; $('ebody-wrap').hidden = v !== 'entities'; $('cbody-wrap').hidden = v !== 'clusters';
-    $('hpager').style.visibility = v === 'holders' ? 'visible' : 'hidden';
+    $('hpager').style.visibility = v === 'holders' ? 'visible' : 'hidden'; mirrorSync('hg');
   }
   function hdShowView(v) {
     hdTabs(v); hideTip();
@@ -2057,7 +2078,7 @@ table.cw td.z{color:var(--dim);}
   }
   function selectCluster(cid, fromNav, keepFilters) {
     cid = String(cid).toLowerCase();
-    layReveal();
+    layReveal(); goDetails();
     if (!fromNav) navPush('cluster', cid);
     S.selected = { kind: 'cluster', id: cid }; clearSelectedRows(); syncDetailBar();
     if (!keepFilters) filterBy('cluster:' + cid); else syncUrl();         // Transfers: the whole history of every wallet of the cluster
@@ -2116,7 +2137,7 @@ table.cw td.z{color:var(--dim);}
   }
 
   function selectEntity(name, fromNav, keepFilters) {
-    layReveal();
+    layReveal(); goDetails();
     if (!fromNav) navPush('entity', name);
     S.selected = { kind: 'entity', name: name }; clearSelectedRows(); syncDetailBar();
     if (!keepFilters) filterBy('entity:' + name); else syncUrl();         // Transfers: every address of the entity
@@ -2256,6 +2277,7 @@ table.cw td.z{color:var(--dim);}
     $('mk-input').value = M.page; $('mk-total').textContent = M.total == null ? '…' : commas(M.pages);
     var first = M.page <= 1, last = M.total != null && M.page >= M.pages;
     $('mk-first').disabled = first; $('mk-prev').disabled = first; $('mk-next').disabled = last; $('mk-last').disabled = last || M.total == null;
+    mirrorSync('mk');
   }
   function mkShowView() {
     var tr = M.view === 'trades', lq = M.view === 'liquidity', br = M.view === 'bridges';
@@ -2761,6 +2783,29 @@ table.cw td.z{color:var(--dim);}
     }
   }
 
+  /* the page buttons of Trades, Top Holders and Transfers are repeated at the bottom of the module when it is full width:
+     the bottom ones press the top ones, and are redrawn (page, total, disabled) each time the top ones are */
+  var MIRROR = {};
+  function mirrorPager(pre, foot) {
+    var box = el('div', 'pager pager-bottom'), top = $(pre + '-input').parentNode, bt = {};
+    [['first', '«', 'First page'], ['prev', '‹', 'Previous page']].forEach(function (d) { bt[d[0]] = el('button', 'icon-btn', d[1]); bt[d[0]].title = d[2]; box.appendChild(bt[d[0]]); });
+    var inp = el('input', 'pg-input'); inp.type = 'text'; inp.inputMode = 'numeric'; inp.setAttribute('aria-label', 'Page number'); box.appendChild(inp);
+    var of = el('span', 'pg-of'); box.appendChild(of);
+    [['next', '›', 'Next page'], ['last', '»', 'Last page']].forEach(function (d) { bt[d[0]] = el('button', 'icon-btn', d[1]); bt[d[0]].title = d[2]; box.appendChild(bt[d[0]]); });
+    Object.keys(bt).forEach(function (k) { bt[k].type = 'button'; bt[k].setAttribute('aria-label', bt[k].title); bt[k].addEventListener('click', function () { $(pre + '-' + k).click(); }); });
+    function go() { var t = $(pre + '-input'); t.value = inp.value; t.dispatchEvent(new Event('change')); inp.blur(); }
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); go(); } });
+    inp.addEventListener('change', go); inp.addEventListener('focus', function () { inp.select(); });
+    foot.appendChild(box);
+    MIRROR[pre] = function () {
+      inp.value = $(pre + '-input').value; of.textContent = '/ ' + $(pre + '-total').textContent;
+      Object.keys(bt).forEach(function (k) { bt[k].disabled = $(pre + '-' + k).disabled; });
+      box.style.visibility = top.style.visibility || '';
+    };
+    MIRROR[pre]();
+  }
+  function mirrorSync(pre) { if (MIRROR[pre]) MIRROR[pre](); }
+
   /* ================= display settings (desktop) =================
      Five modules. Each one is either half of the page (two side by side, as always) or the full width; it can be hidden, and moved up
      or down in the list. Nothing else: no free resizing. The choice is kept in this browser. */
@@ -2841,9 +2886,17 @@ table.cw td.z{color:var(--dim);}
     layChanged();
     var p = layPanel('details'); if (p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  function goDetails() {                              // a 0x (or a cluster, an entity, a tx) was clicked in another module: bring the Details module into view
+    if (!LAY.last || LAY.last === 'details') return;
+    var p = $('detail') && $('detail').closest('.panel'); if (!p || p.offsetParent === null) return;
+    var vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, r = p.getBoundingClientRect(), t = r.top - (vv ? vv.offsetTop : 0);
+    if (t >= 0 && t <= h * 0.35) return;                      // already at the top of the screen
+    p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   function layPopDraw() {
     var pop = $('ds-pop'); if (!pop || pop.hidden) return;
     pop.textContent = '';
+    var x = el('button', 'ds-x', '×'); x.type = 'button'; x.title = 'Close'; x.setAttribute('aria-label', 'Close display settings'); x.addEventListener('click', layPopClose); pop.appendChild(x);
     pop.appendChild(el('h6', null, 'Display settings'));
     pop.appendChild(el('div', 'ds-sub', 'Move a module, give it the full width, or hide it. Two modules fit side by side.'));
     LAY.order.forEach(function (id, i) {
@@ -2860,8 +2913,10 @@ table.cw td.z{color:var(--dim);}
     });
     var act = el('div', 'ds-act'), rs = el('button', 'btn ghost', 'Reset layout'); rs.type = 'button'; rs.addEventListener('click', layReset); act.appendChild(rs); pop.appendChild(act);
   }
+  function layPopClose() { var pop = $('ds-pop'), btn = $('b-display'); pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
   function layInit() {
     layLoad();
+    mirrorPager('mk', document.querySelector('.p-trades .p-foot')); mirrorPager('hg', document.querySelector('.p-holders .p-foot')); mirrorPager('pg', document.querySelector('.p-transfers .p-foot'));
     MODS.forEach(function (m) {
       var p = layPanel(m[0]); p.classList.add('mod'); p.dataset.mod = m[0];
       var head = p.querySelector('.p-head'), ctl = el('span', 'mod-ctl');
@@ -2871,8 +2926,9 @@ table.cw td.z{color:var(--dim);}
     });
     var btn = $('b-display'), pop = $('ds-pop');
     btn.addEventListener('click', function (ev) { ev.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', pop.hidden ? 'false' : 'true'); layPopDraw(); });
-    document.addEventListener('click', function (ev) { if (!pop.hidden && !pop.contains(ev.target) && ev.target !== btn) { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
-    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+    pop.addEventListener('click', function (ev) { ev.stopPropagation(); });        // the buttons are redrawn at each click: it must not count as a click outside
+    document.addEventListener('click', function (ev) { if (!pop.hidden && !pop.contains(ev.target) && ev.target !== btn) layPopClose(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) layPopClose(); });
     // which module was clicked last (the module a wallet, a cluster or a transaction is opened from)
     document.addEventListener('click', function (ev) { var p = ev.target && ev.target.closest ? ev.target.closest('.mod') : null; LAY.last = p ? p.dataset.mod : null; }, true);
     if (DESK.addEventListener) DESK.addEventListener('change', layApply); else if (DESK.addListener) DESK.addListener(layApply);
