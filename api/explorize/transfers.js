@@ -1,5 +1,6 @@
 // GET /api/explorize/transfers
-//   chain=all|base|ethereum|bsc|polygon   type=all|transfer|mint|burn   address=0x...
+//   chain=all|base|ethereum|bsc|polygon   type=all|transfer|mint|burn   address=0x…|entity:Kraken|cluster:0x…
+//                       (a wallet, or every address of an entity or of a cluster: lines where one of them is on either side)
 //   from=2026-11-01 | 2026-11-01T08:30      (UTC, inclusive)      to=... (UTC, inclusive)
 //   min=1000  max=50000                      (amount in RIZE, inclusive)
 //   minu=100  maxu=5000  price=0.0123        (value in USD, inclusive: the exact dollar value recorded for a trade, and amount x
@@ -66,8 +67,13 @@ module.exports = async function handler(req, res) {
   if (chainKey !== "all" && !CHAINS[chainKey]) return res.status(400).json({ error: "bad_chain" });
   const type = String(q.type || "all").toLowerCase();
   if (!["all", "transfer", "mint", "burn"].includes(type)) return res.status(400).json({ error: "bad_type" });
-  const address = parseAddress(q.address);
-  if (address === false) return res.status(400).json({ error: "bad_address" });
+  let address = null;                                   // addresses whose lines are wanted (one wallet, or all those of an entity / a cluster)
+  if (q.address != null && String(q.address).trim() !== "" && q.suggest == null) {
+    let w;
+    try { w = await resolveParty(q.address); } catch (err) { return fail(res, err); }
+    if (!w) return res.status(400).json({ error: "bad_address" });
+    address = w.addrs.length ? w.addrs : [Buffer.alloc(20, 1)];     // an entity with no address matches nothing
+  }
   const from = parseTime(q.from, false);
   if (from === false) return res.status(400).json({ error: "bad_from" });
   const to = parseTime(q.to, true);
@@ -140,7 +146,7 @@ module.exports = async function handler(req, res) {
       const w = [];
       w.push(`CASE t.side WHEN 'arbitrage' THEN 'arb' ELSE t.side END = ANY(${add(ts)}::text[])`);
       if (cid) w.push(`t.chain_id = ${add(cid)}`);
-      if (address) { const p = add(address); w.push(`(t.trader = ${p} OR t.sender = ${p})`); }
+      if (address) { const p = add(address) + "::bytea[]"; w.push(`(t.trader = ANY(${p}) OR t.sender = ANY(${p}))`); }
       if (from) w.push(`t.block_time >= ${add(from)}::timestamptz`);
       if (to) w.push(`t.block_time <= ${add(to)}::timestamptz`);
       if (min) w.push(`t.rize >= ${add(min)}::numeric`);
@@ -167,7 +173,7 @@ module.exports = async function handler(req, res) {
     if (want("liquidity")) {
       const w = [];
       if (cid) w.push(`e.chain_id = ${add(cid)}`);
-      if (address) w.push(`e.provider = ${add(address)}`);
+      if (address) w.push(`e.provider = ANY(${add(address)}::bytea[])`);
       if (from) w.push(`e.block_time >= ${add(from)}::timestamptz`);
       if (to) w.push(`e.block_time <= ${add(to)}::timestamptz`);
       // a liquidity line has the provider on one side and the pool on the other (which one depends on add / remove): either side matches
@@ -201,7 +207,7 @@ module.exports = async function handler(req, res) {
       const tm = "COALESCE(m.sent_at, m.received_at)";
       const w = [];
       if (cid) { const p = add(cid); w.push(`(m.source_chain_id = ${p} OR m.dest_chain_id = ${p})`); }
-      if (address) { const p = add(address); w.push(`(m.sender = ${p} OR m.receiver = ${p})`); }
+      if (address) { const p = add(address) + "::bytea[]"; w.push(`(m.sender = ANY(${p}) OR m.receiver = ANY(${p}))`); }
       if (from) w.push(`${tm} >= ${add(from)}::timestamptz`);
       if (to) w.push(`${tm} <= ${add(to)}::timestamptz`);
       if (min) w.push(`m.amount >= ${add(min)}::numeric`);
@@ -236,7 +242,7 @@ module.exports = async function handler(req, res) {
       const w = [];
       if (rest.length < 6) w.push(`${kind} = ANY(${add(rest)}::text[])`);
       if (cid) w.push(`transfers.chain_id = ${add(cid)}`);
-      if (address) { const p = add(address); w.push(`(transfers.from_addr = ${p} OR transfers.to_addr = ${p})`); }
+      if (address) { const p = add(address) + "::bytea[]"; w.push(`(transfers.from_addr = ANY(${p}) OR transfers.to_addr = ANY(${p}))`); }
       if (from) w.push(`transfers.block_time >= ${add(from)}::timestamptz`);
       if (to) w.push(`transfers.block_time <= ${add(to)}::timestamptz`);
       if (min) w.push(`transfers.amount >= ${add(min)}::numeric`);
@@ -350,7 +356,7 @@ module.exports = async function handler(req, res) {
   const add = (v) => { params.push(v); return "$" + params.length; };
   const where = [];
   if (chainKey !== "all") where.push(`chain_id = ${add(CHAINS[chainKey].id)}`);
-  if (address) { const p = add(address); where.push(`(from_addr = ${p} OR to_addr = ${p})`); }
+  if (address) { const p = add(address) + "::bytea[]"; where.push(`(from_addr = ANY(${p}) OR to_addr = ANY(${p}))`); }
   if (type === "mint") where.push(`from_addr = ${add(ZERO)}`);
   if (type === "burn") where.push(`to_addr = ${add(ZERO)}`);
   if (type === "transfer") { const z = add(ZERO); where.push(`from_addr <> ${z} AND to_addr <> ${z}`); }
