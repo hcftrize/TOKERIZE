@@ -3,7 +3,7 @@
 // added up over every address of the group. RIZE that moves between two addresses of the group nets out. One point per day, every chain
 // together, rebuilt from the transfers. Same answer shape as the wallet history: { ok, approximate, points: [{ t, balance }] }.
 const { query, fail } = require("./_db");
-const { GOVERNANCE, HISTORY_SQL, balanceSeries } = require("./_bonds");
+const { historySeries } = require("./_bonds");
 const { heavyQuery } = require("./_flows");
 const { resolveParty } = require("./_party");
 
@@ -26,12 +26,8 @@ module.exports = async function handler(req, res) {
     } else return res.status(400).json({ error: "bad_kind" });
     if (!addrs.length) return res.status(404).json({ error: "not_found" });
 
-    const [r, bn] = await Promise.all([
-      heavyQuery(HISTORY_SQL, [addrs, GOVERNANCE]),
-      query("SELECT COALESCE(SUM(bonded + queued), 0)::text AS n FROM bonds WHERE owner = ANY($1::bytea[])", [addrs]).catch(() => null),
-    ]);
-    const { approximate, bond_drift, points } = balanceSeries(r.rows, bn ? BigInt(bn.rows[0].n) : null);
+    const out = await historySeries(addrs, (sql, params) => heavyQuery(sql, params));
     res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=60");
-    return res.status(200).json({ ok: true, kind, addresses: addrs.length, approximate, bond_drift, points });
+    return res.status(200).json({ ok: true, kind, addresses: addrs.length, ...out });
   } catch (err) { return fail(res, err); }
 };
