@@ -201,7 +201,7 @@ table.t tbody tr.pl{cursor:pointer;}
 .p-info .view{flex:1;min-height:0;display:flex;flex-direction:column;}
 .p-info .view[hidden]{display:none;}
 .ranges{display:flex;gap:2px;}
-.ranges button{background:none;border:none;color:var(--dim);font-family:'DM Mono',monospace;font-size:14px;padding:5px 9px;cursor:pointer;}
+.ranges button{background:none;border:none;color:var(--dim);font-family:'DM Mono',monospace;font-size:14px;padding:5px 9px;cursor:pointer;text-transform:uppercase;}
 .ranges button:hover{color:var(--text);}
 .ranges button[aria-pressed="true"]{color:var(--text);background:rgba(255,255,255,.1);}
 .chart-box{flex:1;min-height:0;position:relative;margin:6px 8px 0;}
@@ -363,12 +363,10 @@ button,a,.ad,[role=button],.th-f,tr{touch-action:manipulation;}
 .bal{margin-top:14px;border:1px solid var(--border);background:var(--panel2);}
 .bal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--border);}
 .bal-head .k{font-size:17px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
-.bal-title{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap;}
-.bal-modes{display:flex;gap:6px;}
-.bal-modes button{background:none;border:1px solid var(--border-strong);color:var(--dim);font-family:'DM Mono',monospace;font-size:12.5px;padding:3px 9px;cursor:pointer;}
-.bal-modes button:hover:not(:disabled){color:var(--text);}
-.bal-modes button[aria-pressed="true"]{color:var(--text);border-color:var(--cyan);background:rgba(126,224,255,.08);}
-.bal-modes button:disabled{opacity:.35;cursor:default;}
+.bal-head{flex-wrap:wrap;}
+.bal-right{display:flex;align-items:center;gap:14px;margin-left:auto;}
+.bal-modes[hidden]{display:none;}
+.bal-modes{margin-right:4px;}
 .bal-box{position:relative;height:190px;}
 .bal-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 .bal-note{font-family:'DM Mono',monospace;font-size:12.5px;color:var(--dim);padding:2px 12px 7px;}
@@ -389,9 +387,10 @@ table.cw td.z{color:var(--dim);}
 
 
 /* ---------- display settings (desktop): every module can be moved, widened to the full page or hidden ---------- */
-.top-right{display:flex;flex-direction:column;align-items:flex-end;gap:7px;min-width:0;margin-top:-4px;}
-.ds-wrap{position:relative;flex:none;}
-.ds-btn{height:30px;padding:0 12px;font-size:14px;}
+.top-right{display:contents;}
+.p-top{position:relative;}
+.ds-wrap{position:absolute;top:7px;right:18px;z-index:20;}
+.ds-btn{height:27px;padding:0 12px;font-size:13px;letter-spacing:1.3px;}
 .ds-btn[aria-expanded="true"]{border-color:var(--cyan);color:var(--cyan);}
 .ds-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:95;width:440px;max-width:calc(100vw - 24px);background:#101530;border:1px solid var(--border-strong);box-shadow:0 10px 28px rgba(0,0,0,.6);padding:14px 16px 12px;}
 .ds-pop[hidden]{display:none;}
@@ -470,7 +469,6 @@ table.cw td.z{color:var(--dim);}
   .p-top,.p-trades,.p-info,.p-holders,.p-transfers,.p-analysis{grid-column:1;grid-row:auto;}
   .p-top{order:1}.p-info{order:2;height:440px}.p-transfers{order:3;height:600px}.p-trades{order:4;height:600px}.p-holders{order:5;height:560px}.p-analysis{order:6;height:auto;}
   .stats{justify-content:flex-start;gap:18px 26px;}
-  .top-right{align-items:stretch;width:100%;margin-top:0;}
 }
 @media(max-width:768px){
   .site-header{padding:0 16px;height:68px;position:relative;flex-wrap:wrap;}.site-header-logo img{height:48px;}
@@ -526,16 +524,16 @@ table.cw td.z{color:var(--dim);}
       </div>
     </div>
     <div class="top-right">
+    <div class="ds-wrap">
+      <button type="button" class="btn ds-btn" id="b-display" aria-expanded="false" aria-controls="ds-pop">Display settings</button>
+      <div class="ds-pop" id="ds-pop" hidden role="dialog" aria-label="Display settings"></div>
+    </div>
     <div class="stats">
       <div class="stat"><div class="k">24H Volume</div><div class="v" id="st-vol">&mdash;</div></div>
       <div class="stat"><div class="k">Market Cap</div><div class="v" id="st-mcap">&mdash;</div></div>
       <div class="stat"><div class="k">FDV</div><div class="v" id="st-fdv">&mdash;</div></div>
       <div class="stat"><div class="k">Current Supply</div><div class="v" id="st-sup">&mdash;</div></div>
       <div class="stat"><div class="k">Max Supply</div><div class="v" id="st-max">&mdash;</div></div>
-    </div>
-    <div class="ds-wrap">
-      <button type="button" class="btn ds-btn" id="b-display" aria-expanded="false" aria-controls="ds-pop">Display settings</button>
-      <div class="ds-pop" id="ds-pop" hidden role="dialog" aria-label="Display settings"></div>
     </div>
     </div>
   </section>
@@ -1550,12 +1548,26 @@ table.cw td.z{color:var(--dim);}
     while (d < 6 && Math.abs(x * Math.pow(10, d) - Math.round(x * Math.pow(10, d))) > 1e-6) d++;
     return (v / div).toFixed(d) + sfx;
   }
+  /* what the chart can show depends on what is displayed: a wallet that only ever held RIZE (or only bonded it) in the period gets a plain
+     "RIZE Balance" (or "RIZE Bonded") title and no buttons; the two buttons appear only when both exist */
+  function balChrome(pts) {
+    var hasH = false, hasB = false;
+    if (BAL.split) pts.forEach(function (p) { if (p[2] > 0) hasH = true; if (p[3] > 0) hasB = true; });
+    var both = !BAL.split || (hasH && hasB);
+    if (!both || (BAL.mode === 'held' && !hasH) || (BAL.mode === 'bonded' && !hasB)) BAL.mode = 'total';
+    if (BAL.title) BAL.title.textContent = both ? 'RIZE Balance + Bonded' : hasB && !hasH ? 'RIZE Bonded' : 'RIZE Balance';
+    if (BAL.modes) {
+      BAL.modes.hidden = !(BAL.split && both);
+      BAL.modes.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.m === BAL.mode); x.setAttribute('aria-pressed', x.dataset.m === BAL.mode ? 'true' : 'false'); });
+    }
+  }
   function drawBal() {
     var cv = BAL.cv, box = BAL.box; if (!cv || !box || !box.isConnected) return;
     var dpr = window.devicePixelRatio || 1, W = box.clientWidth, Ht = box.clientHeight; if (!W || !Ht) return;
     cv.width = Math.round(W * dpr); cv.height = Math.round(Ht * dpr);
     var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, Ht);
     var pts = balPoints(); if (!pts || pts.length < 2) return;
+    balChrome(pts);
     var vi = BAL.mode === 'held' ? 2 : BAL.mode === 'bonded' ? 3 : 1, COL = BAL.mode === 'bonded' ? '#7ee0ff' : BAL_ORANGE, RGB = BAL.mode === 'bonded' ? '126,224,255' : '255,159,28';
     var R = 14, T = 16, B = 28, h = Ht - T - B;
     var t0 = pts[0][0], t1 = pts[pts.length - 1][0], lo = Infinity, hi = -Infinity;
@@ -1634,16 +1646,14 @@ table.cw td.z{color:var(--dim);}
     return wrap;
   }
   function buildBalance(addr, src) {                   // src = { path, params }: the same chart for a group of wallets (cluster, entity)
-    var wrap = el('div', 'bal'), head = el('div', 'bal-head'), ttl = el('div', 'bal-title'), modes = el('div', 'bal-modes'); ttl.appendChild(el('span', 'k', 'RIZE Balance + Bonded'));
+    var wrap = el('div', 'bal'), head = el('div', 'bal-head'), right = el('div', 'bal-right'), modes = el('div', 'ranges bal-modes'), title = el('span', 'k', 'RIZE Balance + Bonded'); head.appendChild(title);
+    modes.hidden = true;
     [['held', 'Balance only'], ['bonded', 'Bonded only']].forEach(function (m) {         // one click: only the balance, or only the bonded; the same click again goes back to both
-      var b = el('button', null, m[1]); b.type = 'button'; b.dataset.m = m[0]; b.setAttribute('aria-pressed', 'false'); b.hidden = true;
-      b.addEventListener('click', function () {
-        BAL.mode = BAL.mode === m[0] ? 'total' : m[0]; BAL.hover = -1;
-        modes.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.m === BAL.mode ? 'true' : 'false'); }); drawBal();
-      });
+      var b = el('button', null, m[1]); b.type = 'button'; b.dataset.m = m[0];
+      b.addEventListener('click', function () { BAL.mode = BAL.mode === m[0] ? 'total' : m[0]; BAL.hover = -1; drawBal(); });
       modes.appendChild(b);
     });
-    ttl.appendChild(modes); head.appendChild(ttl);
+    BAL.title = title; BAL.modes = modes;
     var rg = el('div', 'ranges');
     [['7', '1w'], ['30', '1m'], ['90', '3m'], ['365', '1y'], ['max', 'All']].forEach(function (r) {
       var b = el('button', null, r[1]); b.type = 'button'; b.dataset.r = r[0]; b.setAttribute('aria-pressed', BAL.range === r[0] ? 'true' : 'false');
@@ -1652,12 +1662,12 @@ table.cw td.z{color:var(--dim);}
       });
       rg.appendChild(b);
     });
-    head.appendChild(rg); wrap.appendChild(head);
+    right.appendChild(modes); right.appendChild(rg); head.appendChild(right); wrap.appendChild(head);
     var bx = el('div', 'bal-box'), cv = el('canvas'); bx.appendChild(cv);
     var st = el('div', 'state'); st.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0'; st.textContent = 'Loading balance history…'; bx.appendChild(st);
     var note = el('div', 'bal-note'); note.hidden = true; wrap.appendChild(bx); wrap.appendChild(note);
     if (BAL.ro) BAL.ro.disconnect();
-    BAL.all = null; BAL.mode = 'total'; BAL.cv = cv; BAL.box = bx; BAL.hover = -1; BAL.geom = null;
+    BAL.all = null; BAL.split = false; BAL.mode = 'total'; BAL.cv = cv; BAL.box = bx; BAL.hover = -1; BAL.geom = null;
     if (window.ResizeObserver) { BAL.ro = new ResizeObserver(drawBal); BAL.ro.observe(bx); }
     bx.addEventListener('mousemove', function (ev) {
       var pts = balPoints(), g = BAL.geom; if (!pts.length || !g) return;
@@ -1672,10 +1682,7 @@ table.cw td.z{color:var(--dim);}
       var pts = d.points.map(function (p) { return [Date.parse(p.t + 'T00:00:00Z'), parseFloat(p.balance), split ? parseFloat(p.held) : 0, split ? parseFloat(p.bonded) : 0]; });
       if (pts.length < 2) { st.textContent = 'Not enough history for a chart yet.'; return; }
       BAL.all = pts; st.style.display = 'none';
-      if (split) modes.querySelectorAll('button').forEach(function (x) {          // a button only when there is something to see in that view
-        var i = x.dataset.m === 'held' ? 2 : 3; x.hidden = false;
-        var any = pts.some(function (p) { return p[i] > 0; }); x.disabled = !any; x.title = any ? '' : (i === 3 ? 'No bonded RIZE' : 'No RIZE held');
-      });
+      BAL.split = !!split;
       if (d.approximate) { note.hidden = false; note.textContent = d.bond_drift ? (d.exact === false ? 'Approximate: the bonds of this wallet do not fully match the governance contract yet (checked again at every Top Holders update).' : 'Approximate: part of the bonded RIZE was bonded by or for another wallet.') : 'Approximate: part of this RIZE moved through contracts that the transfers cannot fully explain.'; }
       drawBal();
     }).catch(function (e) { if (BAL.box === bx) st.textContent = explain(e); });
@@ -1749,7 +1756,7 @@ table.cw td.z{color:var(--dim);}
       act.appendChild(explorersMenu(addr));
       box.appendChild(act); markWalletButton();
       var locked = d.governance ? d.governance.locked : '0', hasBal = d.status === 'ok' && d.total_balance != null;
-      if (d.status !== 'no_activity' && !d.is_zero_address) box.appendChild(buildBalance(addr));
+      if ((d.status !== 'no_activity' || d.governance) && !d.is_zero_address) box.appendChild(buildBalance(addr));      // a wallet that only owns a bond (never a transfer) has a chart too
       var grid = el('div', 'd-grid');
       var usd = function (v) { return S.price != null ? fmtUsdCompact(parseFloat(v) * S.price) : ''; };
       if (d.is_zero_address) grid.appendChild(dcell('Null address', 'n/a', 'Used for mints and burns; it holds no balance.'));
