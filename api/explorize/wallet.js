@@ -5,7 +5,7 @@
 // If the rebuilt balance is negative the transfers alone cannot explain it (routers, bridges...):
 // the answer then says "error" instead of showing a wrong number.
 const { CHAINS, CHAIN_ORDER, CHAIN_BY_ID, ZERO, query, fail, parseAddress, formatUnits } = require("./_db");
-const { loadBonds, summarize, GOVERNANCE, HISTORY_SQL, balanceSeries } = require("./_bonds");
+const { loadBonds, summarize, historySeries } = require("./_bonds");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "method_not_allowed" });
@@ -88,17 +88,12 @@ module.exports = async function handler(req, res) {
   }
 };
 
-// Daily "held + bonded" RIZE of the address over every indexed chain (see balanceSeries in _bonds.js): the net of each day without the
-// transfers to / from the governance contract, accumulated, then one point per day from the first day to today. If the accumulated
-// balance dips below zero (a router or bridge moved tokens the transfers cannot explain) the answer says so (approximate: true) and
-// the curve is lifted so it never shows a negative balance.
+// Daily "held + bonded" RIZE of the address over every indexed chain, one point per day from the first day to today (see historySeries in
+// _bonds.js): exact once the bond flows are read (held from every transfer + the bonds the wallet OWNS, whoever paid for them); until then
+// an estimate. approximate: true means the curve could not be made exact (a bond that does not match the contract, or a balance below zero).
 async function history(res, address, hex) {
   try {
-    const [r, b] = await Promise.all([
-      query(HISTORY_SQL, [[address], GOVERNANCE]),
-      query("SELECT COALESCE(SUM(bonded + queued), 0)::text AS n FROM bonds WHERE owner = $1", [address]).catch(() => null),   // no bonds table yet: unknown
-    ]);
-    const out = balanceSeries(r.rows, b ? BigInt(b.rows[0].n) : null);
+    const out = await historySeries([address], (sql, params) => query(sql, params));
     res.setHeader("Cache-Control", "public, s-maxage=20, stale-while-revalidate=20");
     return res.status(200).json({ ok: true, address: "0x" + hex, ...out });
   } catch (err) {
