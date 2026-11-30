@@ -489,7 +489,7 @@ table.cw td.z{color:var(--dim);}
   .p-trades .pg-input,.p-holders .pg-input{width:40px;}
   .p-trades .p-head,.p-holders .p-head{padding-right:4px;}
 }
-@media (min-width:1101px) and (max-width:1330px){
+@media (min-width:1101px) and (max-width:1329px){
   .p-trades .p-tab,.p-holders .p-tab{padding:0 7px;font-size:15px;letter-spacing:.6px;}
 }
 </style>
@@ -2898,7 +2898,6 @@ table.cw td.z{color:var(--dim);}
     pop.textContent = '';
     var x = el('button', 'ds-x', '×'); x.type = 'button'; x.title = 'Close'; x.setAttribute('aria-label', 'Close display settings'); x.addEventListener('click', layPopClose); pop.appendChild(x);
     pop.appendChild(el('h6', null, 'Display settings'));
-    pop.appendChild(el('div', 'ds-sub', 'Move a module, give it the full width, or hide it. Two modules fit side by side.'));
     LAY.order.forEach(function (id, i) {
       var r = el('div', 'ds-row' + (LAY.hidden[id] ? ' off' : '')); r.appendChild(el('span', 'n', layName(id)));
       var b = function (icon, title, fn, dis, pressed) {
