@@ -13,7 +13,7 @@
 //   page=1  limit=25 (max 100)
 // Only lines with a positive score are listed. Answers { items, total, page, pages, meta }.
 const { fail } = require("./_db");
-const { heavyQuery, parseWhen, evCtes, FLOW_COLS, SUMS } = require("./_flows");
+const { heavyQuery, parseWhen, evCtes, FLOW_COLS, SUMS, PLUMBING_T } = require("./_flows");
 
 const AGGS = {
   buy_cexout:    { r: "(a.buy_r - a.sell_r) + (a.cout_r - a.cin_r)", u: "(a.buy_u - a.sell_u) + (a.cout_r - a.cin_r) * px.p / 1e18" },
@@ -51,16 +51,31 @@ module.exports = async function handler(req, res) {
     const params = [];
     const add = (v) => { params.push(v); return "$" + params.length; };
     const ctes = evCtes(add, { from, to, price, only: null });
-    // "with clusters": a cluster is shown as ONE line only when at least two of its wallets were active in the period (bought, sold, or
-    // moved RIZE to / from an exchange). With a single active wallet, that wallet keeps its own line.
+    // "with clusters": a cluster is shown as ONE line when, in the period,
+    //   - at least two of its wallets were active (bought, sold, or moved RIZE to / from an exchange), or
+    //   - one of its wallets was active AND moved RIZE (a plain transfer) to or from another wallet of the same cluster: the RIZE went on
+    //     to the rest of the cluster inside the window, so the line is the cluster's.
+    // With a single active wallet that kept everything to itself, that wallet keeps its own line.
+    const tm = (col) => [from ? `${col} >= ${add(from)}::timestamptz` : "", to ? `${col} <= ${add(to)}::timestamptz` : ""].filter(Boolean).map((x) => " AND " + x).join("");
+    const mvCte = mode === "clusters" ? `,
+      mv AS (SELECT DISTINCT z.w FROM (
+               SELECT t.from_addr AS w FROM transfers t
+                 JOIN cluster_wallets a ON a.wallet = t.from_addr JOIN cluster_wallets b ON b.wallet = t.to_addr AND b.cluster_id = a.cluster_id
+                WHERE t.from_addr <> t.to_addr AND t.amount > 0 AND ${PLUMBING_T}${tm("t.block_time")}
+               UNION ALL
+               SELECT t.to_addr FROM transfers t
+                 JOIN cluster_wallets a ON a.wallet = t.to_addr JOIN cluster_wallets b ON b.wallet = t.from_addr AND b.cluster_id = a.cluster_id
+                WHERE t.from_addr <> t.to_addr AND t.amount > 0 AND ${PLUMBING_T}${tm("t.block_time")}) z)` : "";
     const grouped = mode === "clusters"
       ? `SELECT CASE WHEN x.is_cluster THEN x.cluster_id ELSE '0x' || encode(x.w, 'hex') END AS k, x.is_cluster, COUNT(*) AS active, ${SUMS}
-           FROM (SELECT p.*, cw.cluster_id, (cw.cluster_id IS NOT NULL AND COUNT(*) OVER (PARTITION BY cw.cluster_id) >= 2) AS is_cluster
-                   FROM (SELECT w, ${SUMS} FROM ev GROUP BY w) p LEFT JOIN cluster_wallets cw ON cw.wallet = p.w) x
+           FROM (SELECT p.*, cw.cluster_id,
+                        (cw.cluster_id IS NOT NULL AND (COUNT(*) OVER (PARTITION BY cw.cluster_id) >= 2 OR p.moved)) AS is_cluster
+                   FROM (SELECT w, ${SUMS}, EXISTS (SELECT 1 FROM mv WHERE mv.w = ev.w) AS moved FROM ev GROUP BY w) p
+                   LEFT JOIN cluster_wallets cw ON cw.wallet = p.w) x
           GROUP BY 1, 2`
       : `SELECT '0x' || encode(w, 'hex') AS k, false AS is_cluster, 1 AS active, ${SUMS} FROM ev GROUP BY w`;
     const sql = `
-      WITH ${ctes},
+      WITH ${ctes}${mvCte},
       a AS (${grouped}),
       s AS (SELECT a.*, ${score} AS score FROM a, px)
       SELECT a.k AS address, a.is_cluster, c.cluster_id AS id, c.name, c.members, a.active::int AS active_wallets, c.basis, '0x' || encode(c.main, 'hex') AS main,
