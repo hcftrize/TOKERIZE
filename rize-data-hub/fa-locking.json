@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30T03:15:51.667706311Z",
-  "last_closed_round": 123878,
+  "updated_at": "2026-12-01T03:15:54.573854462Z",
+  "last_closed_round": 124018,
   "policy": {
     "id": "cip-0116-featured-app-locking",
     "title": "CIP-0116 Featured App Locking",
@@ -14,17 +14,17 @@
     "shortfall_count": 34,
     "data_issue_count": 5,
     "app_provider_count": 107,
-    "app_provider_locked": 454816437.4717184,
+    "app_provider_locked": 455382331.9542492,
     "app_provider_required": 535000000.0,
-    "app_provider_shortfall": 144500907.426969,
+    "app_provider_shortfall": 144500910.0,
     "asset_issuer_count": 31,
     "asset_issuer_locked": 675000000.3817291,
     "asset_issuer_required": 775000000.0,
     "asset_issuer_shortfall": 100000000.0,
     "total_locked_app_level": 0.0,
-    "unique_wallet_total": 1083316366.566932,
+    "unique_wallet_total": 1083882262.3359783,
     "required_total": 1310000000.0,
-    "shortfall_total": 244500907.426969
+    "shortfall_total": 244500910.0
   },
   "apps": [
     {
@@ -319,9 +319,9 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": false,
-      "locked_balance": 20.6432577555,
+      "locked_balance": 20.0,
       "required_lock": 5000000.0,
-      "shortfall": 19999958.71348449,
+      "shortfall": 19999960.0,
       "data_quality": [],
       "is_active": false
     },
@@ -431,9 +431,9 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": false,
-      "locked_balance": 20.6432577555,
+      "locked_balance": 20.0,
       "required_lock": 5000000.0,
-      "shortfall": 19999958.71348449,
+      "shortfall": 19999960.0,
       "data_quality": [],
       "is_active": false
     },
@@ -515,9 +515,9 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": false,
-      "locked_balance": 20.6432577555,
+      "locked_balance": 20.0,
       "required_lock": 5000000.0,
-      "shortfall": 19999958.71348449,
+      "shortfall": 19999960.0,
       "data_quality": [],
       "is_active": false
     },
@@ -895,7 +895,7 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": true,
-      "locked_balance": 6957260.522229032,
+      "locked_balance": 7523156.934533188,
       "required_lock": 5000000.0,
       "shortfall": 0.0,
       "data_quality": [],
