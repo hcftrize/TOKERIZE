@@ -1456,6 +1456,19 @@
     "logo_local": "logos\\d2x.png"
   },
   {
+    "name": "DA Covalidation",
+    "slug": "da-covalidation",
+    "logo_cdn": "https://cdn.prod.website-files.com/696a7c934170f11ec9d70eee/6af5f4dda5ec3cf208287a1c_Untitled%20Design%20(3).png",
+    "short_desc": "A unified service for multi-hosted parties, across multiple independent node operators.",
+    "tags": [
+      "APPS (ALL)",
+      "Network UtilitiesNo items found.",
+      "Roles\nAPPS (ALL)\nAPPS (ALL)"
+    ],
+    "detail_text": "Canton Network\nDevelopers\nUse Cases\nResources\nSpeak to an expert\nDA Covalidation\nhttps://www.digitalasset.com/covalidation\n\nDA Covalidation is a one-stop solution for deploying and operating resilient, multi-hosted parties on Canton Network, keeping services available and transactions protected even if a covalidation partner organization and its infrastructure goes down or is compromised.\n\nRoles\nAPPS (ALL)\nAPPS (ALL)",
+    "logo_local": "logos\\da-covalidation.png"
+  },
+  {
     "name": "DA Registry",
     "slug": "da-registry",
     "logo_cdn": "https://cdn.prod.website-files.com/696a7c934170f11ec9d70eee/6af5f4dda5ec3cf208287a1c_Untitled%20Design%20(3).png",
