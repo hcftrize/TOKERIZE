@@ -1,7 +1,56 @@
 {
-  "updated_at": "2026-12-03T06:33:42+00:00",
-  "count": 720,
+  "updated_at": "2026-12-04T06:33:23+00:00",
+  "count": 728,
   "articles": [
+    {
+      "title": "NRI and Digital Asset to study tokenized Japanese government bonds and bank deposits on Canton",
+      "category": "INSTITUTIONS",
+      "description": "Japan’s NRI wants to connect tokenized securities to the systems financial institutions already use to settle trades. Its new agreement sets out what the partners will investigate.",
+      "url": "https://cantonnews.org/nri-and-digital-asset-to-study-tokenized-japanese-government-bonds-and-bank-deposits-on-canton",
+      "published_at": "2026-12-04T00:39:53.418+00:00"
+    },
+    {
+      "title": "Canton Roundup: CHYPE trades on Temple and Cantex as Alpend opens reward claims",
+      "category": "MARKETS",
+      "description": "Canton’s two CHYPE markets quote the same asset in different currencies. Elsewhere, Canborsa has widened its deposit routes and Grofty has put daily network figures in one explorer.",
+      "url": "https://cantonnews.org/canton-roundup-chype-trades-on-temple-and-cantex-as-alpend-opens-reward-claims",
+      "published_at": "2026-12-04T00:31:36.91+00:00"
+    },
+    {
+      "title": "Canton Coin goes live on Solana through Sunrise and LayerZero",
+      "category": "ECOSYSTEM",
+      "description": "Solana announced on December 3 that CC is live on the network through Sunrise. The token on Solana is bridged CC, backed one-for-one by native CC and administered by LayerZero Labs.",
+      "url": "https://cantonnews.org/canton-coin-goes-live-on-solana-through-sunrise-and-layerzero",
+      "published_at": "2026-12-03T16:54:33.002+00:00"
+    },
+    {
+      "title": "Digital Asset and Outer Sunset seek 15 million CC to build Canton’s Universal Burn",
+      "category": "TECHNOLOGY",
+      "description": "A Development Fund vote is open on the first phase. Five million CC would pay for delivery milestones. The remaining ten million depends on adoption, including two targets for the value of CC burned.",
+      "url": "https://cantonnews.org/digital-asset-and-outer-sunset-seek-15-million-cc-to-build-canton-s-universal-burn",
+      "published_at": "2026-12-03T16:29:26.415+00:00"
+    },
+    {
+      "title": "When an organization needs its own Canton validator",
+      "category": "TECHNOLOGY",
+      "description": "Organizations that use Canton applications run by others can rely on another operator's node to host their party. Those building applications of their own need a validator of their own, and five signs show when that point has come.",
+      "url": "https://cantonnews.org/when-an-organization-needs-its-own-canton-validator",
+      "published_at": "2026-12-03T15:48:36.588768+00:00"
+    },
+    {
+      "title": "Canton Roundup: ten validators approved, CapConnect+ weight takes effect and DamlFuzz wins funding",
+      "category": "TECHNOLOGY",
+      "description": "ABN AMRO Clearing, Deloitte Consulting and IBM Digital Assets clear the operator review. The same week brings a change to hosted validator weight, a testing grant and two much larger maintenance requests.",
+      "url": "https://cantonnews.org/canton-roundup-ten-validators-approved-capconnect-weight-takes-effect-and-damlfuzz-wins-funding",
+      "published_at": "2026-12-03T11:33:42.613+00:00"
+    },
+    {
+      "title": "Canton’s cryptographic agility comes into focus as Big Tech urges a post-quantum shift",
+      "category": "TECHNOLOGY",
+      "description": "After a week of rumours that AI had broken encryption, US agencies and eight tech companies urged a faster move to post-quantum cryptography. Canton was designed so its algorithms can be replaced; its first post-quantum signatures are still experimental.",
+      "url": "https://cantonnews.org/canton-s-cryptographic-agility-comes-into-focus-as-big-tech-urges-a-post-quantum-shift",
+      "published_at": "2026-12-03T10:25:16.634+00:00"
+    },
     {
       "title": "Circle targets mid-December for native USDC on Canton",
       "category": "MARKETS",
@@ -402,17 +451,17 @@
       "published_at": "2026-11-16T17:40:36.706698+00:00"
     },
     {
-      "title": "Canton Strategic doubles quarterly revenue to $3.05 million",
-      "category": "INSTITUTIONS",
-      "description": "Canton Strategic earned $3.05 million in Q3 revenue and reported its first positive adjusted EBITDA. A $54.65 million unrealized loss on CC helped push its net loss to $35.08 million.",
-      "url": "https://cantonnews.org/canton-strategic-doubles-quarterly-revenue-to-3-05-million",
-      "published_at": "2026-11-16T15:16:38.785+00:00"
-    },
-    {
       "title": "Canton Roundup: wallet upgrades, developer funding and community campaigns",
       "category": "ECOSYSTEM",
       "description": "Four teams sought funding on different terms. The roundup also covers wallet updates, Canborsa and Cauri campaigns, and The Hub’s warning about a token.",
       "url": "https://cantonnews.org/canton-roundup-wallet-upgrades-developer-funding-and-community-campaigns",
+      "published_at": "2026-11-16T15:16:38.785+00:00"
+    },
+    {
+      "title": "Canton Strategic doubles quarterly revenue to $3.05 million",
+      "category": "INSTITUTIONS",
+      "description": "Canton Strategic earned $3.05 million in Q3 revenue and reported its first positive adjusted EBITDA. A $54.65 million unrealized loss on CC helped push its net loss to $35.08 million.",
+      "url": "https://cantonnews.org/canton-strategic-doubles-quarterly-revenue-to-3-05-million",
       "published_at": "2026-11-16T15:16:38.785+00:00"
     },
     {
@@ -1438,24 +1487,17 @@
       "published_at": "2026-10-12T09:23:19.002+00:00"
     },
     {
-      "title": "PixelPlex proposes a simpler way to add Canton tokens to apps",
-      "category": "TECHNOLOGY",
-      "description": "PixelPlex’s Open Token Standard draft would give developers a consistent way to find the software and information needed to support Canton tokens. Issuers could opt in without changing existing transfer and settlement processes.",
-      "url": "https://cantonnews.org/pixelplex-proposes-a-simpler-way-to-add-canton-tokens-to-apps",
-      "published_at": "2026-10-10T13:34:26.723+00:00"
-    },
-    {
-      "title": "Canton Development Fund approves 1.2 million CC for BitDynamics",
-      "category": "ECOSYSTEM",
-      "description": "BitDynamics has secured funding approval for improvements to Splice, covering grant controls, transaction-cost monitoring and tools for network operators. The work is split into two milestones with a six-month target.",
-      "url": "https://cantonnews.org/canton-development-fund-approves-1-2-million-cc-for-bitdynamics",
-      "published_at": "2026-10-10T13:34:26.723+00:00"
-    },
-    {
       "title": "HestiaX operates a Canton MainNet validator",
       "category": "ECOSYSTEM",
       "description": "HestiaX runs a validator on Canton MainNet alongside its work on renewable-energy finance software. Its platform is designed to prepare project data and contracted revenues for institutional financing.",
       "url": "https://cantonnews.org/hestiax-operates-a-canton-mainnet-validator",
+      "published_at": "2026-10-10T13:34:26.723+00:00"
+    },
+    {
+      "title": "PixelPlex proposes a simpler way to add Canton tokens to apps",
+      "category": "TECHNOLOGY",
+      "description": "PixelPlex’s Open Token Standard draft would give developers a consistent way to find the software and information needed to support Canton tokens. Issuers could opt in without changing existing transfer and settlement processes.",
+      "url": "https://cantonnews.org/pixelplex-proposes-a-simpler-way-to-add-canton-tokens-to-apps",
       "published_at": "2026-10-10T13:34:26.723+00:00"
     },
     {
@@ -1473,6 +1515,13 @@
       "published_at": "2026-10-10T13:34:26.723+00:00"
     },
     {
+      "title": "Canton Development Fund approves 1.2 million CC for BitDynamics",
+      "category": "ECOSYSTEM",
+      "description": "BitDynamics has secured funding approval for improvements to Splice, covering grant controls, transaction-cost monitoring and tools for network operators. The work is split into two milestones with a six-month target.",
+      "url": "https://cantonnews.org/canton-development-fund-approves-1-2-million-cc-for-bitdynamics",
+      "published_at": "2026-10-10T13:34:26.723+00:00"
+    },
+    {
       "title": "DTCC and Canton Network: everything to know before the end-of-October tokenization launch",
       "category": "INSTITUTIONS",
       "description": "DTCC’s Tokenization Service is due to go live at the end of October, according to Digital Asset CEO Yuval Rooz, with Canton as its public network. Here is what is launching, what July’s production trades proved, who is lining up, and what to watch on launch day.",
@@ -1487,20 +1536,6 @@
       "published_at": "2026-10-09T09:59:12.98+00:00"
     },
     {
-      "title": "CCTools expands portfolio tracking with NFTs and DeFi positions",
-      "category": "ECOSYSTEM",
-      "description": "CCTools has added value history, recent activity, supported NFTs and DeFi positions to its cross-network portfolio tracker.",
-      "url": "https://cantonnews.org/cctools-expands-portfolio-tracking-with-nfts-and-defi-positions",
-      "published_at": "2026-10-09T09:59:12.98+00:00"
-    },
-    {
-      "title": "Digital Asset proposes a voting app for Canton Super Validator delegates",
-      "category": "ECOSYSTEM",
-      "description": "Digital Asset is seeking 1 million CC to let Super Validator operators authorise other parties to vote on their behalf. The proposed app would separate voting responsibilities from node operations while keeping one vote per Super Validator node.",
-      "url": "https://cantonnews.org/digital-asset-proposes-a-voting-app-for-canton-super-validator-delegates",
-      "published_at": "2026-10-09T09:59:12.98+00:00"
-    },
-    {
       "title": "BootNode seeks funding for a shared Canton app-testing toolkit",
       "category": "ECOSYSTEM",
       "description": "BootNode has proposed canton-testkit, an open-source library to help Canton teams test transactions from setup to ledger confirmation. It is requesting 702,000 CC, with payment tied to a working release and adoption in existing test suites.",
@@ -1508,10 +1543,10 @@
       "published_at": "2026-10-09T09:59:12.98+00:00"
     },
     {
-      "title": "Unhedged adds trading through AI assistants",
+      "title": "CCTools expands portfolio tracking with NFTs and DeFi positions",
       "category": "ECOSYSTEM",
-      "description": "Unhedged now connects with AI assistants for market research and trading. Users choose separate permissions for account access, trades and withdrawals.",
-      "url": "https://cantonnews.org/unhedged-adds-trading-through-ai-assistants",
+      "description": "CCTools has added value history, recent activity, supported NFTs and DeFi positions to its cross-network portfolio tracker.",
+      "url": "https://cantonnews.org/cctools-expands-portfolio-tracking-with-nfts-and-defi-positions",
       "published_at": "2026-10-09T09:59:12.98+00:00"
     },
     {
@@ -1522,10 +1557,10 @@
       "published_at": "2026-10-09T09:59:12.98+00:00"
     },
     {
-      "title": "Moonsong Labs invites institutions to help shape Canton vault platform",
+      "title": "Unhedged adds trading through AI assistants",
       "category": "ECOSYSTEM",
-      "description": "Moonsong Labs is recruiting more design partners for VaultKit, a toolkit for running investment products on Canton. Institutions keep the software in their own environment and help shape its development.",
-      "url": "https://cantonnews.org/moonsong-labs-invites-institutions-to-help-shape-canton-vault-platform",
+      "description": "Unhedged now connects with AI assistants for market research and trading. Users choose separate permissions for account access, trades and withdrawals.",
+      "url": "https://cantonnews.org/unhedged-adds-trading-through-ai-assistants",
       "published_at": "2026-10-09T09:59:12.98+00:00"
     },
     {
@@ -1536,24 +1571,38 @@
       "published_at": "2026-10-09T09:59:12.98+00:00"
     },
     {
-      "title": "Nuxaris launches BNB bridging and cBNB swaps on Canton",
+      "title": "BitSafe seeks Canton Featured App status for HYPE-backed CHYPE",
       "category": "ECOSYSTEM",
-      "description": "Nuxaris has added BNB Chain support and ten new bridge routes. Users can bridge BNB into cBNB, swap it for Canton Coin and hold or send it through the platform’s wallet.",
-      "url": "https://cantonnews.org/nuxaris-launches-bnb-bridging-and-cbnb-swaps-on-canton",
-      "published_at": "2026-10-08T08:20:32.032+00:00"
+      "description": "BitSafe is seeking Featured App status for CHYPE, a planned HYPE-backed Canton asset, with Temple its first intended integration.",
+      "url": "https://cantonnews.org/bitsafe-seeks-canton-featured-app-status-for-hype-backed-chype",
+      "published_at": "2026-10-09T09:59:12.98+00:00"
+    },
+    {
+      "title": "Broadridge’s Canton-based repo platform processes $7.5 trillion in September",
+      "category": "INSTITUTIONS",
+      "description": "Broadridge’s Distributed Ledger Repo platform averaged $359 billion in daily transactions during September. The Canton-based service now sits within the company’s wider DLX offering for tokenized markets.",
+      "url": "https://cantonnews.org/broadridge-s-canton-based-repo-platform-processes-7-5-trillion-in-september",
+      "published_at": "2026-10-09T09:59:12.98+00:00"
+    },
+    {
+      "title": "Moonsong Labs invites institutions to help shape Canton vault platform",
+      "category": "ECOSYSTEM",
+      "description": "Moonsong Labs is recruiting more design partners for VaultKit, a toolkit for running investment products on Canton. Institutions keep the software in their own environment and help shape its development.",
+      "url": "https://cantonnews.org/moonsong-labs-invites-institutions-to-help-shape-canton-vault-platform",
+      "published_at": "2026-10-09T09:59:12.98+00:00"
+    },
+    {
+      "title": "Digital Asset proposes a voting app for Canton Super Validator delegates",
+      "category": "ECOSYSTEM",
+      "description": "Digital Asset is seeking 1 million CC to let Super Validator operators authorise other parties to vote on their behalf. The proposed app would separate voting responsibilities from node operations while keeping one vote per Super Validator node.",
+      "url": "https://cantonnews.org/digital-asset-proposes-a-voting-app-for-canton-super-validator-delegates",
+      "published_at": "2026-10-09T09:59:12.98+00:00"
     },
     {
       "title": "Cantex adds Edel tokens linked to Nvidia and SpaceX",
       "category": "ECOSYSTEM",
       "description": "NVDAe and SPCXe are now trading on Cantex, expanding Edel’s Canton offering beyond its existing index-linked tokens. Access to the exchange remains invitation-only.",
       "url": "https://cantonnews.org/cantex-adds-edel-tokens-linked-to-nvidia-and-spacex",
-      "published_at": "2026-10-08T08:20:32.032+00:00"
-    },
-    {
-      "title": "FTP Tech launches hosted Canton wallets for AI assistants",
-      "category": "TECHNOLOGY",
-      "description": "FTP Tech has launched a hosted Canton wallet connector for ChatGPT, Claude and Perplexity. FTP holds the wallet keys, with spending capped at 5 CC per payment and 20 CC per day.",
-      "url": "https://cantonnews.org/ftp-tech-launches-hosted-canton-wallets-for-ai-assistants",
       "published_at": "2026-10-08T08:20:32.032+00:00"
     },
     {
@@ -1564,10 +1613,10 @@
       "published_at": "2026-10-08T08:20:32.032+00:00"
     },
     {
-      "title": "Brickken seeks Canton funding for a regulated-token standard",
-      "category": "ECOSYSTEM",
-      "description": "Brickken is seeking 5.85 million CC for a 15-month project to develop shared compliance controls for tokenized assets on Canton, with funding for an implementation, audit and developer tools.",
-      "url": "https://cantonnews.org/brickken-seeks-canton-funding-for-a-regulated-token-standard",
+      "title": "FTP Tech launches hosted Canton wallets for AI assistants",
+      "category": "TECHNOLOGY",
+      "description": "FTP Tech has launched a hosted Canton wallet connector for ChatGPT, Claude and Perplexity. FTP holds the wallet keys, with spending capped at 5 CC per payment and 20 CC per day.",
+      "url": "https://cantonnews.org/ftp-tech-launches-hosted-canton-wallets-for-ai-assistants",
       "published_at": "2026-10-08T08:20:32.032+00:00"
     },
     {
@@ -1578,6 +1627,20 @@
       "published_at": "2026-10-08T08:20:32.032+00:00"
     },
     {
+      "title": "Nuxaris launches BNB bridging and cBNB swaps on Canton",
+      "category": "ECOSYSTEM",
+      "description": "Nuxaris has added BNB Chain support and ten new bridge routes. Users can bridge BNB into cBNB, swap it for Canton Coin and hold or send it through the platform’s wallet.",
+      "url": "https://cantonnews.org/nuxaris-launches-bnb-bridging-and-cbnb-swaps-on-canton",
+      "published_at": "2026-10-08T08:20:32.032+00:00"
+    },
+    {
+      "title": "Brickken seeks Canton funding for a regulated-token standard",
+      "category": "ECOSYSTEM",
+      "description": "Brickken is seeking 5.85 million CC for a 15-month project to develop shared compliance controls for tokenized assets on Canton, with funding for an implementation, audit and developer tools.",
+      "url": "https://cantonnews.org/brickken-seeks-canton-funding-for-a-regulated-token-standard",
+      "published_at": "2026-10-08T08:20:32.032+00:00"
+    },
+    {
       "title": "The Cantonalization of Finance",
       "category": "INSTITUTIONS",
       "description": "Canton is building a broader institutional finance ecosystem around tokenized assets, custody, bonds, yield, and onchain ownership. As Ripple Custody and Doppler Finance expand into the network, Canton is also strengthening its links to the XRPL ecosystem, while $CC becomes more central to its growth.",
@@ -1585,52 +1648,10 @@
       "published_at": "2026-10-07T14:38:45.322612+00:00"
     },
     {
-      "title": "SoFi adds Canton Coin to its crypto app",
-      "category": "ECOSYSTEM",
-      "description": "SoFi customers can now buy, sell and hold Canton Coin in the app. CC is one of 11 recent additions that take SoFi Crypto’s supported range to 40 digital assets.",
-      "url": "https://cantonnews.org/sofi-adds-canton-coin-to-its-crypto-app",
-      "published_at": "2026-10-07T09:58:17.153+00:00"
-    },
-    {
-      "title": "IntellectEU releases AI test benchmark for Canton developers",
-      "category": "TECHNOLOGY",
-      "description": "IntellectEU has published a benchmark that measures how well AI agents write tests for Daml code. The public set contains 34 tasks and 159 deliberately introduced faults, with code and baseline results available for developers to examine.",
-      "url": "https://cantonnews.org/intellecteu-releases-ai-test-benchmark-for-canton-developers",
-      "published_at": "2026-10-07T09:58:17.153+00:00"
-    },
-    {
       "title": "Canton proposal adds a way to transfer locked CC",
       "category": "ECOSYSTEM",
       "description": "An update to CIP-0127 proposes a way to change the owner of locked Canton Coin while keeping the lock in place. It would let participants move to a new custodian without first unlocking or replacing the funds.",
       "url": "https://cantonnews.org/canton-proposal-adds-a-way-to-transfer-locked-cc",
-      "published_at": "2026-10-07T09:58:17.153+00:00"
-    },
-    {
-      "title": "Fairmint proposes a common NFT format for Canton",
-      "category": "ECOSYSTEM",
-      "description": "Fairmint has proposed a shared format for unique assets on Canton, covering everything from tickets and memberships to regulated certificates. Equity certificates are its first planned production use.",
-      "url": "https://cantonnews.org/fairmint-proposes-a-common-nft-format-for-canton",
-      "published_at": "2026-10-07T09:58:17.153+00:00"
-    },
-    {
-      "title": "Unhedged launches October XP rewards with up to $3,000 per user",
-      "category": "ECOSYSTEM",
-      "description": "Unhedged’s new XP program awards points for trading fees and pays rewards as users reach higher levels. Its October season has 10 levels, starting with a $10 reward and offering up to $3,000 in total.",
-      "url": "https://cantonnews.org/unhedged-launches-october-xp-rewards-with-up-to-3-000-per-user",
-      "published_at": "2026-10-07T09:58:17.153+00:00"
-    },
-    {
-      "title": "Marex’s Canton Super Validator arrangement takes effect on MainNet",
-      "category": "INSTITUTIONS",
-      "description": "Canton has implemented the hosted reward-weight arrangement for Marex’s approved Super Validator program. Rewards remain tied to verified milestones covering institutional activity on the network.",
-      "url": "https://cantonnews.org/marex-s-canton-super-validator-arrangement-takes-effect-on-mainnet",
-      "published_at": "2026-10-07T09:58:17.153+00:00"
-    },
-    {
-      "title": "ForecastDesk seeks Canton Featured App status for prediction markets",
-      "category": "ECOSYSTEM",
-      "description": "ForecastDesk has applied for Featured App status following its September MainNet launch. The prediction platform lets users trade event outcomes from their own Canton wallets, with payments and positions settled together.",
-      "url": "https://cantonnews.org/forecastdesk-seeks-canton-featured-app-status-for-prediction-markets",
       "published_at": "2026-10-07T09:58:17.153+00:00"
     },
     {
@@ -1641,17 +1662,45 @@
       "published_at": "2026-10-07T09:58:17.153+00:00"
     },
     {
-      "title": "Canborsa launches Savings Season 1 for stablecoin deposits",
+      "title": "ForecastDesk seeks Canton Featured App status for prediction markets",
       "category": "ECOSYSTEM",
-      "description": "Canborsa has launched Savings Season 1 for USDT, USDC and USDCx deposits. The pool has a $300,000 capacity and a $25,000 limit per wallet, with daily payouts and a one-month boost taking the advertised rate to as much as 20% APR.",
-      "url": "https://cantonnews.org/canborsa-launches-savings-season-1-for-stablecoin-deposits",
+      "description": "ForecastDesk has applied for Featured App status following its September MainNet launch. The prediction platform lets users trade event outcomes from their own Canton wallets, with payments and positions settled together.",
+      "url": "https://cantonnews.org/forecastdesk-seeks-canton-featured-app-status-for-prediction-markets",
+      "published_at": "2026-10-07T09:58:17.153+00:00"
+    },
+    {
+      "title": "SoFi adds Canton Coin to its crypto app",
+      "category": "ECOSYSTEM",
+      "description": "SoFi customers can now buy, sell and hold Canton Coin in the app. CC is one of 11 recent additions that take SoFi Crypto’s supported range to 40 digital assets.",
+      "url": "https://cantonnews.org/sofi-adds-canton-coin-to-its-crypto-app",
+      "published_at": "2026-10-07T09:58:17.153+00:00"
+    },
+    {
+      "title": "Fairmint proposes a common NFT format for Canton",
+      "category": "ECOSYSTEM",
+      "description": "Fairmint has proposed a shared format for unique assets on Canton, covering everything from tickets and memberships to regulated certificates. Equity certificates are its first planned production use.",
+      "url": "https://cantonnews.org/fairmint-proposes-a-common-nft-format-for-canton",
+      "published_at": "2026-10-07T09:58:17.153+00:00"
+    },
+    {
+      "title": "Marex’s Canton Super Validator arrangement takes effect on MainNet",
+      "category": "INSTITUTIONS",
+      "description": "Canton has implemented the hosted reward-weight arrangement for Marex’s approved Super Validator program. Rewards remain tied to verified milestones covering institutional activity on the network.",
+      "url": "https://cantonnews.org/marex-s-canton-super-validator-arrangement-takes-effect-on-mainnet",
+      "published_at": "2026-10-07T09:58:17.153+00:00"
+    },
+    {
+      "title": "Logical Contracts seeks funding to help Ethereum apps move to Canton",
+      "category": "TECHNOLOGY",
+      "description": "Logical Contracts has requested 1.3 million CC for a tool that would convert Ethereum smart contracts into native Canton code and test whether they still behave as intended. The six-month proposal has not been approved.",
+      "url": "https://cantonnews.org/logical-contracts-seeks-funding-to-help-ethereum-apps-move-to-canton",
       "published_at": "2026-10-06T15:52:19.288+00:00"
     },
     {
-      "title": "Cancore’s Genesis Points program passes 50,000 users",
-      "category": "ECOSYSTEM",
-      "description": "Cancore’s latest update puts participation in its Genesis Points program above 50,000 users. Swaps earn points, and no snapshot had been taken when the October 6 update was published.",
-      "url": "https://cantonnews.org/cancore-s-genesis-points-program-passes-50-000-users",
+      "title": "Utila joins DTCC's tokenization working group",
+      "category": "INSTITUTIONS",
+      "description": "Utila has joined DTCC's industry working group on institutional tokenization. It brings experience in managing Canton assets, approving transfers and connecting blockchain activity with the systems financial institutions already use.",
+      "url": "https://cantonnews.org/utila-joins-dtcc-s-tokenization-working-group",
       "published_at": "2026-10-06T15:52:19.288+00:00"
     },
     {
@@ -1676,10 +1725,10 @@
       "published_at": "2026-10-06T15:52:19.288+00:00"
     },
     {
-      "title": "Logical Contracts seeks funding to help Ethereum apps move to Canton",
-      "category": "TECHNOLOGY",
-      "description": "Logical Contracts has requested 1.3 million CC for a tool that would convert Ethereum smart contracts into native Canton code and test whether they still behave as intended. The six-month proposal has not been approved.",
-      "url": "https://cantonnews.org/logical-contracts-seeks-funding-to-help-ethereum-apps-move-to-canton",
+      "title": "Cancore’s Genesis Points program passes 50,000 users",
+      "category": "ECOSYSTEM",
+      "description": "Cancore’s latest update puts participation in its Genesis Points program above 50,000 users. Swaps earn points, and no snapshot had been taken when the October 6 update was published.",
+      "url": "https://cantonnews.org/cancore-s-genesis-points-program-passes-50-000-users",
       "published_at": "2026-10-06T15:52:19.288+00:00"
     },
     {
@@ -1690,24 +1739,17 @@
       "published_at": "2026-10-06T15:52:19.288+00:00"
     },
     {
-      "title": "Ripple Custody 1.43 adds Canton Coin and token transfers",
-      "category": "INSTITUTIONS",
-      "description": "Ripple Custody 1.43 adds holding and transfer support for Canton Coin and CIP-56 tokens through its API. Customers use their own validator or a node provider's, with signing keys kept in the custody vault. The SaaS release is rolling out progressively.",
-      "url": "https://cantonnews.org/ripple-custody-1-43-adds-canton-coin-and-token-transfers",
-      "published_at": "2026-10-06T07:32:15.391+00:00"
+      "title": "Canborsa launches Savings Season 1 for stablecoin deposits",
+      "category": "ECOSYSTEM",
+      "description": "Canborsa has launched Savings Season 1 for USDT, USDC and USDCx deposits. The pool has a $300,000 capacity and a $25,000 limit per wallet, with daily payouts and a one-month boost taking the advertised rate to as much as 20% APR.",
+      "url": "https://cantonnews.org/canborsa-launches-savings-season-1-for-stablecoin-deposits",
+      "published_at": "2026-10-06T15:52:19.288+00:00"
     },
     {
-      "title": "Tradecraft passes $3.5 million in total value locked on Canton",
-      "category": "ECOSYSTEM",
-      "description": "Tradecraft's October 5 update puts total value locked on Canton above $3.5 million, following its September milestone of more than $3 million. TVL measures assets held in the platform's pools, not trading volume or revenue, and the figure is a platform-provided snapshot.",
-      "url": "https://cantonnews.org/tradecraft-passes-3-5-million-in-total-value-locked-on-canton",
-      "published_at": "2026-10-06T07:32:15.391+00:00"
-    },
-    {
-      "title": "Kora tops $7 million in 24-hour trading volume",
-      "category": "ECOSYSTEM",
-      "description": "Kora's October 5 update puts its 24-hour trading volume above $7 million. The dated platform snapshot follows September listings for Canton Coin, gold and silver against USDCx, and measures completed trading rather than assets held on the exchange.",
-      "url": "https://cantonnews.org/kora-tops-7-million-in-24-hour-trading-volume",
+      "title": "Canton draft proposes self-service validator onboarding",
+      "category": "TECHNOLOGY",
+      "description": "A new Canton governance draft would replace manual validator onboarding and IP whitelists with automatic access after a traffic purchase. It also sets security checks and staged testing requirements, but the proposal remains an unapproved draft.",
+      "url": "https://cantonnews.org/canton-draft-proposes-self-service-validator-onboarding",
       "published_at": "2026-10-06T07:32:15.391+00:00"
     },
     {
@@ -1718,6 +1760,13 @@
       "published_at": "2026-10-06T07:32:15.391+00:00"
     },
     {
+      "title": "Tradecraft passes $3.5 million in total value locked on Canton",
+      "category": "ECOSYSTEM",
+      "description": "Tradecraft's October 5 update puts total value locked on Canton above $3.5 million, following its September milestone of more than $3 million. TVL measures assets held in the platform's pools, not trading volume or revenue, and the figure is a platform-provided snapshot.",
+      "url": "https://cantonnews.org/tradecraft-passes-3-5-million-in-total-value-locked-on-canton",
+      "published_at": "2026-10-06T07:32:15.391+00:00"
+    },
+    {
       "title": "Modulo adds cSOL buying, selling and holding",
       "category": "ECOSYSTEM",
       "description": "cSOL is available through Modulo, with users able to buy, sell and hold it from their wallets. The October 5 announcement adds access through another platform, following cSOL's September listing on Silvana, rather than marking the token's first appearance on Canton.",
@@ -1725,17 +1774,24 @@
       "published_at": "2026-10-06T07:32:15.391+00:00"
     },
     {
+      "title": "Kora tops $7 million in 24-hour trading volume",
+      "category": "ECOSYSTEM",
+      "description": "Kora's October 5 update puts its 24-hour trading volume above $7 million. The dated platform snapshot follows September listings for Canton Coin, gold and silver against USDCx, and measures completed trading rather than assets held on the exchange.",
+      "url": "https://cantonnews.org/kora-tops-7-million-in-24-hour-trading-volume",
+      "published_at": "2026-10-06T07:32:15.391+00:00"
+    },
+    {
+      "title": "Ripple Custody 1.43 adds Canton Coin and token transfers",
+      "category": "INSTITUTIONS",
+      "description": "Ripple Custody 1.43 adds holding and transfer support for Canton Coin and CIP-56 tokens through its API. Customers use their own validator or a node provider's, with signing keys kept in the custody vault. The SaaS release is rolling out progressively.",
+      "url": "https://cantonnews.org/ripple-custody-1-43-adds-canton-coin-and-token-transfers",
+      "published_at": "2026-10-06T07:32:15.391+00:00"
+    },
+    {
       "title": "Canton outlines its October 10 MainNet upgrade timetable",
       "category": "TECHNOLOGY",
       "description": "Canton’s planned move to CantonBFT includes a 24-hour freeze on network-configuration changes, followed by a brief transaction pause on October 10. Ordinary transactions are expected to continue during the freeze, while the on-chain scheduling vote remains open.",
       "url": "https://cantonnews.org/canton-outlines-its-october-10-mainnet-upgrade-timetable",
-      "published_at": "2026-10-06T07:32:15.391+00:00"
-    },
-    {
-      "title": "LG CNS launches KITL with plans for Korean institutional access to Canton",
-      "category": "INSTITUTIONS",
-      "description": "LG CNS has launched KITL, combining wallets, transaction processing, fee sponsorship and record collection for financial institutions. An MOU with the Canton Foundation covers infrastructure for Korean institutions to join Canton Network, alongside four other digital-asset partnerships.",
-      "url": "https://cantonnews.org/lg-cns-launches-kitl-with-plans-for-korean-institutional-access-to-canton",
       "published_at": "2026-10-06T07:32:15.391+00:00"
     },
     {
@@ -1753,10 +1809,10 @@
       "published_at": "2026-10-06T07:32:15.391+00:00"
     },
     {
-      "title": "Canton draft proposes self-service validator onboarding",
-      "category": "TECHNOLOGY",
-      "description": "A new Canton governance draft would replace manual validator onboarding and IP whitelists with automatic access after a traffic purchase. It also sets security checks and staged testing requirements, but the proposal remains an unapproved draft.",
-      "url": "https://cantonnews.org/canton-draft-proposes-self-service-validator-onboarding",
+      "title": "LG CNS launches KITL with plans for Korean institutional access to Canton",
+      "category": "INSTITUTIONS",
+      "description": "LG CNS has launched KITL, combining wallets, transaction processing, fee sponsorship and record collection for financial institutions. An MOU with the Canton Foundation covers infrastructure for Korean institutions to join Canton Network, alongside four other digital-asset partnerships.",
+      "url": "https://cantonnews.org/lg-cns-launches-kitl-with-plans-for-korean-institutional-access-to-canton",
       "published_at": "2026-10-06T07:32:15.391+00:00"
     },
     {
