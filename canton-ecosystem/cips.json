@@ -1208,5 +1208,15 @@
     "created": "2026-11-09",
     "approved": "2026-11-24",
     "description": "CIP-0129 (Universal Burn and Synchronizer Pricing) introduced universal burn for all synchronizers on the Canton Network, bringing dedicated synchronizers into the Canton Coin (CC) burn-mint economy. This CIP provides the technical specification for Phase 1 of Universal Burn: the Dedicated Synchronizer (dSync) Paymaster Model. Under this model, a trusted dedicated synchronizer operator can operate a dedicated synchronizer, get a traffic report for activity on that synchronizer, and their designated paymaster periodically pays for consumed traffic post-hoc by burning CC on the Global Synchronizer. Each burn records activity via CIP-0104’s activity recording hook, enabling the Paymaster to earn app rewards and validator rewards for activity on the dedicated synchronizer. This Phase 1 is an interim step towards later delivery of fully trustless and self-serve dedicated synchronizers."
+  },
+  {
+    "id": "CIP-0133",
+    "number": 133,
+    "title": "Canton NFT Profile on Token Standard V2",
+    "type": "Standards Track",
+    "status": "Proposed",
+    "created": "2026-10-05",
+    "approved": "",
+    "description": "This CIP defines a profile for unique items on Canton Network Token Standard\nV2. A conforming NFT is a CIP-0112 `Holding` with `amount = 1.0`, one\ninstrument per item, whose template also implements a thin `Nft` interface.\nThe profile defines item identity, a soulbound mode, and where an item's\ncontent lives. It adds no transfer protocol: transferable items use the\nCIP-0112 transfer and allocation flows. A balance greater than `1.0` is a\nfungible instrument, not an NFT."
   }
 ]
