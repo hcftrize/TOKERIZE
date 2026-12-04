@@ -3,7 +3,7 @@
   "scraped_at": "2026-05-05T11:09:36.105804+00:00",
   "bootstrap": true,
   "counts": {
-    "tokensReleasedEvents": 91482,
+    "tokensReleasedEvents": 91484,
     "bondMigratedEvents": 0,
     "vestingUpdatedEvents": 9682,
     "vestedTokenClawedEvents": 1
@@ -914829,6 +914829,26 @@
         "blockNumber": "65261837",
         "timestamp": "1796242743",
         "txHash": "0xddd4f1a1ae9096a350377ebd30e501ad64933411eb576b2bd74771cdf4f73d02"
+      },
+      {
+        "id": "0x5e228ef6e1a0e4157ef962e4872ad0456eaf12de4ca27b1a06d1f929fcc047c3-147",
+        "nftId": "10135",
+        "to": "0x35c5bbd982a407fbbdb614c4143abc213e5ee598",
+        "amount": "100077.39",
+        "date": "2026-12-03",
+        "blockNumber": "65548540",
+        "timestamp": "1796300083",
+        "txHash": "0x5e228ef6e1a0e4157ef962e4872ad0456eaf12de4ca27b1a06d1f929fcc047c3"
+      },
+      {
+        "id": "0x88f06ec414e3da8025fb125fd93a37149b8eb08f52d14edb40bfebc77d896afa-15",
+        "nftId": "9641",
+        "to": "0x497ea8312236f3de48e7f14214a1820f4b3bcd26",
+        "amount": "137319.861111111111111111",
+        "date": "2026-12-03",
+        "blockNumber": "65705689",
+        "timestamp": "1796331513",
+        "txHash": "0x88f06ec414e3da8025fb125fd93a37149b8eb08f52d14edb40bfebc77d896afa"
       }
     ],
     "bondMigratedEvents": [],
@@ -1031031,5 +1031051,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-03T05:31:45.634539+00:00"
+  "updated_at": "2026-12-04T05:32:00.264963+00:00"
 }
