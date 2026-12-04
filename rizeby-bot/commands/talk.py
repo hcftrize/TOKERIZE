@@ -12,6 +12,10 @@ Usage (private chat with the bot only):
     /talktokerize reply 123 hi     -> reply to message 123 (topic of that message)
     /talktokerize id               -> shows your numeric Telegram id
 
+Media: send a photo / video / GIF / file / audio / voice to the bot and put the
+command in its CAPTION (same syntax: "/talktokerize 2 reply 123 my caption").
+The caption can be empty ("/talktokerize 2" alone = media without caption).
+
 Everyone else: the bot stays completely silent (the command "does not exist").
 Not in /help, not in the command menu.
 
@@ -101,6 +105,20 @@ def _shift_entities(entities, cut16: int, text: str):
     return out
 
 
+def _media(msg: dict):
+    """(send method, payload key, file_id) for the media attached to msg, or None.
+    Media is re-sent by file_id, so nothing is downloaded and no trace of the
+    private chat is left."""
+    if msg.get("photo"):
+        return "sendPhoto", "photo", msg["photo"][-1]["file_id"]      # largest size
+    for field, method in (("animation", "sendAnimation"), ("video", "sendVideo"),
+                          ("document", "sendDocument"), ("audio", "sendAudio"),
+                          ("voice", "sendVoice")):
+        if msg.get(field):
+            return method, field, msg[field]["file_id"]
+    return None
+
+
 def _authorized(msg: dict) -> bool:
     if (msg.get("chat") or {}).get("type") != "private":
         return False
@@ -130,7 +148,8 @@ async def handle_talk_update(body: dict) -> bool:
     msg = body.get("message") or body.get("edited_message")
     if not msg:
         return False
-    raw = msg.get("text") or ""
+    media = _media(msg)
+    raw = msg.get("text") or msg.get("caption") or ""     # caption when media is attached
     parsed = parse_talk(raw)
     if parsed is None:
         return False
@@ -142,27 +161,36 @@ async def handle_talk_update(body: dict) -> bool:
     chat_id = msg["chat"]["id"]
     rest = raw[parsed["consumed"]:].strip().lower()
 
-    if rest == "id" and parsed["topic"] == DEFAULT_TOPIC and parsed["reply"] is None \
+    if not media and rest == "id" and parsed["topic"] == DEFAULT_TOPIC and parsed["reply"] is None \
             and not re.match(_CMD_RE.pattern + r"\d", raw):
         await _say_to_owner(chat_id, f"Your Telegram id: {msg['from']['id']}")
         return True
 
-    if not parsed["text"]:
+    if not parsed["text"] and not media:
         await _say_to_owner(chat_id, USAGE)
         return True
 
     text = parsed["text"]
-    payload = {"chat_id": TALK_CHAT, "text": text}
+    payload = {"chat_id": TALK_CHAT}
+    if media:
+        method, key, file_id = media
+        payload[key] = file_id
+        if text:
+            payload["caption"] = text
+    else:
+        method = "sendMessage"
+        payload["text"] = text
     thread = parsed["topic"] if parsed["topic"] != DEFAULT_TOPIC else None
     if thread:
         payload["message_thread_id"] = thread
     if parsed["reply"]:
         payload["reply_parameters"] = {"message_id": parsed["reply"]}
-    ents = _shift_entities(msg.get("entities"), _len16(raw[:parsed["consumed"]]), text)
+    src_ents = msg.get("caption_entities") if media else msg.get("entities")
+    ents = _shift_entities(src_ents, _len16(raw[:parsed["consumed"]]), text)
     if ents:
-        payload["entities"] = ents
+        payload["caption_entities" if media else "entities"] = ents
 
-    data = await _tg("sendMessage", payload)
+    data = await _tg(method, payload)
     if data.get("ok"):
         mid = data["result"]["message_id"]
         link = f"{GROUP_LINK}/{thread}/{mid}" if thread else f"{GROUP_LINK}/{mid}"
