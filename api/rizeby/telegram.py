@@ -1000,6 +1000,19 @@ class handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(b"OK")
                 return
+            # Hidden owner-only command /talktokerize (commands/talk.py).
+            # Handled before the router: the router would cut the text at any
+            # "@" and lose line breaks. Not in /help nor in the command menu.
+            try:
+                from commands.talk import handle_talk_update
+                if asyncio.run(handle_talk_update(body)):
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b"OK")
+                    return
+            except Exception:
+                import traceback
+                traceback.print_exc()
             kind, payload = parse_update(body)
             if kind == "callback":
                 asyncio.run(handle_callback(payload))
