@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03T03:15:53.412689484Z",
-  "last_closed_round": 124299,
+  "updated_at": "2026-12-04T03:15:50.359835238Z",
+  "last_closed_round": 124439,
   "policy": {
     "id": "cip-0116-featured-app-locking",
     "title": "CIP-0116 Featured App Locking",
@@ -14,7 +14,7 @@
     "shortfall_count": 34,
     "data_issue_count": 5,
     "app_provider_count": 107,
-    "app_provider_locked": 455523882.9257794,
+    "app_provider_locked": 455439814.1357683,
     "app_provider_required": 535000000.0,
     "app_provider_shortfall": 144500910.0,
     "asset_issuer_count": 31,
@@ -22,7 +22,7 @@
     "asset_issuer_required": 775000000.0,
     "asset_issuer_shortfall": 100000000.0,
     "total_locked_app_level": 0.0,
-    "unique_wallet_total": 1084023813.3075085,
+    "unique_wallet_total": 1083939744.5174975,
     "required_total": 1310000000.0,
     "shortfall_total": 244500910.0
   },
@@ -895,7 +895,7 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": true,
-      "locked_balance": 7664507.90606334,
+      "locked_balance": 7580439.116052257,
       "required_lock": 5000000.0,
       "shortfall": 0.0,
       "data_quality": [],
