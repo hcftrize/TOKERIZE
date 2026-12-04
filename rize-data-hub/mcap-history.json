@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T04:31:08Z",
+  "updatedAt": "2026-12-04T04:31:06Z",
   "source": "DefiLlama (primary) + CoinGecko (fallback) \u2014 FDV = price x totalSupply",
   "series": [
     {
