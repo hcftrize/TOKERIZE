@@ -1214,9 +1214,9 @@
     "number": 133,
     "title": "Canton NFT Profile on Token Standard V2",
     "type": "Standards Track",
-    "status": "Proposed",
+    "status": "Approved",
     "created": "2026-10-05",
-    "approved": "",
+    "approved": "2026-12-08",
     "description": "This CIP defines a profile for unique items on Canton Network Token Standard\nV2. A conforming NFT is a CIP-0112 `Holding` with `amount = 1.0`, one\ninstrument per item, whose template also implements a thin `Nft` interface.\nThe profile defines item identity, a soulbound mode, and where an item's\ncontent lives. It adds no transfer protocol: transferable items use the\nCIP-0112 transfer and allocation flows. A balance greater than `1.0` is a\nfungible instrument, not an NFT."
   },
   {
@@ -1224,9 +1224,9 @@
     "number": 134,
     "title": "Goldman Sachs Super Validator Weight 10",
     "type": "Governance",
-    "status": "Proposed",
+    "status": "Approved",
     "created": "2026-09-10",
-    "approved": "",
+    "approved": "2026-12-08",
     "description": "This Canton Improvement Proposal (“CIP”) proposes to allocate Goldman Sachs & Co. LLC (“GS”) a Super Validator (“SV”) with maximum Weight 10.\n\nGS may earn weight based on cumulative qualifying production adoption across key strategic areas as defined in the Deliverables section.\n\n**Total Earnable Weight:** 10\n\n**Accrual Destination:** Escrow, subject to applicable SV reward mechanics.\n\n**Milestone Review:** The Tokenomics and Accountability Committees will review qualifying activity and confirm achievement of applicable milestones.\n\n**Confidentiality:** Commercially sensitive commitments and supporting evidence may be reviewed confidentially by the Committees."
   }
 ]
