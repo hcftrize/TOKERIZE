@@ -2303,6 +2303,10 @@
     {
       "date": "2026-12-12",
       "value": 884395045.72
+    },
+    {
+      "date": "2026-12-13",
+      "value": 884395045.72
     }
   ],
   "cex": [
@@ -4589,6 +4593,10 @@
     {
       "date": "2026-12-12",
       "value": 63474053.93
+    },
+    {
+      "date": "2026-12-13",
+      "value": 63474053.93
     }
   ],
   "unbonding": [],
@@ -4835,15 +4843,6 @@
       "from_label": "0xddd6…2ba5",
       "to_label": "0x9293…bbb5",
       "tx": "0x69abd797abbd3c13c1b964abad149192764331e7a9ba261ac022a81e8094869c"
-    },
-    {
-      "date": "2026-11-12",
-      "amount": 6291046.61,
-      "from": "0xddd6111f4a5864acb3a6760643d307102a682ba5",
-      "to": "0x929312aff9e4611bba5da6adcd08b31eb487bbb5",
-      "from_label": "0xddd6…2ba5",
-      "to_label": "0x9293…bbb5",
-      "tx": "0x8d8b43b4e0572e8ce841469526ef990021db68bbfae6eb276e4c4ee31e6c16bd"
     }
   ],
   "metadata": {
@@ -4862,7 +4861,7 @@
       "0x0D0707963952f2fBA59dD06f2b425ace40b492Fe",
       "0x15Da7556D5ED888306839bed06f868AeaeDCb0d7"
     ],
-    "updated": "2026-12-12T23:59:32.254768+00:00"
+    "updated": "2026-12-13T23:59:31.388552+00:00"
   },
   "address_labels": {
     "0x5a134098bdbeb05da9eac35439c5624547ed26ee": "Governance Contract",
