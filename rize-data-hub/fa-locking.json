@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T03:15:57.926156994Z",
-  "last_closed_round": 125982,
+  "updated_at": "2026-12-16T03:15:52.451718246Z",
+  "last_closed_round": 126122,
   "policy": {
     "id": "cip-0116-featured-app-locking",
     "title": "CIP-0116 Featured App Locking",
@@ -9,22 +9,22 @@
     "balance_semantics": "locking_wallet_total_balance"
   },
   "summary": {
-    "total_apps": 138,
-    "meets_requirement_count": 104,
-    "shortfall_count": 34,
-    "data_issue_count": 5,
-    "app_provider_count": 107,
-    "app_provider_locked": 454210307.22901386,
-    "app_provider_required": 535000000.0,
-    "app_provider_shortfall": 144500910.0,
-    "asset_issuer_count": 31,
-    "asset_issuer_locked": 675000000.3817291,
-    "asset_issuer_required": 775000000.0,
-    "asset_issuer_shortfall": 100000000.0,
+    "total_apps": 150,
+    "meets_requirement_count": 112,
+    "shortfall_count": 38,
+    "data_issue_count": 3,
+    "app_provider_count": 111,
+    "app_provider_locked": 509211506.452147,
+    "app_provider_required": 555000000.0,
+    "app_provider_shortfall": 134500911.0,
+    "asset_issuer_count": 39,
+    "asset_issuer_locked": 851000054.3817291,
+    "asset_issuer_required": 975000000.0,
+    "asset_issuer_shortfall": 154799992.0,
     "total_locked_app_level": 0.0,
-    "unique_wallet_total": 1082710237.610743,
-    "required_total": 1310000000.0,
-    "shortfall_total": 244500910.0
+    "unique_wallet_total": 1263511481.8338761,
+    "required_total": 1530000000.0,
+    "shortfall_total": 284300903.0
   },
   "apps": [
     {
@@ -112,6 +112,20 @@
       "is_active": false
     },
     {
+      "app_name": "BBNB - BitSafe Validator, LLC",
+      "institution": "BitSafe Validator, LLC",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25000010.0,
+      "required_lock": 25000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "BETH - BitSafe Validator, LLC",
       "institution": "BitSafe Validator, LLC",
       "role": "Asset Issuer",
@@ -140,6 +154,20 @@
       "is_active": false
     },
     {
+      "app_name": "BTC0 - OnRails Ltd",
+      "institution": "OnRails Ltd",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 25000000.0,
+      "shortfall": 25000000.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "Bayzen - Bayzen",
       "institution": "Bayzen",
       "role": "App Provider",
@@ -154,7 +182,7 @@
       "is_active": false
     },
     {
-      "app_name": "Binance",
+      "app_name": "Binance - CF Locked",
       "institution": "Binance",
       "role": "App Provider",
       "asset_issuer": false,
@@ -206,25 +234,7 @@
       "locked_balance": 25000000.0,
       "required_lock": 25000000.0,
       "shortfall": 0.0,
-      "data_quality": [
-        "duplicate_featured_app_party"
-      ],
-      "is_active": false
-    },
-    {
-      "app_name": "Brale - USDA",
-      "institution": "Brale",
-      "role": "Asset Issuer",
-      "asset_issuer": true,
-      "source_status": "2-Approved",
-      "status_label": "2-Approved",
-      "meets_requirement": true,
-      "locked_balance": 25000000.0,
-      "required_lock": 25000000.0,
-      "shortfall": 0.0,
-      "data_quality": [
-        "missing_featured_app_party"
-      ],
+      "data_quality": [],
       "is_active": false
     },
     {
@@ -242,7 +252,7 @@
       "is_active": false
     },
     {
-      "app_name": "ByBit",
+      "app_name": "ByBit - CF Locked",
       "institution": "ByBit",
       "role": "App Provider",
       "asset_issuer": false,
@@ -363,6 +373,20 @@
       "meets_requirement": true,
       "locked_balance": 5000000.0,
       "required_lock": 5000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Canal - Ice Labs",
+      "institution": "Ice Labs",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25000000.0,
+      "required_lock": 25000000.0,
       "shortfall": 0.0,
       "data_quality": [],
       "is_active": false
@@ -504,6 +528,34 @@
       "locked_balance": 5000000.0,
       "required_lock": 5000000.0,
       "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Circle Mint, burning",
+      "institution": "Spencer Jaffe",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": false,
+      "locked_balance": 25200009.0,
+      "required_lock": 25000000.0,
+      "shortfall": 24799991.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Circle Mint, minting",
+      "institution": "Spencer Jaffe",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": false,
+      "locked_balance": 25200009.0,
+      "required_lock": 25000000.0,
+      "shortfall": 24799991.0,
       "data_quality": [],
       "is_active": false
     },
@@ -690,6 +742,20 @@
       "is_active": false
     },
     {
+      "app_name": "Float - SwapSo Inc",
+      "institution": "SwapSo Inc",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 5000085.778126847,
+      "required_lock": 5000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "FlowRyd",
       "institution": "Towler Enterprises",
       "role": "App Provider",
@@ -700,6 +766,20 @@
       "locked_balance": 0.0,
       "required_lock": 5000000.0,
       "shortfall": 5000000.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Fluvia Wallet - Maouam Nodelab",
+      "institution": "Maouam Nodelab",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 5000000.0,
+      "required_lock": 5000000.0,
+      "shortfall": 0.0,
       "data_quality": [],
       "is_active": false
     },
@@ -830,24 +910,22 @@
       "is_active": false
     },
     {
-      "app_name": "Interstice Cross-Chain Swap Engine",
-      "institution": "Interstice Digital",
+      "app_name": "Jubilee - Jubilee Markets",
+      "institution": "Jubilee Markets",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "2-Approved",
       "status_label": "2-Approved",
-      "meets_requirement": false,
-      "locked_balance": 0.0,
+      "meets_requirement": true,
+      "locked_balance": 5000000.0,
       "required_lock": 5000000.0,
-      "shortfall": 5000000.0,
-      "data_quality": [
-        "missing_locking_wallet"
-      ],
+      "shortfall": 0.0,
+      "data_quality": [],
       "is_active": false
     },
     {
-      "app_name": "Jubilee - Jubilee Markets",
-      "institution": "Jubilee Markets",
+      "app_name": "KLIA - KLIA Finance",
+      "institution": "KLIA Finance",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "2-Approved",
@@ -881,9 +959,9 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": false,
-      "locked_balance": 0.0,
+      "locked_balance": 4999999.0,
       "required_lock": 5000000.0,
-      "shortfall": 5000000.0,
+      "shortfall": 1.0,
       "data_quality": [],
       "is_active": false
     },
@@ -895,14 +973,14 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": true,
-      "locked_balance": 6350933.209297842,
+      "locked_balance": 6352047.654304088,
       "required_lock": 5000000.0,
       "shortfall": 0.0,
       "data_quality": [],
       "is_active": false
     },
     {
-      "app_name": "Kraken",
+      "app_name": "Kraken - CF Locked",
       "institution": "Kraken",
       "role": "App Provider",
       "asset_issuer": false,
@@ -916,7 +994,7 @@
       "is_active": false
     },
     {
-      "app_name": "Kucoin",
+      "app_name": "Kucoin - CF Locked",
       "institution": "Kucoin",
       "role": "App Provider",
       "asset_issuer": false,
@@ -932,6 +1010,20 @@
     {
       "app_name": "Lattice",
       "institution": "Lattice Foundation",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 5000000.0,
+      "required_lock": 5000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Maha Wallet - PT Maha Digital Solutions",
+      "institution": "PT Maha Digital Solutions",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "2-Approved",
@@ -986,22 +1078,6 @@
       "is_active": false
     },
     {
-      "app_name": "Mexc",
-      "institution": "Mexc",
-      "role": "App Provider",
-      "asset_issuer": false,
-      "source_status": "2-Approved",
-      "status_label": "2-Approved",
-      "meets_requirement": false,
-      "locked_balance": 0.0,
-      "required_lock": 5000000.0,
-      "shortfall": 5000000.0,
-      "data_quality": [
-        "missing_locking_wallet"
-      ],
-      "is_active": false
-    },
-    {
       "app_name": "Modo Data Platform",
       "institution": "Staketab",
       "role": "App Provider",
@@ -1041,6 +1117,22 @@
       "required_lock": 25000000.0,
       "shortfall": 0.0,
       "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Modulo Vault - Was CIP-0116 removed",
+      "institution": "Modulo Labs, Inc.",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 5000000.0,
+      "required_lock": 5000000.0,
+      "shortfall": 0.0,
+      "data_quality": [
+        "missing_featured_app_party"
+      ],
       "is_active": false
     },
     {
@@ -1100,8 +1192,8 @@
       "is_active": false
     },
     {
-      "app_name": "Obligate",
-      "institution": "Obligate AG",
+      "app_name": "OS Ledger - Outersunset",
+      "institution": "Outersunset",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "2-Approved",
@@ -1109,20 +1201,6 @@
       "meets_requirement": true,
       "locked_balance": 5000000.0,
       "required_lock": 5000000.0,
-      "shortfall": 0.0,
-      "data_quality": [],
-      "is_active": false
-    },
-    {
-      "app_name": "Obligate issuer",
-      "institution": "Obligate AG",
-      "role": "Asset Issuer",
-      "asset_issuer": true,
-      "source_status": "2-Approved",
-      "status_label": "2-Approved",
-      "meets_requirement": true,
-      "locked_balance": 25000000.0,
-      "required_lock": 25000000.0,
       "shortfall": 0.0,
       "data_quality": [],
       "is_active": false
@@ -1275,9 +1353,9 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": false,
-      "locked_balance": 0.0,
+      "locked_balance": 24999999.0,
       "required_lock": 25000000.0,
-      "shortfall": 25000000.0,
+      "shortfall": 1.0,
       "data_quality": [],
       "is_active": false
     },
@@ -1372,12 +1450,12 @@
       "asset_issuer": true,
       "source_status": "2-Approved",
       "status_label": "2-Approved",
-      "meets_requirement": true,
-      "locked_balance": 25000000.0,
+      "meets_requirement": false,
+      "locked_balance": 0.0,
       "required_lock": 25000000.0,
-      "shortfall": 0.0,
+      "shortfall": 25000000.0,
       "data_quality": [
-        "duplicate_featured_app_party"
+        "missing_locking_wallet"
       ],
       "is_active": false
     },
@@ -1393,6 +1471,36 @@
       "required_lock": 5000000.0,
       "shortfall": 0.0,
       "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Supanova - SUPANOVA CORP",
+      "institution": "SUPANOVA CORP",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": false,
+      "locked_balance": 25000000.0,
+      "required_lock": 25000000.0,
+      "shortfall": 5000000.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Supanova Launchpad - SUPANOVA CORP",
+      "institution": "SUPANOVA CORP",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": false,
+      "locked_balance": 25000000.0,
+      "required_lock": 5000000.0,
+      "shortfall": 5000000.0,
+      "data_quality": [
+        "missing_featured_app_party"
+      ],
       "is_active": false
     },
     {
@@ -1550,6 +1658,20 @@
       "is_active": false
     },
     {
+      "app_name": "Tori Finance (trUSD and strUSD) - Tori (BVI) Ltd.",
+      "institution": "Tori (BVI) Ltd.",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25000000.0,
+      "required_lock": 25000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "Trade.Fast",
       "institution": "OpenVector",
       "role": "App Provider",
@@ -1648,6 +1770,20 @@
       "is_active": false
     },
     {
+      "app_name": "USD1 - World Liberty Financial",
+      "institution": "World Liberty Financial",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 25000000.0,
+      "shortfall": 25000000.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "USDC Bridge App (Circle)",
       "institution": "Digital Asset - Bridge Operator for USDC",
       "role": "Asset Issuer",
@@ -1656,6 +1792,20 @@
       "status_label": "2-Approved",
       "meets_requirement": true,
       "locked_balance": 25000000.0,
+      "required_lock": 25000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "USDC Native Support",
+      "institution": "Spencer Jaffe",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25100011.0,
       "required_lock": 25000000.0,
       "shortfall": 0.0,
       "data_quality": [],
@@ -1682,10 +1832,10 @@
       "asset_issuer": true,
       "source_status": "2-Approved",
       "status_label": "2-Approved",
-      "meets_requirement": false,
-      "locked_balance": 0.0,
+      "meets_requirement": true,
+      "locked_balance": 25500016.0,
       "required_lock": 25000000.0,
-      "shortfall": 25000000.0,
+      "shortfall": 0.0,
       "data_quality": [],
       "is_active": false
     },
@@ -1881,6 +2031,20 @@
       "meets_requirement": true,
       "locked_balance": 5000000.0,
       "required_lock": 5000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "cBNB - Nuxaris LLC",
+      "institution": "Nuxaris LLC",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25000000.0,
+      "required_lock": 25000000.0,
       "shortfall": 0.0,
       "data_quality": [],
       "is_active": false
@@ -2314,11 +2478,13 @@
       "asset_issuer": false,
       "source_status": "3-CIP-0116-paused",
       "status_label": "Pause / Revoke",
-      "meets_requirement": true,
-      "locked_balance": 5000000.0,
+      "meets_requirement": false,
+      "locked_balance": 0.0,
       "required_lock": 5000000.0,
-      "shortfall": 0.0,
-      "data_quality": [],
+      "shortfall": 5000000.0,
+      "data_quality": [
+        "missing_locking_wallet"
+      ],
       "is_active": false
     },
     {
@@ -2340,6 +2506,22 @@
     {
       "app_name": "Hundred Exchange",
       "institution": "Hundred Exchange",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "3-CIP-0116-paused",
+      "status_label": "Pause / Revoke",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 5000000.0,
+      "shortfall": 5000000.0,
+      "data_quality": [
+        "missing_locking_wallet"
+      ],
+      "is_active": false
+    },
+    {
+      "app_name": "Interstice Cross-Chain Swap Engine",
+      "institution": "Interstice Digital",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "3-CIP-0116-paused",
@@ -2466,6 +2648,22 @@
       "is_active": false
     },
     {
+      "app_name": "Mexc",
+      "institution": "Mexc",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "3-CIP-0116-paused",
+      "status_label": "Pause / Revoke",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 5000000.0,
+      "shortfall": 5000000.0,
+      "data_quality": [
+        "missing_locking_wallet"
+      ],
+      "is_active": false
+    },
+    {
       "app_name": "Modulo Vault",
       "institution": "Modulo Labs, Inc.",
       "role": "Asset Issuer",
@@ -2476,7 +2674,9 @@
       "locked_balance": 5000000.0,
       "required_lock": 25000000.0,
       "shortfall": 20000000.0,
-      "data_quality": [],
+      "data_quality": [
+        "missing_featured_app_party"
+      ],
       "is_active": false
     },
     {
@@ -2555,6 +2755,38 @@
       "locked_balance": 0.0,
       "required_lock": 5000000.0,
       "shortfall": 5000000.0,
+      "data_quality": [
+        "missing_locking_wallet"
+      ],
+      "is_active": false
+    },
+    {
+      "app_name": "Obligate",
+      "institution": "Obligate AG",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "3-CIP-0116-paused",
+      "status_label": "Pause / Revoke",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 5000000.0,
+      "shortfall": 5000000.0,
+      "data_quality": [
+        "missing_locking_wallet"
+      ],
+      "is_active": false
+    },
+    {
+      "app_name": "Obligate issuer",
+      "institution": "Obligate AG",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "3-CIP-0116-paused",
+      "status_label": "Pause / Revoke",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 25000000.0,
+      "shortfall": 25000000.0,
       "data_quality": [
         "missing_locking_wallet"
       ],
@@ -2659,6 +2891,22 @@
     {
       "app_name": "Qualified Custody",
       "institution": "BitGo",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "3-CIP-0116-paused",
+      "status_label": "Pause / Revoke",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 5000000.0,
+      "shortfall": 5000000.0,
+      "data_quality": [
+        "missing_locking_wallet"
+      ],
+      "is_active": false
+    },
+    {
+      "app_name": "RAX Finance - RAX Finance",
+      "institution": "RAX Finance",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "3-CIP-0116-paused",
