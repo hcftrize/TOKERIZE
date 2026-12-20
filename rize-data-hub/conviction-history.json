@@ -2327,6 +2327,10 @@
     {
       "date": "2026-12-18",
       "value": 884582090.3
+    },
+    {
+      "date": "2026-12-19",
+      "value": 884584114.96
     }
   ],
   "cex": [
@@ -4637,10 +4641,23 @@
     {
       "date": "2026-12-18",
       "value": 63456153.69
+    },
+    {
+      "date": "2026-12-19",
+      "value": 63456153.69
     }
   ],
   "unbonding": [],
   "whales": [
+    {
+      "date": "2026-12-19",
+      "amount": 14612042.38,
+      "from": "0xddd6111f4a5864acb3a6760643d307102a682ba5",
+      "to": "0x929312aff9e4611bba5da6adcd08b31eb487bbb5",
+      "from_label": "0xddd6…2ba5",
+      "to_label": "0x9293…bbb5",
+      "tx": "0x1f4afa9db91282893e31de9580222235c2f668755db64ec73746ec52c8360763"
+    },
     {
       "date": "2026-12-11",
       "amount": 7171840.54,
@@ -4784,33 +4801,6 @@
       "from_label": "Kraken Cold 2",
       "to_label": "Kraken Hot 1",
       "tx": "0x6b4ac096a820798f8644b37d785bd2d2a3ab1ea52384a28cdd9e04ea8dbfbd39"
-    },
-    {
-      "date": "2026-11-18",
-      "amount": 10000000.0,
-      "from": "0x02ac4617fe004cf8cd9c988ff9c905b2ec676c2d",
-      "to": "0x9bdd85619ed783315169f978fd2bcc5f0e9de98d",
-      "from_label": "Kraken Hot 1",
-      "to_label": "0x9bdd…e98d",
-      "tx": "0xe078d27eae3cfec327988e918778e34dfa97de0375e1191707ac803177566949"
-    },
-    {
-      "date": "2026-11-18",
-      "amount": 10000000.0,
-      "from": "0x7dafba1d69f6c01ae7567ffd7b046ca03b706f83",
-      "to": "0x02ac4617fe004cf8cd9c988ff9c905b2ec676c2d",
-      "from_label": "Kraken Cold 1",
-      "to_label": "Kraken Hot 1",
-      "tx": "0xd318e55c0c0c5d807492baef0ffebba14f97f2dcee639e002e855ef0795b02d3"
-    },
-    {
-      "date": "2026-11-18",
-      "amount": 12148363.53,
-      "from": "0xddd6111f4a5864acb3a6760643d307102a682ba5",
-      "to": "0x929312aff9e4611bba5da6adcd08b31eb487bbb5",
-      "from_label": "0xddd6…2ba5",
-      "to_label": "0x9293…bbb5",
-      "tx": "0x6633530f41669fe4ea343a903d713f53119b4ecd0fcb41b5fbab2fd58fa48c9d"
     }
   ],
   "metadata": {
@@ -4829,7 +4819,7 @@
       "0x0D0707963952f2fBA59dD06f2b425ace40b492Fe",
       "0x15Da7556D5ED888306839bed06f868AeaeDCb0d7"
     ],
-    "updated": "2026-12-18T23:59:28.406714+00:00"
+    "updated": "2026-12-19T23:59:29.589290+00:00"
   },
   "address_labels": {
     "0x5a134098bdbeb05da9eac35439c5624547ed26ee": "Governance Contract",
