@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T03:15:56.920899479Z",
-  "last_closed_round": 126822,
+  "updated_at": "2026-12-22T03:16:02.217453469Z",
+  "last_closed_round": 126962,
   "policy": {
     "id": "cip-0116-featured-app-locking",
     "title": "CIP-0116 Featured App Locking",
@@ -9,22 +9,22 @@
     "balance_semantics": "locking_wallet_total_balance"
   },
   "summary": {
-    "total_apps": 150,
-    "meets_requirement_count": 111,
-    "shortfall_count": 39,
+    "total_apps": 152,
+    "meets_requirement_count": 114,
+    "shortfall_count": 38,
     "data_issue_count": 3,
-    "app_provider_count": 111,
-    "app_provider_locked": 508717681.1827363,
-    "app_provider_required": 555000000.0,
-    "app_provider_shortfall": 134500912.0,
-    "asset_issuer_count": 39,
-    "asset_issuer_locked": 851000054.3817291,
-    "asset_issuer_required": 975000000.0,
+    "app_provider_count": 112,
+    "app_provider_locked": 518726527.56162405,
+    "app_provider_required": 560000000.0,
+    "app_provider_shortfall": 129500912.0,
+    "asset_issuer_count": 40,
+    "asset_issuer_locked": 876000154.3817291,
+    "asset_issuer_required": 1000000000.0,
     "asset_issuer_shortfall": 154799992.0,
     "total_locked_app_level": 0.0,
-    "unique_wallet_total": 1263017656.5644653,
-    "required_total": 1530000000.0,
-    "shortfall_total": 284300904.0
+    "unique_wallet_total": 1298026602.9433532,
+    "required_total": 1560000000.0,
+    "shortfall_total": 279300904.0
   },
   "apps": [
     {
@@ -420,6 +420,20 @@
       "is_active": false
     },
     {
+      "app_name": "Cantex (CaviarNine)",
+      "institution": "Cantex (CaviarNine)",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 5000090.0,
+      "required_lock": 5000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "Cantix prev. CantonOps",
       "institution": "Fairmint",
       "role": "App Provider",
@@ -429,20 +443,6 @@
       "meets_requirement": true,
       "locked_balance": 5000000.0,
       "required_lock": 5000000.0,
-      "shortfall": 0.0,
-      "data_quality": [],
-      "is_active": false
-    },
-    {
-      "app_name": "CantonSwap",
-      "institution": "Obsidian Software LLC",
-      "role": "Asset Issuer",
-      "asset_issuer": true,
-      "source_status": "2-Approved",
-      "status_label": "2-Approved",
-      "meets_requirement": true,
-      "locked_balance": 25000000.0,
-      "required_lock": 25000000.0,
       "shortfall": 0.0,
       "data_quality": [],
       "is_active": false
@@ -714,6 +714,20 @@
       "is_active": false
     },
     {
+      "app_name": "Excellar – Bermuda-regulated, yield-bearing tokens denominated in dollars, bitcoin, and other cryptocurrencies, along with related applications.",
+      "institution": "Excellar International SAC Ltd.",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25000100.0,
+      "required_lock": 25000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "FTP x402 Infrastructure (Facilitator + Agentic Wallet) - FTP Tech",
       "institution": "FTP Tech",
       "role": "App Provider",
@@ -973,7 +987,7 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": true,
-      "locked_balance": 5858223.384893365,
+      "locked_balance": 5866979.76378114,
       "required_lock": 5000000.0,
       "shortfall": 0.0,
       "data_quality": [],
@@ -982,20 +996,6 @@
     {
       "app_name": "Kraken - CF Locked",
       "institution": "Kraken",
-      "role": "App Provider",
-      "asset_issuer": false,
-      "source_status": "2-Approved",
-      "status_label": "2-Approved",
-      "meets_requirement": false,
-      "locked_balance": 0.0,
-      "required_lock": 5000000.0,
-      "shortfall": 5000000.0,
-      "data_quality": [],
-      "is_active": false
-    },
-    {
-      "app_name": "Kucoin - CF Locked",
-      "institution": "Kucoin",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "2-Approved",
@@ -1686,6 +1686,20 @@
       "is_active": false
     },
     {
+      "app_name": "Trade.Fast LP Token Issuer",
+      "institution": "Trade.Fast",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25000000.0,
+      "required_lock": 25000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "Trade.Fast Prediction Market",
       "institution": "Trade.Fast",
       "role": "App Provider",
@@ -1700,20 +1714,6 @@
       "is_active": false
     },
     {
-      "app_name": "Trade.Fast Prediction Market Issuer",
-      "institution": "Trade.Fast",
-      "role": "Asset Issuer",
-      "asset_issuer": true,
-      "source_status": "2-Approved",
-      "status_label": "2-Approved",
-      "meets_requirement": true,
-      "locked_balance": 25000000.0,
-      "required_lock": 25000000.0,
-      "shortfall": 0.0,
-      "data_quality": [],
-      "is_active": false
-    },
-    {
       "app_name": "Tradecraft",
       "institution": "Obsidian Software LLC",
       "role": "App Provider",
@@ -1723,6 +1723,20 @@
       "meets_requirement": true,
       "locked_balance": 5000000.0,
       "required_lock": 5000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Tradecraft",
+      "institution": "Obsidian Software LLC",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25000000.0,
+      "required_lock": 25000000.0,
       "shortfall": 0.0,
       "data_quality": [],
       "is_active": false
@@ -1812,8 +1826,8 @@
       "is_active": false
     },
     {
-      "app_name": "USDM1 Stablecoin",
-      "institution": "M1 Global",
+      "app_name": "USDM1 - M1X Global",
+      "institution": "M1X Global",
       "role": "Asset Issuer",
       "asset_issuer": true,
       "source_status": "2-Approved",
@@ -1968,6 +1982,20 @@
     {
       "app_name": "Walley",
       "institution": "K2F Labs",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 5000000.0,
+      "required_lock": 5000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "Yapper Agent",
+      "institution": "Zamza Salim",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "2-Approved",
@@ -2538,6 +2566,22 @@
     {
       "app_name": "Klarsign",
       "institution": "Tenkai GmbH",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "3-CIP-0116-paused",
+      "status_label": "Pause / Revoke",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 5000000.0,
+      "shortfall": 5000000.0,
+      "data_quality": [
+        "missing_locking_wallet"
+      ],
+      "is_active": false
+    },
+    {
+      "app_name": "Kucoin",
+      "institution": "Kucoin",
       "role": "App Provider",
       "asset_issuer": false,
       "source_status": "3-CIP-0116-paused",
