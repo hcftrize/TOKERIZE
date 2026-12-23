@@ -1228,5 +1228,15 @@
     "created": "2026-09-10",
     "approved": "2026-12-08",
     "description": "This Canton Improvement Proposal (“CIP”) proposes to allocate Goldman Sachs & Co. LLC (“GS”) a Super Validator (“SV”) with maximum Weight 10.\n\nGS may earn weight based on cumulative qualifying production adoption across key strategic areas as defined in the Deliverables section.\n\n**Total Earnable Weight:** 10\n\n**Accrual Destination:** Escrow, subject to applicable SV reward mechanics.\n\n**Milestone Review:** The Tokenomics and Accountability Committees will review qualifying activity and confirm achievement of applicable milestones.\n\n**Confidentiality:** Commercially sensitive commitments and supporting evidence may be reviewed confidentially by the Committees."
+  },
+  {
+    "id": "CIP-0135",
+    "number": 135,
+    "title": "Lower the Free Traffic Rate",
+    "type": "Tokenomics",
+    "status": "Proposed",
+    "created": "2026-11-10",
+    "approved": "",
+    "description": "At the time of writing, every validator receives free base-rate traffic: a 200 KB burst that refills every 20 minutes. At a traffic price of 60 $/MB, this is up to 14.4 MB, or $864, of free traffic per day per validator; i.e., up to $0.7M per day across a network of 800 active validators. This free traffic is a problem because it represents lost burn for the network and allows earning app rewards without incurring any traffic costs.\n\nThe original purposes of this free traffic were to provide traffic for validator onboarding and basic operations, and to cover the cost of protocol-mandated traffic (ACS commitments, confirmation responses, and time proofs). This CIP proposes to lower the free traffic rate to a 100 KB **burst** that refills every 18 days, i.e., $10 of free traffic per month per validator, and to serve these purposes through alternative mechanisms:"
   }
 ]

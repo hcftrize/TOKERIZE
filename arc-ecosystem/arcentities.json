@@ -669,6 +669,18 @@
     "logo_local": "logos\\chainlink.png"
   },
   {
+    "name": "Chainstack",
+    "slug": "chainstack",
+    "logo_cdn": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6b242bfa418f2ba7c10f42c9_6b242bf9b59f2f72fbc4d805_chainstack-logo.svg",
+    "description": "",
+    "external_url": "https://chainstack.com/",
+    "tags": [
+      "Infrastructure",
+      "RPC Providers"
+    ],
+    "logo_local": "logos\\chainstack.svg"
+  },
+  {
     "name": "Chronicle Labs",
     "slug": "chronicle-labs",
     "logo_cdn": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6a2305e453bbfbad35eaf4f6_Chronicle_Green-Logo.png",

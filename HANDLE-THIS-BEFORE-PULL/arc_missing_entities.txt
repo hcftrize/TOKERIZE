@@ -1,6 +1,6 @@
 Arc Ecosystem — Entities not found on arc.io/ecosystem
-Checked: 2026-12-10
-Count: 144
+Checked: 2026-12-23
+Count: 145
 
 These entities exist in arcentities.json but were NOT found during scrape.
 Please check manually — remove from arcentities.json if confirmed gone.
@@ -18,6 +18,7 @@ Please check manually — remove from arcentities.json if confirmed gone.
 - FIS (slug: fis)
 - GetLiquid (slug: getliquid)
 - Goldman Sachs (slug: goldman-sachs)
+- Hashkey (slug: hashkey-2)
 - Hecto Financial (slug: hecto-financial-2)
 - Hecto Innovation (slug: hecto-innovation-2)
 - Hibachi (slug: hibachi)
