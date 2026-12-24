@@ -3,7 +3,7 @@
   "scraped_at": "2026-04-28T13:30:24.437581+00:00",
   "bootstrap": true,
   "counts": {
-    "bondTimeMarkerSnapshots": 369
+    "bondTimeMarkerSnapshots": 370
   },
   "data": {
     "bondTimeMarkerSnapshots": [
@@ -3327,8 +3327,17 @@
         "poolId": 2,
         "blockNumber": "72908109",
         "timestamp": "1797771997"
+      },
+      {
+        "id": "0xc1f77103ea59e9a75db98c8b38eb1e63355f775f92481e4d94e11d0dc9330dff-74404562-tm",
+        "nftId": "10024",
+        "timeMarker": "1786299570",
+        "amount": "216288.581584993953507159",
+        "poolId": 2,
+        "blockNumber": "74404562",
+        "timestamp": "1798071288"
       }
     ]
   },
-  "updated_at": "2026-12-23T05:32:15.065692+00:00"
+  "updated_at": "2026-12-24T05:32:00.121383+00:00"
 }
