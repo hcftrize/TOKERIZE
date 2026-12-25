@@ -4,7 +4,7 @@
   "bootstrap": true,
   "counts": {
     "bondCreatedEvents": 10201,
-    "increaseBondEvents": 370,
+    "increaseBondEvents": 371,
     "bonds": 10201
   },
   "data": {
@@ -115551,6 +115551,15 @@
         "blockNumber": "74404562",
         "timestamp": "1798071288",
         "txHash": "0xc1f77103ea59e9a75db98c8b38eb1e63355f775f92481e4d94e11d0dc9330dff"
+      },
+      {
+        "id": "0xab4ad49c7349d6b64b13a345cb4d6ac0c825f84835efa8134b6d4b6a06909fd9-74773366",
+        "nftId": "10024",
+        "amount": "9727.799621291604021658",
+        "date": "2026-12-24",
+        "blockNumber": "74773366",
+        "timestamp": "1798145048",
+        "txHash": "0xab4ad49c7349d6b64b13a345cb4d6ac0c825f84835efa8134b6d4b6a06909fd9"
       }
     ],
     "bonds": [
@@ -248169,5 +248178,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-24T05:32:02.534442+00:00"
+  "updated_at": "2026-12-25T05:32:11.667801+00:00"
 }
