@@ -2351,6 +2351,10 @@
     {
       "date": "2026-12-24",
       "value": 884890889.32
+    },
+    {
+      "date": "2026-12-25",
+      "value": 884638381.67
     }
   ],
   "cex": [
@@ -4685,10 +4689,23 @@
     {
       "date": "2026-12-24",
       "value": 62313947.71
+    },
+    {
+      "date": "2026-12-25",
+      "value": 62313947.71
     }
   ],
   "unbonding": [],
   "whales": [
+    {
+      "date": "2026-12-25",
+      "amount": 15374510.5,
+      "from": "0xddd6111f4a5864acb3a6760643d307102a682ba5",
+      "to": "0x929312aff9e4611bba5da6adcd08b31eb487bbb5",
+      "from_label": "0xddd6…2ba5",
+      "to_label": "0x9293…bbb5",
+      "tx": "0x8710f24eca11d905c8b8817e426dd964c420a97e9342caecae4316d4385c30ca"
+    },
     {
       "date": "2026-12-22",
       "amount": 14869297.91,
@@ -4814,15 +4831,6 @@
       "from_label": "0xddd6…2ba5",
       "to_label": "0x9293…bbb5",
       "tx": "0xfbd230104f2f10bc5051c50640cc18edac1f51a99eb34bc4bbbc7c0a5ae3d29e"
-    },
-    {
-      "date": "2026-11-24",
-      "amount": 12261413.89,
-      "from": "0xddd6111f4a5864acb3a6760643d307102a682ba5",
-      "to": "0x929312aff9e4611bba5da6adcd08b31eb487bbb5",
-      "from_label": "0xddd6…2ba5",
-      "to_label": "0x9293…bbb5",
-      "tx": "0x5c2571fdacb5b96aaa69fe3f44fdd64623f099f470ccb097e5542cc7151d64a0"
     }
   ],
   "metadata": {
@@ -4841,7 +4849,7 @@
       "0x0D0707963952f2fBA59dD06f2b425ace40b492Fe",
       "0x15Da7556D5ED888306839bed06f868AeaeDCb0d7"
     ],
-    "updated": "2026-12-24T23:59:38.500757+00:00"
+    "updated": "2026-12-25T23:59:30.834494+00:00"
   },
   "address_labels": {
     "0x5a134098bdbeb05da9eac35439c5624547ed26ee": "Governance Contract",
