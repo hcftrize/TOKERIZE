@@ -1877,12 +1877,26 @@
     "fa": 0,
     "total": 19243303907,
     "supply": 40293355553,
-    "cc_price": 0.088551,
+    "cc_price": 0.08864548,
     "pct_sv": 47.758,
     "pct_fa": 0.0,
     "pct_total": 47.758,
-    "usd_sv": 1704013804,
+    "usd_sv": 1705832006,
     "usd_fa": 0,
-    "usd_total": 1704013804
+    "usd_total": 1705832006
+  },
+  {
+    "date": "2026-12-29",
+    "sv": 0,
+    "fa": 0,
+    "total": 0,
+    "supply": 40297690467,
+    "cc_price": 0.089235,
+    "pct_sv": 0.0,
+    "pct_fa": 0.0,
+    "pct_total": 0.0,
+    "usd_sv": 0,
+    "usd_fa": 0,
+    "usd_total": 0
   }
 ]
