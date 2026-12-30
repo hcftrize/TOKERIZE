@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T03:16:25.353768156Z",
-  "last_closed_round": 127945,
+  "updated_at": "2026-12-30T03:15:59.371058811Z",
+  "last_closed_round": 128085,
   "policy": {
     "id": "cip-0116-featured-app-locking",
     "title": "CIP-0116 Featured App Locking",
@@ -9,22 +9,22 @@
     "balance_semantics": "locking_wallet_total_balance"
   },
   "summary": {
-    "total_apps": 152,
-    "meets_requirement_count": 112,
-    "shortfall_count": 40,
+    "total_apps": 155,
+    "meets_requirement_count": 113,
+    "shortfall_count": 42,
     "data_issue_count": 3,
-    "app_provider_count": 112,
-    "app_provider_locked": 491803197.3866182,
-    "app_provider_required": 560000000.0,
-    "app_provider_shortfall": 160996399.01,
-    "asset_issuer_count": 40,
-    "asset_issuer_locked": 826000154.3817291,
-    "asset_issuer_required": 1000000000.0,
-    "asset_issuer_shortfall": 229799992.0,
+    "app_provider_count": 113,
+    "app_provider_locked": 507183669.80622137,
+    "app_provider_required": 565000000.0,
+    "app_provider_shortfall": 165996399.01,
+    "asset_issuer_count": 42,
+    "asset_issuer_locked": 851000154.3817291,
+    "asset_issuer_required": 1050000000.0,
+    "asset_issuer_shortfall": 254799992.0,
     "total_locked_app_level": 0.0,
-    "unique_wallet_total": 1246103272.7683473,
-    "required_total": 1560000000.0,
-    "shortfall_total": 360796391.01
+    "unique_wallet_total": 1270983735.1879504,
+    "required_total": 1615000000.0,
+    "shortfall_total": 390796391.01
   },
   "apps": [
     {
@@ -112,6 +112,20 @@
       "is_active": false
     },
     {
+      "app_name": "Aurifex - Aurifex",
+      "institution": "Aurifex",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": false,
+      "locked_balance": 0.0,
+      "required_lock": 25000000.0,
+      "shortfall": 25000000.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "BBNB - BitSafe Validator, LLC",
       "institution": "BitSafe Validator, LLC",
       "role": "Asset Issuer",
@@ -154,8 +168,8 @@
       "is_active": false
     },
     {
-      "app_name": "BTC0 - OnRails Ltd",
-      "institution": "OnRails Ltd",
+      "app_name": "BTC0 - Rails Tech S.A.",
+      "institution": "Rails Tech S.A.",
       "role": "Asset Issuer",
       "asset_issuer": true,
       "source_status": "2-Approved",
@@ -987,7 +1001,7 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": true,
-      "locked_balance": 5439649.598775284,
+      "locked_balance": 5240012.018378452,
       "required_lock": 5000000.0,
       "shortfall": 0.0,
       "data_quality": [],
@@ -1269,7 +1283,7 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": true,
-      "locked_balance": 5769998.0,
+      "locked_balance": 5850098.0,
       "required_lock": 5000000.0,
       "shortfall": 0.0,
       "data_quality": [],
@@ -1450,13 +1464,11 @@
       "asset_issuer": true,
       "source_status": "2-Approved",
       "status_label": "2-Approved",
-      "meets_requirement": false,
-      "locked_balance": 0.0,
+      "meets_requirement": true,
+      "locked_balance": 25000000.0,
       "required_lock": 25000000.0,
-      "shortfall": 25000000.0,
-      "data_quality": [
-        "missing_locking_wallet"
-      ],
+      "shortfall": 0.0,
+      "data_quality": [],
       "is_active": false
     },
     {
@@ -1546,6 +1558,20 @@
       "is_active": false
     },
     {
+      "app_name": "TDG ATS - tZERO Digital Asset Securities, LLC",
+      "institution": "tZERO Digital Asset Securities, LLC",
+      "role": "App Provider",
+      "asset_issuer": false,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": false,
+      "locked_balance": 15500010.0,
+      "required_lock": 5000000.0,
+      "shortfall": 9499990.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
       "app_name": "Tabiri Markets",
       "institution": "Otoclick App",
       "role": "App Provider",
@@ -1569,7 +1595,7 @@
       "meets_requirement": false,
       "locked_balance": 15500010.0,
       "required_lock": 5000000.0,
-      "shortfall": 4499990.0,
+      "shortfall": 9499990.0,
       "data_quality": [],
       "is_active": false
     },
@@ -1583,7 +1609,7 @@
       "meets_requirement": false,
       "locked_balance": 15500010.0,
       "required_lock": 5000000.0,
-      "shortfall": 4499990.0,
+      "shortfall": 9499990.0,
       "data_quality": [],
       "is_active": false
     },
@@ -1597,7 +1623,7 @@
       "meets_requirement": false,
       "locked_balance": 15500010.0,
       "required_lock": 5000000.0,
-      "shortfall": 4499990.0,
+      "shortfall": 9499990.0,
       "data_quality": [],
       "is_active": false
     },
@@ -1611,7 +1637,7 @@
       "meets_requirement": false,
       "locked_balance": 15500010.0,
       "required_lock": 5000000.0,
-      "shortfall": 4499990.0,
+      "shortfall": 9499990.0,
       "data_quality": [],
       "is_active": false
     },
@@ -2070,16 +2096,18 @@
       "asset_issuer": true,
       "source_status": "2-Approved",
       "status_label": "2-Approved",
-      "meets_requirement": true,
-      "locked_balance": 25000000.0,
+      "meets_requirement": false,
+      "locked_balance": 0.0,
       "required_lock": 25000000.0,
-      "shortfall": 0.0,
-      "data_quality": [],
+      "shortfall": 25000000.0,
+      "data_quality": [
+        "missing_locking_wallet"
+      ],
       "is_active": false
     },
     {
-      "app_name": "cETH - OnRails Issuer",
-      "institution": "OnRails Ltd",
+      "app_name": "cETH - Rails Tech S.A.",
+      "institution": "Rails Tech S.A.",
       "role": "Asset Issuer",
       "asset_issuer": true,
       "source_status": "2-Approved",
@@ -2092,8 +2120,22 @@
       "is_active": false
     },
     {
-      "app_name": "cSOL - OnRails Ltd",
-      "institution": "OnRails Ltd",
+      "app_name": "cLTC (Litecoin on Canton) - Greywick Digital Limited",
+      "institution": "Greywick Digital Limited",
+      "role": "Asset Issuer",
+      "asset_issuer": true,
+      "source_status": "2-Approved",
+      "status_label": "2-Approved",
+      "meets_requirement": true,
+      "locked_balance": 25000000.0,
+      "required_lock": 25000000.0,
+      "shortfall": 0.0,
+      "data_quality": [],
+      "is_active": false
+    },
+    {
+      "app_name": "cSOL - Rails Tech S.A.",
+      "institution": "Rails Tech S.A.",
       "role": "Asset Issuer",
       "asset_issuer": true,
       "source_status": "2-Approved",
