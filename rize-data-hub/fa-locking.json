@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T03:16:18.180946664Z",
-  "last_closed_round": 128225,
+  "updated_at": "2027-01-01T03:15:56.7613327Z",
+  "last_closed_round": 128366,
   "policy": {
     "id": "cip-0116-featured-app-locking",
     "title": "CIP-0116 Featured App Locking",
@@ -14,17 +14,17 @@
     "shortfall_count": 49,
     "data_issue_count": 3,
     "app_provider_count": 113,
-    "app_provider_locked": 486805506.010503,
+    "app_provider_locked": 485733881.09865063,
     "app_provider_required": 565000000.0,
-    "app_provider_shortfall": 186291134.04,
+    "app_provider_shortfall": 187263065.01,
     "asset_issuer_count": 42,
     "asset_issuer_locked": 801000154.3817291,
     "asset_issuer_required": 1050000000.0,
     "asset_issuer_shortfall": 304799992.0,
     "total_locked_app_level": 0.0,
-    "unique_wallet_total": 1200605571.3922322,
+    "unique_wallet_total": 1199533946.4803798,
     "required_total": 1615000000.0,
-    "shortfall_total": 461091126.04
+    "shortfall_total": 462063057.01
   },
   "apps": [
     {
@@ -1001,7 +1001,7 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": true,
-      "locked_balance": 5156583.252660102,
+      "locked_balance": 5056889.310807733,
       "required_lock": 5000000.0,
       "shortfall": 0.0,
       "data_quality": [],
@@ -1649,9 +1649,9 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": false,
-      "locked_balance": 4916667.0,
+      "locked_balance": 4833334.0,
       "required_lock": 5000000.0,
-      "shortfall": 83333.0,
+      "shortfall": 166666.0,
       "data_quality": [],
       "is_active": false
     },
@@ -2169,9 +2169,9 @@
       "source_status": "2-Approved",
       "status_label": "2-Approved",
       "meets_requirement": false,
-      "locked_balance": 3293110.96,
+      "locked_balance": 2404512.99,
       "required_lock": 5000000.0,
-      "shortfall": 1706889.04,
+      "shortfall": 2595487.01,
       "data_quality": [],
       "is_active": false
     },
