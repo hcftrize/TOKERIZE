@@ -1,5 +1,5 @@
 Arc Ecosystem — Entities not found on arc.io/ecosystem
-Checked: 2027-01-01
+Checked: 2027-01-02
 Count: 145
 
 These entities exist in arcentities.json but were NOT found during scrape.
